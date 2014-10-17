@@ -3,6 +3,6 @@
 Introduction
 
 Learn More
-Documentation
+[Documentation](https://github.com/PrincetonUniversity/athena/wiki/Documentation)
 
 Other Links
