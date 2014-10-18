@@ -1,4 +1,4 @@
-## Welcome to the athena++ MHD Code Project.
+## Welcome to the Athena++ MHD Code Project.
 
 ### Introduction
 
