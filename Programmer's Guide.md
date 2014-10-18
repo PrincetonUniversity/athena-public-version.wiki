@@ -1,1 +1,1 @@
-* [Style Guide](https://github.com/PrincetonUniversity/athena/wiki/StyleGuide)
+* [Style Guide](https://github.com/PrincetonUniversity/athena/wiki/Style-Guide)
