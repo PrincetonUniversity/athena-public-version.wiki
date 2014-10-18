@@ -4,7 +4,9 @@
 
 ### Learn More
 
-* [Documentation](https://github.com/PrincetonUniversity/athena/wiki/Documentation)
+* Tutorial
+* User's Guide
+* [Programmer's Guide](https://github.com/PrincetonUniversity/athena/wiki/ProgrammerGuide)
 
 ### Other Links
 
