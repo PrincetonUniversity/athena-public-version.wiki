@@ -6,7 +6,7 @@
 
 * Tutorial
 * User's Guide
-* [Programmer's Guide](https://github.com/PrincetonUniversity/athena/wiki/ProgrammerGuide)
+* [Programmer's Guide](https://github.com/PrincetonUniversity/athena/wiki/Programmer's-Guide)
 
 ### Other Links
 
