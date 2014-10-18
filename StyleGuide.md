@@ -4,6 +4,8 @@ Style is very personal, and there is no one "correct" style for all codes.  Howe
 
 * All code should conform to the C++(11) standard, and must compile with g++, icc, and clang.  Avoid all language extensions.
 
+* Use // (not /* ... */) for comments.  All code must be thoroughly commented.  All .cpp files must begin with license boilerplate (as found in, e.g., main.cpp).  Final implementation should include [doxygen](http://www.stack.nl/~dimitri/doxygen/index.html) annotation of classes and functions.
+
 * Indent by 2, maximum line length of 88 characters, do not use tabs for indenting.
 
 * Strongly avoid use of cpp macros to define inline functions.  Avoid use of #ifdef...#endif blocks if at all possible.
@@ -20,11 +22,11 @@ MyFunction.
 * Variable names: all lower case, words seperated by underscore, e.g. iso_csound
 
 * Performance and clarity are the top priorities, with performance being the most important.
-No feature of C++ shall be used that sacrices performance compared to an implementation
-in C. If clarity must be sacriced for performance, the corresponding code segments must be
+No feature of C++ shall be used that sacrifices performance compared to an implementation
+in C. If clarity must be sacrificed for performance, the corresponding code segments must be
 thoroughly commented.
 
 * No reliance on external libraries (not even Boost, Blitz++, or I/O libraries), except when
-absolutely necessary (e.g. MPI, FFTW, perhaps HDF5 and/or ADIOS).
+absolutely necessary (e.g. OpenMP, MPI, FFTW, HDF5).
 
-For topics not specificied in this guide, follow the recommendations of the [Google C++ Style Guide](http://google-styleguide.googlecode.com/svn/trunk/cppguide.html)
+For topics not specified in this guide, follow the recommendations of the [Google C++ Style Guide](http://google-styleguide.googlecode.com/svn/trunk/cppguide.html)
