@@ -1,10 +1,10 @@
-Conforming to a consistent style is crucial for code clarity.  A clear and consistent style makes it easier for others to understand the implementation, and help to prevent bugs.
+Conforming to a consistent style is crucial for code clarity.  A clear and consistent style makes it easier for others to understand the implementation, and helps prevent bugs.
 
 Style is very personal, and there is no one "correct" style for all codes.  However, in Athena++, all developers should make a best faith effort to conform to the following style guidelines.
 
 * All code should conform to the C++(11) standard, and must compile with g++, icc, and clang.  Avoid all language extensions.
 
-* Use // (not /* ... */) for comments.  All code must be thoroughly commented.  All .cpp files must begin with license boilerplate (as found in, e.g., main.cpp).  Final implementation should include [doxygen](http://www.stack.nl/~dimitri/doxygen/index.html) annotation of classes and functions.
+* All code must be thoroughly commented.  Use // (not /* ... */) for comments.  All .cpp files must begin with license boilerplate (as found in, e.g., main.cpp).  Final implementation should include [doxygen](http://www.stack.nl/~dimitri/doxygen/index.html) annotation of classes and functions.
 
 * Indent by 2, maximum line length of 88 characters, do not use tabs for indenting.
 
@@ -19,7 +19,7 @@ Style is very personal, and there is no one "correct" style for all codes.  Howe
 * Function names: treat like type names; use capitals for each word and avoid underscores, e.g.
 MyFunction.
 
-* Variable names: all lower case, words seperated by underscore, e.g. iso_csound
+* Variable names: all lower case, words separated by underscore, e.g. iso_csound
 
 * Performance and clarity are the top priorities, with performance being the most important.
 No feature of C++ shall be used that sacrifices performance compared to an implementation
