@@ -43,6 +43,12 @@ There are no other requirements for a test to work, but of course tests should b
 
 See a preexisting file, such as `gr_shock_tube.py`, for a working example.
 
+## Side effects
+
+Running regression tests *should* leave the files outside the regression directory unchanged. This is tricky, since the configure script overwrites `athena/Makefile` and `athena/src/defs.hpp`. To work around this, the main regression script `run_tests.py` (which should not be modified) saves copies of these files, should they exist, before running any tests. Upon completing tests or encountering an exception, the regression script writes the original files back (or deletes whatever is there if those files did not exist before).
+
+Because calling `make` on the `Makefile` output by the configure script would overwrite the objects and executable in the main directory, one must be careful in calling `make`. Instead of calling it directly, the `make()` function in `scripts/utils/athena.py` overrides the definitions in the `Makefile` to place the executable and all objects inside the regression directory. The executable will then place its outputs in the same location.
+
 ## Utilities
 
 Because most regression tests will perform similar actions, a set of common utility functions is provided in `scripts/utils/`.
@@ -55,9 +61,47 @@ athena.make()
 
 ### Athena++ interfacing
 
-The file `scripts/utils/athena.py` defines Python routines for configuring, compiling, and running Athena++, as well as reading in certain output files. These functions are detailed here.
+The file `scripts/utils/athena.py` defines Python routines for configuring, compiling, and running Athena++, as well as reading in certain output files. The publicly useful functions are detailed here.
 
-TODO: finish
+##### `configure(*args, **kwargs)`
+
+- Inputs:
+  - Positional: any number of strings, to be prefaced with `-` when calling `athena/configure.py`; must go before keywords
+  - Keywords: any number of `key='val'` assignments, to be used as `--key=val` when calling `athena/configure.py`; must go after positional arguments
+- Outputs: (none)
+- Example: `configure('omp', prob='shock_tube')` will result in the code being configured as though one called `python configure.py -omp --prob=shock_tube` from the home directory.
+
+##### `make()`
+
+- Inputs: (none)
+- Outputs: (none)
+- Example: Simply call `make()` and the code will be compiled into `obj/` and linked into `bin/`. Note these are the subdirectories of `athena/test/regression/`, not those of the same names in `athena/`.
+
+##### `run(input_filename, arguments)`
+
+- Inputs:
+  - `input_filename`: string containing the path to the desired input file, relative to `athena/inputs/`
+  - `arguments`: list of strings, one for each command-line argument to be fed to Athena++
+- Outputs: (none)
+- Example: The following code snippet runs Athena++ with a relativistic shock tube, ensuring the CFL number, simulation time, and number of grid points are correct:
+```Python
+import scripts.utils.athena as athena
+arguments = ['time/cfl_number=0.4', 'time/tlim=0.4', 'mesh/nx1=400']
+athena.run('hydro_sr/athinput.mb_1', arguments)
+```
+
+##### `read(filename, headings=None)`
+
+- Inputs:
+  - `filename`: string containing the path to the desired Athena++ 1D tab output file to be read, relative to `athena/test/regression`
+  - `headings` (optional, default `None`): list of strings to name columns of output file, excluding first column (zone number)
+- Outputs: If `headings` is `None`, a 2D numpy array containing the data from the file, excluding the first column. Otherwise a dictionary whose keywords are the elements in `headings` and whose values are the corresponding 1D arrays read from the file.
+- Example: Suppose one wants to read `athena/test/regression/data/my_output.tab`. The following code snippet does this, printing the values from the third column in the file:
+```Python
+import scripts.utils.athena as athena
+data = athena.read('data/my_output.tab', ['x', 'rho', 'pgas', 'v1', 'v2', 'v3'])
+print(data['rho'])
+```
 
 ### Comparisons between datasets
 
