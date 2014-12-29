@@ -37,11 +37,11 @@ One may want to write common functions for use in other tests. These can be plac
 
 ## Definition of a test
 
-The file `<test_name>.py` is a valid test if it defines a valid Python function `run_tests()` that takes no inputs and returns either `True` or `False` depending on whether the test passes or not.
+The file `<test_name>.py` is a valid test if it defines three valid Python functions, `prepare()`, `run()`, and `analyze()`, that take no inputs, where the last returns either `True` or `False` depending on whether the test passes or not.
 
 There are no other requirements for a test to work, but of course tests should behave themselves and should not modify/delete anything that could affect the rest of the code.
 
-See a preexisting file, such as `gr_shock_tube.py`, for a working example.
+See a preexisting file, especially [`example.py`][1], for a working example.
 
 ## Side effects
 
@@ -90,19 +90,57 @@ arguments = ['time/cfl_number=0.4', 'time/tlim=0.4', 'mesh/nx1=400']
 athena.run('hydro_sr/athinput.mb_1', arguments)
 ```
 
-##### `read(filename, headings=None)`
+##### `read_tab(filename, headings=None)`
 
 - Inputs:
-  - `filename`: string containing the path to the desired Athena++ 1D tab output file to be read, relative to `athena/test/regression`
+  - `filename`: string containing the path to the desired Athena++ 1D tab output file to be read, relative to `athena/test/regression/`
   - `headings` (optional, default `None`): list of strings to name columns of output file, excluding first column (zone number)
 - Outputs: If `headings` is `None`, a 2D numpy array containing the data from the file, excluding the first column. Otherwise a dictionary whose keywords are the elements in `headings` and whose values are the corresponding 1D arrays read from the file.
 - Example: Suppose one wants to read `athena/test/regression/data/my_output.tab`. The following code snippet does this, printing the values from the third column in the file:
 ```Python
 import scripts.utils.athena as athena
-data = athena.read('data/my_output.tab', ['x', 'rho', 'pgas', 'v1', 'v2', 'v3'])
+data = athena.read_tab('data/my_output.tab', ['x', 'rho', 'pgas', 'v1', 'v2', 'v3'])
 print(data['rho'])
+```
+
+##### `read_vtk(filename)`
+
+- Inputs:
+  - `filename`: string containing the path to the desired Athena++ 1D vtk output file to be read, relative to `athena/test/regression/`
+- Outputs:
+  1. 1D array of `nx1+1` x-interfaces.
+  2. 1D array of `nx2+1` y-interfaces.
+  3. 1D array of `nx3+1` z-interfaces.
+  4. Dictionary of quantities defined on grid, given as either 3D arrays (for scalars; indices are ordered `[k,j,i]`) or 4D arrays (for vectors; last index indexes the component of the vector).
+- Example: Suppose one wants to read `athena/test/regression/data/my_output.vtk`. The following code snippet does this, describing the total energy and x-momentum in the cell with coordinates `i=10`, `j=20`, and `k=30`:
+```Python
+import scripts.utils.athena as athena
+x,y,z,data = athena.read_vtk('data/my_output.vtk')
+print('x-bounds: {0} to {1}'.format(x[10],x[11]))
+print('y-bounds: {0} to {1}'.format(y[20],y[21]))
+print('z-bounds: {0} to {1}'.format(z[30],z[31]))
+print('total energy: {0}'.format(data['Etot'][30,20,10]))
+print('x-momentum: {0}'.format(data['mom'][30,20,10,0]))
 ```
 
 ### Comparisons between datasets
 
-TODO: write
+Some utilities for comparing one dataset to another are provided in `scripts/utils/comparison.py`. The available functions are documented here.
+
+##### `l1_norm(faces, vals)`
+
+- Inputs:
+  - `faces`: 1D array of N+1 interface locations
+  - `vals`: 1D array of N volume-averaged values of a function `f`
+- Outputs: Returns the integral of the absolute value of `f` over the domain.
+
+##### `l1_diff(faces_1, vals_1, faces_2, vals_2)`
+
+- Inputs:
+  - `faces_1`: 1D array of N1+1 interface locations
+  - `vals_1`: 1D array of N1 volume-averaged values of a function `f`
+  - `faces_2`: 1D array of N2+1 interface locations
+  - `vals_2`: 1D array of N2 volume-averaged values of a function `g`
+- Outputs: Returns the integral of the absolute value of `f-g` over the domain. This is calculated by taking the union of all N1+N2+2 interface locations to define a refined grid, pushing each of the N1 cells' values for `f` into the corresponding new cells, and doing likewise for `g`. The procedure of `l1_norm()` is applied to the refined grid and the unambiguously calculated `f-g` values on that grid. Note no interpolation is involved; the answer is mathematically exact to the extent `f` and `g` are represented by step functions.
+
+  [1]: https://github.com/PrincetonUniversity/athena/blob/master/tst/regression/scripts/tests/example.py
