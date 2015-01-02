@@ -17,11 +17,23 @@ To run all test scripts that have been written, simply call
 python run_tests.py
 ```
 
-Instead of running all tests, a single test can be run with
+Instead of running all tests, single tests can be run with
 ```ShellSession
-python run_tests.py -s <test_name>
+python run_tests.py -s <test_name_1> [<test_name_2> ...]
 ```
-where the desired test is implemented in `scripts/tests/<test_name>.py`.
+where the desired tests are implemented in `scripts/tests/<test_name_1>.py`, etc. Note each `<test_name>` can and probably should be of the form `<directory>/<file>`.
+
+Collections of related tests can be run with
+```ShellSession
+python run_tests.py -c <collection_1> [<collection_2> ...]
+```
+This will run all tests in the directory `scripts/tests/<collection_1>/`, etc.
+
+The `-s` and `-c` options can be used simultaneously, e.g.
+```ShellSession
+python run_tests.py -s example -c relativity
+```
+will run `scripts/tests/example.py` and every `.py` file in `scripts/tests/relativity/`.
 
 # Writing new tests
 
@@ -29,7 +41,9 @@ This section is written from the perspective of the `athena/test/regression/` di
 
 ## Test locations
 
-In order to create a new regression test, start with a new file `<test_name>.py` in `scripts/tests/`. No other file need be modified; in particular, the test does not need to be enrolled anywhere. In fact, the top-level script that is called, `run_tests.py`, should *not* be modified.
+If a new suite of tests is desired (for example, there should be separate suites for relativity, radiation, AMR, etc.), create a new directory under `scripts/tests/`. In order for Python to recognize the directory as containing scripts, it must have a file named `__init__.py`. This file can and probably should be left empty.
+
+In order to create a new regression test, start with a new file `<test_name>.py` in `scripts/tests/<suite_name>/`. No other file need be modified; in particular, the test does not need to be enrolled anywhere. In fact, the top-level script that is called, `run_tests.py`, should *not* be modified.
 
 A new test may very well need a new saved dataset to compare against. All such data files are kept in `data/`. New files, usually Athena++ outputs, can be added here if need be. Data files in this directory are considered part of the repository: new files should be committed, and other developers' files should not be tampered with. Please refrain from including excessively large and unwieldy files.
 
