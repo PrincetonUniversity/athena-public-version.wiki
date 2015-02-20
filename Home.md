@@ -27,4 +27,4 @@ The code generates only one restarting file using MPI-IO, but for other outputs,
 ![Milestones as of 10/17/2014](http://www.astro.princeton.edu/~tomida/milestones.jpg)
 
 
-! [Notes as of 02/20/2015](http://www.astro.princeton.edu/~tomida/notes.pdf)
+## [Notes as of 02/20/2015](http://www.astro.princeton.edu/~tomida/notes.pdf)
