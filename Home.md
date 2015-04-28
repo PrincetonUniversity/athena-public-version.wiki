@@ -22,7 +22,7 @@ nx3     =    64
 The code generates only one restarting file using MPI-IO, but for other outputs, each meshblock creates one output file. So you have to combine them by yourself later if you want.
 
 
-* Useful technique for debugging
+* Useful technique for debugging: 
 Add `#include <fenv.h>` and `feenableexcept(FE_DIVBYZERO | FE_INVALID | FE_OVERFLOW);` somewhere in the main.cpp, then the code signals floating point exceptions. This is very useful to find a pontential problem. You can catch the signal and investigate it with gdb if you compile the code with -g option.
 
 
