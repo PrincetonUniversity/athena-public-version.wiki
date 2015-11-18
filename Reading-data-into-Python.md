@@ -53,5 +53,30 @@ print('total energy: {0}'.format(data['Etot'][30,20,10]))
 print('x-momentum: {0}'.format(data['mom'][30,20,10,0]))
 ```
 
+##### `athdf(filename, data=None, quantities=None)`
+
+- Inputs:
+  - `filename`: string containing the path to the desired Athena++ HDF5 output file to be read
+  - `data` (optional, default `None`): Presently unsupported option to be used in the future with mesh refinement
+  - `quantities` (optional, default `None`): List of strings naming desired quantities to be read. The interface locations `x1f`, `x2f`, and `x3f` will be read automatically and should not be given explicitly.
+- Outputs:
+  1. 1D array of `nx1+1` x-interfaces.
+  2. 1D array of `nx2+1` y-interfaces.
+  3. 1D array of `nx3+1` z-interfaces.
+  4. Dictionary of quantities defined on grid, given as 3D arrays with indices ordered k, j, i. Note all data is scalar data. Dictionary keys correspond to array names as stored in the HDF5 file.
+- Note: This function requires the `h5py` package to be installed.
+- Example: This function works almost identically to `vtk()`, with the notable exception that Athena++'s HDF5 format stores even vector quantities as separate scalars. The analogous example becomes
+```Python
+import sys
+sys.path.insert(0, '<path/to/>python')
+import athena_read
+x,y,z,data = athena_read.athdf('my_output.athdf')
+print('x-bounds: {0} to {1}'.format(x[10],x[11]))
+print('y-bounds: {0} to {1}'.format(y[20],y[21]))
+print('z-bounds: {0} to {1}'.format(z[30],z[31]))
+print('total energy: {0}'.format(data['Etot'][30,20,10]))
+print('x-momentum: {0}'.format(data['mom1'][30,20,10]))
+```
+
   [1]: https://github.com/PrincetonUniversity/athena/blob/master/vis/python/athena_read.py
   [2]: https://github.com/PrincetonUniversity/athena/blob/master/vis/vtk/join_vtk%2B%2B.c
