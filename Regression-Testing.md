@@ -2,6 +2,8 @@
 
 Regression tests are comparisons of code output to accepted solutions. They are used to ensure that parts of the code that work are not broken in the course of development. There should ultimately be a suite of stringent tests utilizing different parts of the code. Modifications to the code should not be pushed to the repository if they break regression tests.
 
+This guide will describe how to use regression tests, as well as how to write new ones. See also the [condensed presentation][1].
+
 All regression testing is confined to `athena/test/regression/`; running these tests should have no effect outside this directory.
 
 The regression tests for Athena++ are written in Python. They should be compatible with any Python 2.7 distribution. If they break in *later* versions of Python, please file a bug report and we can try to fix any incompatibilities.
@@ -17,23 +19,11 @@ To run all test scripts that have been written, simply call
 python run_tests.py
 ```
 
-Instead of running all tests, single tests can be run with
+Instead of running all tests, selected tests can be run with
 ```ShellSession
-python run_tests.py -s <test_name_1> [<test_name_2> ...]
+python run_tests.py <name_1> [<name_2> ...]
 ```
-where the desired tests are implemented in `scripts/tests/<test_name_1>.py`, etc. Note each `<test_name>` can and probably should be of the form `<directory>/<file>`.
-
-Collections of related tests can be run with
-```ShellSession
-python run_tests.py -c <collection_1> [<collection_2> ...]
-```
-This will run all tests in the directory `scripts/tests/<collection_1>/`, etc.
-
-The `-s` and `-c` options can be used simultaneously, e.g.
-```ShellSession
-python run_tests.py -s example -c relativity
-```
-will run `scripts/tests/example.py` and every `.py` file in `scripts/tests/relativity/`.
+where each name is either of a suite of tests or an individual test within a suite. For example, the `scripts/tests/gr/` directory contains the general relativity suite, which can be run with `python run_tests.py gr`. One specific test in the suite is defined by the file `scripts/tests/gr/mhd_shocks_hlld.py`, and this can be run with `python run_tests.py gr/mhd_shocks_hlld`.
 
 # Writing new tests
 
@@ -55,7 +45,7 @@ The file `<test_name>.py` is a valid test if it defines three valid Python funct
 
 There are no other requirements for a test to work, but of course tests should behave themselves and should not modify/delete anything that could affect the rest of the code.
 
-See a preexisting file, especially [`example.py`][1], for a working example.
+See a preexisting file, especially [`example.py`][2], for a working example.
 
 ## Side effects
 
@@ -65,7 +55,7 @@ Because calling `make` on the `Makefile` output by the configure script would ov
 
 ## Utilities
 
-Because most regression tests will perform similar actions, a set of common utility functions is provided in `scripts/utils/`.
+Because most regression tests will perform similar actions, a set of common utility functions is provided in `scripts/utils/`. This includes for example functionality for taking L1 error norms.
 
 To use these functions in a script, one must import the appropriate file. For example, from the test implementation in `scripts/tests/<test_name>.py`, one can call the `make()` function in `scripts/utils/athena.py` by writing
 ```Python
@@ -75,7 +65,7 @@ athena.make()
 
 ### Athena++ interfacing
 
-The file `scripts/utils/athena.py` defines Python routines for configuring, compiling, and running Athena++, as well as reading in certain output files. The publicly useful functions are detailed here.
+The file `scripts/utils/athena.py` defines Python routines for configuring, compiling, and running Athena++. The publicly useful functions are detailed here.
 
 ##### `configure(*args, **kwargs)`
 
@@ -104,39 +94,6 @@ arguments = ['time/cfl_number=0.4', 'time/tlim=0.4', 'mesh/nx1=400']
 athena.run('hydro_sr/athinput.mb_1', arguments)
 ```
 
-##### `read_tab(filename, headings=None)`
-
-- Inputs:
-  - `filename`: string containing the path to the desired Athena++ 1D tab output file to be read, relative to `athena/test/regression/`
-  - `headings` (optional, default `None`): list of strings to name columns of output file, excluding first column (zone number)
-- Outputs: If `headings` is `None`, a 2D numpy array containing the data from the file, excluding the first column. Otherwise a dictionary whose keywords are the elements in `headings` and whose values are the corresponding 1D arrays read from the file.
-- Example: Suppose one wants to read `athena/test/regression/data/my_output.tab`. The following code snippet does this, printing the values from the third column in the file:
-```Python
-import scripts.utils.athena as athena
-data = athena.read_tab('data/my_output.tab', ['x', 'rho', 'pgas', 'v1', 'v2', 'v3'])
-print(data['rho'])
-```
-
-##### `read_vtk(filename)`
-
-- Inputs:
-  - `filename`: string containing the path to the desired Athena++ 1D vtk output file to be read, relative to `athena/test/regression/`
-- Outputs:
-  1. 1D array of `nx1+1` x-interfaces.
-  2. 1D array of `nx2+1` y-interfaces.
-  3. 1D array of `nx3+1` z-interfaces.
-  4. Dictionary of quantities defined on grid, given as either 3D arrays (for scalars; indices are ordered `[k,j,i]`) or 4D arrays (for vectors; last index indexes the component of the vector).
-- Example: Suppose one wants to read `athena/test/regression/data/my_output.vtk`. The following code snippet does this, describing the total energy and x-momentum in the cell with coordinates `i=10`, `j=20`, and `k=30`:
-```Python
-import scripts.utils.athena as athena
-x,y,z,data = athena.read_vtk('data/my_output.vtk')
-print('x-bounds: {0} to {1}'.format(x[10],x[11]))
-print('y-bounds: {0} to {1}'.format(y[20],y[21]))
-print('z-bounds: {0} to {1}'.format(z[30],z[31]))
-print('total energy: {0}'.format(data['Etot'][30,20,10]))
-print('x-momentum: {0}'.format(data['mom'][30,20,10,0]))
-```
-
 ### Comparisons between datasets
 
 Some utilities for comparing one dataset to another are provided in `scripts/utils/comparison.py`. The available functions are documented here.
@@ -157,4 +114,10 @@ Some utilities for comparing one dataset to another are provided in `scripts/uti
   - `vals_2`: 1D array of N2 volume-averaged values of a function `g`
 - Outputs: Returns the integral of the absolute value of `f-g` over the domain. This is calculated by taking the union of all N1+N2+2 interface locations to define a refined grid, pushing each of the N1 cells' values for `f` into the corresponding new cells, and doing likewise for `g`. The procedure of `l1_norm()` is applied to the refined grid and the unambiguously calculated `f-g` values on that grid. Note no interpolation is involved; the answer is mathematically exact to the extent `f` and `g` are represented by step functions.
 
-  [1]: https://github.com/PrincetonUniversity/athena/blob/master/tst/regression/scripts/tests/example.py
+### Reading data into Python
+
+See the [documentation][3] on the general-purpose Python scripts for reading Athena++ data.
+
+  [1]: http://www.astro.princeton.edu/~cjwhite/athena/regression_testing.pdf
+  [2]: https://github.com/PrincetonUniversity/athena/blob/master/tst/regression/scripts/tests/example.py
+  [3]: https://github.com/PrincetonUniversity/athena/wiki/Reading-data-into-Python
