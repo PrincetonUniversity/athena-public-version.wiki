@@ -5,9 +5,9 @@
 ### Learn More
 
 * Tutorial
-* User's Guide
+* [User's Guide](https://github.com/PrincetonUniversity/athena/wiki/User's-Guide)
 * [Programmer's Guide](https://github.com/PrincetonUniversity/athena/wiki/Programmer's-Guide)
-
+<br>
 * Quick note: how to run a MPI job
 Specify the size of meshblocks in the input file so that the computational domain is divided evenly among processes. The following example allows you to run a 256^3 simulations on (up to) 64 processors.
 `<mesh>
