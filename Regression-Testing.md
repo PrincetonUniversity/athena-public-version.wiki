@@ -23,7 +23,14 @@ Instead of running all tests, selected tests can be run with
 ```ShellSession
 python run_tests.py <name_1> [<name_2> ...]
 ```
-where each name is either of a suite of tests or an individual test within a suite. For example, the `scripts/tests/gr/` directory contains the general relativity suite, which can be run with `python run_tests.py gr`. One specific test in the suite is defined by the file `scripts/tests/gr/mhd_shocks_hlld.py`, and this can be run with `python run_tests.py gr/mhd_shocks_hlld`.
+where each name is either of a suite of tests or an individual test within a suite. For example, the `scripts/tests/gr/` directory contains the general relativity suite, which can be run with
+```ShellSession
+python run_tests.py gr
+```
+One specific test in the suite is defined by the file `scripts/tests/gr/mhd_shocks_hlld.py`, and this can be run with
+```ShellSession
+python run_tests.py gr/mhd_shocks_hlld
+```
 
 # Writing new tests
 
