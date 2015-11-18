@@ -35,7 +35,7 @@ Athena++ is compiled from an automatically generated makefile. From the top-leve
     make clean
     make
 
-This places the executable `athena` in the `bin/` directory. Available configuration options are covered in the configuration page.
+This places the executable `athena` in the `bin/` directory. Available configuration options are covered in the [configuration page][1].
 
 ### Running
 
@@ -44,6 +44,9 @@ The code is easily run by specifying an input file:
     cd bin
     ./athena -i <path to input file>
 
-Additional command line options are covered in the command line page.
+Additional command line options are covered in the [command line page][2].
 
 ### Post-processing
+
+  [1]: https://github.com/PrincetonUniversity/athena/wiki/Configuration-Options
+  [2]: https://github.com/PrincetonUniversity/athena/wiki/Command-Line-Options
