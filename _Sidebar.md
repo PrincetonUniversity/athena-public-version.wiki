@@ -1,4 +1,4 @@
-**Introduction**
+**Getting Started**
 
 * [[Requirements]]
 * [[Quick Start]]
