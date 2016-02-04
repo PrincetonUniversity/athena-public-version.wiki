@@ -1,6 +1,6 @@
 ## Welcome to the Athena++ Code Project.
 
-Athena++ is a complete re-write of the Athena astrophysical magnetohydrodynamics (MHD) code.  Compared to Athena version4.2 (written in C), the Athena++ code has (1) much more flexible coordinate and grid options, including adaptive mesh refinement, (2) new physics including general relativity, (3) significantly improved performance and scalability, and (4) improved source code clarity and modularity through the use of advanced features of the C++ language.
+Athena++ is a complete re-write of the Athena astrophysical magnetohydrodynamics (MHD) code into C++.  Compared to Athena version4.2 (written in C), the Athena++ code has (1) much more flexible coordinate and grid options, including adaptive mesh refinement, (2) new physics including general relativity, (3) significantly improved performance and scalability, and (4) improved source code clarity and modularity through the use of advanced features of the C++ language.
 
 The code is freely available to the community through this public github repository.  New features are always under development in private branches; these too will be made public once they are thoroughly tested.
 
