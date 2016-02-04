@@ -17,3 +17,8 @@
 * [[Analysis Tools]]
 * [[Using MPI and OpenMP]]
 * [[Adaptive Mesh Refinement]]
+
+**Programmer Guide**
+
+* [[Style Guide]]
+* [[Regression Testing]]
