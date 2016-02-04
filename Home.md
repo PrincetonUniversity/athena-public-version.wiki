@@ -21,7 +21,6 @@ Documentation is provided using the wiki pages
 See the Athena++ Github pages for additional supporting material (like test suites, performance metrics, etc.)
 
 
-* [User's Guide](https://github.com/PrincetonUniversity/athena/wiki/User's-Guide)
 * [Programmer's Guide](https://github.com/PrincetonUniversity/athena/wiki/Programmer's-Guide)
 <br>
 * Quick note: how to run a MPI job
