@@ -34,5 +34,5 @@ The code is easily run by specifying an input file:
 
 Additional command line options are covered in the [command line page][2].
 
-  [1]: https://github.com/PrincetonUniversity/athena/wiki/Configuration-Options
+  [1]: https://github.com/PrincetonUniversity/athena/wiki/Configuring
   [2]: https://github.com/PrincetonUniversity/athena/wiki/Command-Line-Options
