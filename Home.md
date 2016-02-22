@@ -21,9 +21,3 @@ Documentation is provided using the wiki pages
 See the Athena++ Github pages for additional supporting material (like test suites, performance metrics, etc.)
 
 
-
-### Other Links
-
-
-![Milestones as of 10/17/2014](http://www.astro.princeton.edu/~tomida/milestones.jpg)
-
