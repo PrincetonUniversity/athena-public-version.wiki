@@ -3,7 +3,7 @@
 * The code is configured with a Python script, and so requires Python 2.7 (or above).
 * This is a `git` repository, and therefore git is required to clone a local version.
 
-Note: The latest Intel C++ compiler is recommended for computers equipped with Intel processors because it results in a significantly better performance.
+Note: The latest Intel C++ compiler is recommended for computers equipped with Intel processors because it results in a significantly better performance. We also support IBM BlueGene/Q and XLC.
 
 
 ### Optional requirements (for use with certain features):
