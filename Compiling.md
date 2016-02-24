@@ -12,3 +12,4 @@ As Athena++ is fairly big, compilation may take a while. You can speed up this p
     make -j
 
 ### Modifying Makefile
+By default, the compiler command is 'g++' 'icpc'
