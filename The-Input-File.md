@@ -17,8 +17,11 @@ Below each block name is a list of parameters, with syntax
 White space after the parameter name, after the `=', and before the # character is ignored. Everything after (and including) the # character is also ignored. Only one parameter value can appear per line. Comment lines (i.e. a line beginning with #) are allowed for documentation purposes. Both block names and parameter names are case sensitive. 
 
 ### List of Input Blocks and Parameters
-* \<comment\> (optional)
+* \<comment\> (optional): for documentation purposes. 
   * problem
+  * reference
+  * configure
+
 
 #### Changes from old Athena
 Although the structure of the input file is almost the same, the names of the blocks and parameters are different. The input files used with Athena must be rewritten accordingly.
