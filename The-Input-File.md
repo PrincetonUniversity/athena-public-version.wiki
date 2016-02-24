@@ -11,5 +11,6 @@ Within the input file, parameters are grouped into named blocks, with the name o
 Block names must always appear in angle brackets on a separate line (blank lines above and below the block names are not required, but can be used for clarity). 
 
 Below each block name is a list of parameters, with syntax 
+
     parameter-name = value [# comments]
 
