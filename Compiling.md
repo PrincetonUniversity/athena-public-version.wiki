@@ -11,5 +11,10 @@ As Athena++ is fairly big, compilation may take a while. You can speed up this p
 
     make -j
 
+The executable binary file is stored in /bin/athena.
+
 ### Modifying Makefile
-By default, the compiler command is 'g++' 'icpc'
+On some machines, compilers may have different commands. For example, on some Cray systems, 'CC' is used no matter which compiler environment is selected. In this case, you need to modify Makefile accordingly.
+
+### For the best performance
+On Intel-based systems (e.g. Cray XC40), we strongly recommend to use the Intel C++ Compiler (icc, version 15 or later) because it is significantly faster than other compilers. If you want to try more aggressive optimization, you can use "-fast" option which enables the most aggressive optimization. Also, static linking (-static) improves the performance of massively parallel simulations.
