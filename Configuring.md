@@ -21,3 +21,6 @@ The following options are available (as of March, 2016). [...] means a parameter
 + -hdf5 : enable HDF5 Output
 + --ifov IFOV : number of internal hydro output variables (see ***)
 
+Some combinations are prohibited. For example, you cannot use the HLLD approximate Riemann solver without enabling magnetic fields (-b). In such cases, the script will give you warnings. 
+
+#### Example 1:
