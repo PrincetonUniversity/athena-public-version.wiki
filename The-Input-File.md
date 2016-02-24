@@ -18,13 +18,36 @@ White space after the parameter name, after the `=', and before the # character 
 
 ### List of Input Blocks and Parameters
 * \<comment\> (optional) : for documentation purposes
-  * problem : problem description
-  * reference : journal reference (if any)
-  * configure : suggested configuration parameters
+  * problem (optional) : problem description
+  * reference (optional) : journal reference (if any)
+  * configure (optional) : suggested configuration parameters
 * \<job\> (mandatory)
   * problem_id (mandatory) : used in the output file names
 * \<output[n]\> (optional) : output information ([n] is a number)
   * file_type (mandatory) : file type (vtk, hdf5, rst, etc. see [[Outputs]])
+  * dt (mandatory) : output interval in computing time
+  * variable (depends) : variable(s) to be output (see [[Outputs]]) 
+* \<time\> (mandatory) : the CFL number and limit of the simulation
+  * cfl_number (mandatory) : the Courant, Friedrichs, & Lewy (CFL) Number
+  * nlim (mandatory) : time step limit (-1 = infinity)
+  * tlim (mandatory) : time limit in computing time
+* \<mesh\> (mandatory) : grid configuration
+  * nx1,nx2,nx3 (mandatory) : the number of cells in the x1,x2,x3 directions (nx3=1 means 2D, nx2=1 does 1D)
+  * x1min,x1max, etc. (mandatory) : positions of the minimum and maximum surfaces (see [[Coordinates]])
+  * x1rat, etc. (optional) : size ratio between neighboring cells in the x1 direction (see [[Coordinates]])
+  * ix1_bc,ox1_bc, etc. (mandatory) : boundary conditions (see [[Boundary Conditions]])
+  * num_threads (optional) : maximum number of OpenMP threads
+  * refinement (optional) : enabling adaptive mesh refinement (see [[Adaptive Mesh Refinement]])
+* \<meshblock\> (optional) : domain decomposition unit
+  * nx1,nx2,nx3 (mandatory) : the number of the cells in x1,x2,x3 per MeshBlock (decomposition unit)
+* \<refinement[n]\> (optional) : (static) refinement regions ([n] is a number, see [[Static Mesh Refinement]])
+  * x1min,x1max, etc. (mandatory) : positions of the refined regions
+  * level (mandatory) : refinement level (root level = 0)
+* \<hydro\> (mandatory) : parameters of hydrodynamics
+  * iso_sound_speed (mandatory for isothermal) : sounds speed
+  * gamma (mandatory for adiabatic) : adiabatic index
+* \<problem\> (optional) : problem specific parameters
+  * GM (optional) : enables point source gravity; gravitational constant x mass of the point source
 
 #### Changes from old Athena
 Although the structure of the input file is almost the same, the names of the blocks and parameters are different. The input files used with Athena must be rewritten accordingly. 
