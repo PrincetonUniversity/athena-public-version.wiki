@@ -1,4 +1,4 @@
-### athinput.***
+### Input File Format
 Athena++ requires an input file containing run-time parameters. Usually this file is given the name athinput.*problem-name*, where *problem-name* is an identifier of the problem. Sample input files are provided in inputs/.
 
 Within the input file, parameters are grouped into named blocks, with the name of each block appearing on a single line within angle brackets, for example 
@@ -38,7 +38,7 @@ White space after the parameter name, after the `=', and before the # character 
   * ix1_bc,ox1_bc, etc. (mandatory) : boundary conditions (see [[Boundary Conditions]])
   * num_threads (optional) : maximum number of OpenMP threads
   * refinement (optional) : enabling adaptive mesh refinement (see [[Adaptive Mesh Refinement]])
-* \<meshblock\> (optional) : domain decomposition unit
+* \<meshblock\> (optional) : domain decomposition unit (see [[Using MPI and OpenMP]])
   * nx1,nx2,nx3 (mandatory) : the number of the cells in x1,x2,x3 per MeshBlock (decomposition unit)
 * \<refinement[n]\> (optional) : (static) refinement regions ([n] is a number, see [[Static Mesh Refinement]])
   * x1min,x1max, etc. (mandatory) : positions of the refined regions
