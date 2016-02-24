@@ -4,8 +4,20 @@ The configuration script (configure.py in the code root directory) is written in
     python configure.py -h
 
 ### Options
-The following options are available (as of March, 2016). [...] means a parameter (required).
+The following options are available (as of March, 2016). [...] means a parameter (required), and the available options are shown in the help message.
 + -h, --help : show the help message
 + --prob [problem_generator] : select a problem generator (from src/pgen)
 + --coord [coordinates] : select a coordinate system (from src/coordinates)
 + --eos [eos] : select an equation-of-state (adiabatic or isothermal)
++ --flux [riemann_solver] : select a Riemann solver
++ --order [reconstruction] : select a spatial reconstruction algorhithm (currently plm only)
++ --fint [integrator] : select hydro time-integration algorithm (currently vl2 only)
++ --cxx [compiler] : select a C++ compiler
++ -b : enable magnetic field
++ -s : enable special relativity
++ -debug : enable debug flags; override other compiler options
++ -mpi : enable MPI parallelization
++ -omp : enable OpenMP parallelization
++ -hdf5 : enable HDF5 Output
++ --ifov IFOV : number of internal hydro output variables (see ***)
+
