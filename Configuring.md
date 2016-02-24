@@ -39,4 +39,4 @@ The MHD torus problem (like Stone & Pringle 2001) in spherical-polar coordinates
     python configure.py --prob sphtorus --coord spherical_polar -b --flux hlld --cxx icc -mpi -omp -hdf5
 
 #### Recommended options
-While Athena++ supports many different algorithms, some are better than others. For hydrodynamics without magnetic fields, we recommend the HLLC (hllc) or Roe's (roe) approximate Riemann solvers, because they can resolve all the hydrodynamic waves (two sound waves and one entropy wave) and are accurate. For MHD, the HLLD or Roe's solvers are recommened. Especially, HLLD is almost as accurate as the Roe's solver but it is more robust. 
+While Athena++ supports many different algorithms, some are better than others. For hydrodynamics without magnetic fields, we recommend the HLLC (hllc) or Roe's (roe) approximate Riemann solvers, because they can resolve all the hydrodynamic waves (two sound waves and one entropy wave) and are accurate. For MHD, the HLLD or Roe's solvers are recommened. Especially, HLLD is almost as accurate as Roe but it is somewhat faster and more robust in most situations.
