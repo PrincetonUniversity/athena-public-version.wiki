@@ -16,7 +16,7 @@
 * [[Outputs]]
 * [[Analysis Tools]]
 * [[Using MPI and OpenMP]]
-* [[Adaptive Mesh Refinement]]
+* [[Static and Adaptive Mesh Refinement]]
 
 **Programmer Guide**
 
