@@ -23,4 +23,5 @@ The following options are available (as of March, 2016). [...] means a parameter
 
 Some combinations are prohibited. For example, you cannot use the HLLD approximate Riemann solver without enabling magnetic fields (-b). In such cases, the script will give you warnings. 
 
-#### Example 1:
+```Example 1:
+```
