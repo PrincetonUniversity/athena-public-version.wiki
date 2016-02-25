@@ -12,7 +12,7 @@ In addition, this version supports the following grid and algorithm options
 * Cartesian, cylindrical, or spherical polar coordinates
 * static or adaptive mesh refinement in any coordinate system
 * mixed parallelization with both OpenMP and MPI
-* a task-based execution model for improved load balancing and scalability 
+* a task-based execution model for improved load balancing, scalability and modularity
 
 ### Learn More
 
