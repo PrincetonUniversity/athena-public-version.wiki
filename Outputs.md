@@ -9,10 +9,20 @@ Data output in the Athena code is controlled by the \<output[n]\> blocks in the 
 
 * file_type (mandatory) : output format (see below)
 * variable (mandatory, except for .rst): output variable (see below)
-* id (optional) : output ID used in file names
+* id (optional) : output ID used in file names (default = out[n])
 * dt (mandatory) : time interval between outputs
 
 #### Output Variables
+Either a single variable or a set of variables can be specified in the variable field.
+* prim : primitive variables (density, velocities, pressure, and magnetic fields)
+* cons : conserved variables (density, momenta, total energy, and magnetic fields)
+* d : primitive gas density
+* D : conservative gas density (the same as d in non-relativistic simulations)
+* p : gas pressure
+* E : total energy
+* v : gas velocities
+* m : gas momenta
+* b : (cell-centered) magnetic fields
 
 ### Output Formats
 Currently the following output formats are supported.
