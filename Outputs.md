@@ -7,11 +7,19 @@ Data output in the Athena code is controlled by the \<output[n]\> blocks in the 
     id         = primitive # file identifier
     dt         = 0.01      # time interval between outputs
 
+* file_type (mandatory) : output format (see below)
+* variable (mandatory, except for .rst): output variable (see below)
+* id (optional) : output ID used in file names
+* dt (mandatory) : time interval between outputs
+
+#### Output Variables
+
 ### Output Formats
-* Formatted Table (.tab)
-* VTK (.vtk)
-* HDF5 (.athdf)
-* Restart (.rst)
+Currently the following output formats are supported.
+* Formatted Table (file_type = tab)
+* VTK (vtk)
+* HDF5 (hdf5)
+* Restart (rst)
 
 #### Formatted Table
 
