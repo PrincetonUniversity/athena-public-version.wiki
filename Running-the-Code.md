@@ -1,16 +1,16 @@
 The executable binary file bin/athena is created after compilation. In order to start a simulation, you need to specify an input file (see also [[The Input File]]) corresponding to the problem generator specified in configuration.
 
-    athena -i athinput.example
+    > athena -i athinput.example
 
 By default, all the output files are created in the current working directory. The code will output simulation progress and some diagnosis messages to stdout.
 
 For parallel simulations, see [[Using MPI and OpenMP]].
 
 ### Command Line Options
-A variety of command line options have been implemented in Athena. A list is given by the -h switch:
+A variety of command line options have been implemented in Athena. The list of the options as well as the code configuration is given by the -h switch:
 
-    athena -h
-    Athena++ version 0.1 - February 2014
+    > athena -h
+    Athena++ version 1.0 - March 2016
     Usage: ./athena [options] [block/par=value ...]
     Options:
       -i <file>       specify input file [athinput]
