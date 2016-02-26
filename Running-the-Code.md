@@ -10,31 +10,13 @@ For parallel simulations, see [[Using MPI and OpenMP]].
 A variety of command line options have been implemented in Athena. The list of the options as well as the code configuration is given by the -h switch:
 
     > athena -h
-    Athena++ version 1.0 - March 2016
-    Usage: ./athena [options] [block/par=value ...]
-    Options:
-      -i <file>       specify input file [athinput]
-      -r <file>       restart with this file
-      -d <directory>  specify run dir [current dir]
-      -n              parse input file and quit
-      -c              show configuration and quit
-      -m <nproc>      output mesh structure and quit
-      -t hh:mm:ss     wall time limit for final output
-      -h              this help
-    This Athena++ executable is configured with:
-      Problem generator:          shock_tube
-      Coordinate system:          cartesian
-      Equation of state:          adiabatic
-      Riemann solver:             hlle
-      Reconstruction method:      plm
-      Hydro integrator:           vl2
-      Compiler and flags:         g++
-      Magnetic fields:            OFF
-      Relativistic dynamics:      OFF
-      General Relativity:         OFF
-      Viscosity:                  OFF
-      MPI parallelism:            OFF
-      OpenMP parallelism:         OFF
-      HDF5 Output:                OFF
 
+* -h : show the help message
+* -i <file> : specify an input file (default = athinput)
+* -r <file> : restart from a restarting file
+* -d <directory> : specify a run dir (default = current dir)
+* -n : testthe input file and quit
+* -c : show configuration and quit
+* -m <nproc> : output mesh structure and quit (see [[Static Mesh Refinement]])
+* -t hh:mm:ss : wall time limit for final output (see [[Using MPI and OpenMP]])
 
