@@ -11,7 +11,7 @@ As Athena++ is fairly big, compilation may take a while. You can speed up this p
 
     make -j
 
-The executable binary file is stored in /bin/athena.
+The executable binary file is stored in bin/athena.
 
 ### Modifying Makefile
 On some machines, compilers may have different commands. For example, on some Cray systems, 'CC' is used no matter which compiler environment is selected. In this case, you need to modify Makefile accordingly.
