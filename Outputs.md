@@ -32,8 +32,10 @@ Currently the following output formats are supported.
 * Restart (rst)
 
 #### Formatted Table
+This is a simple text output, and is useful for relatively small 1D and 2D simulations. The data can be visualized using [[gnuplot|http://www.gnuplot.info/]] or similar plotting software. Because the data size tend to become large, this format is not recommended for large 3D simulations.
 
 #### VTK
+VTK (Visualization Tool Kit) is a standard data format commonly used in numerical simulations. It can be easily visualized using many visualization software, such as [[VisIt|https://visit.llnl.gov/]] and [[ParaView|http://www.paraview.org/]].
 
 #### HDF5
 
