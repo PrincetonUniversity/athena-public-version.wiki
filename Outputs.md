@@ -44,7 +44,7 @@ HDF5 (Hierarchical Data Format) is also a standard data format. As its name tell
 
 This output generates two files per output timestep: .athdf and .athdf.xdmf. The .athdf file is HDF5 and contains the data. The .athdf.xdmf (eXtensible Data Model and Format) file is an auxiliary file containing description of the data structure stored in the .athdf file. This file is used when visualizing the results using VisIt or ParaView.
 
-In order to enable this option, the HDF5 library is needed and the code must be configured with -hdf5 option. Also note that a parallel version of the HDF5 is required for parallel simulations.
+In order to enable this option, the HDF5 library is needed and the code must be configured with -hdf5 option. Also note that a parallel version of the HDF5 is required for parallel simulations with MPI.
 
 #### Restart File
 A restarting file (.rst) is used literally for restarting simulations. For example, on many supercomputing systems, the time per one run is limited, and you want to continue your simulations connecting simulations many times. This is a parallel format using MPI-IO, so only one file per output timestep is generated but no external library other than MPI is required. Because this file necessarily contains all the information, the variable field is ignored. When the code is launched with -t the hh:mm:ss option, a restarting file named *.latest.rst that contains the data at the end of the simulation is created. 
