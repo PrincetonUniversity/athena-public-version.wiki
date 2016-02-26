@@ -1,4 +1,11 @@
-### /<output?/> Block in Input File
+### \<output?\> Block in Input File
+Data output in the Athena code is controlled by the \<output[n]\> blocks in the input file, where [n] is an integer. There is no limit on the total number of outputs. Here is an example:
+
+    <output1>
+    file_type  = vtk       # VTK data dump
+    variable   = prim      # variables to be output
+    id         = primitive # file identifier
+    dt         = 0.01      # time interval between outputs
 
 ### Output Formats
 * Formatted Table (.tab)
@@ -26,3 +33,4 @@ For parallel output formats (HDF5 and Restarting), only one file is created per 
 
     [problem_id].[output_id].?????.[type]
 
+Please note that these file names are different from those in the old Athena code. In particular, now MeshBlock ID is used instead of process ID in Athena.
