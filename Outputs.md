@@ -30,15 +30,21 @@ Currently the following output formats are supported.
 * VTK (vtk)
 * HDF5 (hdf5)*
 * Restart (rst)*
+
 \* = parallel output
 
 #### Formatted Table
 This is a simple text output, and is useful for relatively small 1D and 2D simulations. The data can be visualized using [[gnuplot|http://www.gnuplot.info/]] or similar plotting software. Because the data size tend to become large, this format is not recommended for large 3D simulations. The file extention is .tab.
 
 #### VTK
-VTK (Visualization Tool Kit) is a standard data format commonly used in numerical simulations. It can be easily visualized using many visualization software, such as [[VisIt|https://visit.llnl.gov/]] and [[ParaView|http://www.paraview.org/]].
+VTK (Visualization Tool Kit) is a standard data format commonly used in numerical simulations. It can be easily visualized using many visualization software, such as [[VisIt|https://visit.llnl.gov/]] and [[ParaView|http://www.paraview.org/]]. The file extention is .vtk.
 
 #### HDF5
+HDF5 (Hierarchical Data Format) is also a standard data format. As its name tells, this format can contain hierarchical structures like directories and files, and is suitable for simulations with mesh refinement. Another advantage of this format is that it is parallel IO, which means that more than one processes can write into a single file. This is convenient for parallel simulations, and has a better scalability when used with a parallel file system like GPFS.
+
+This output generates two files per output timestep: .athdf and .athdf.xdmf. The .athdf file is HDF5 and contains the data. The .athdf.xdmf (eXtensible Data Model and Format) file is an auxiliary file containing description of the data structure stored in the .athdf file. This file is used when visualizing the results using VisIt or ParaView.
+
+In order to enable this option, the HDF5 library is needed and the code must be configured with -hdf5 option. Also note that a parallel version of the HDF5 is required for parallel simulations.
 
 #### Restart File
 
