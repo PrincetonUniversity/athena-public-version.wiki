@@ -23,8 +23,8 @@ A variety of command line options have been implemented in Athena. The list of t
 The -t option is convenient for running simulations on super computing systems (see also [[Outputs#restart-file]]).
 
 ### Overriding Input Parameters
-Some input parameters can be overridden by command line parameters with \<parameter_block\>/\<parameter_name\>=\<new_parameter\> format. For example, if you want to extend the simulation time limit when restarting, 
+Some input parameters can be overridden by command line parameters with \<parameter_block\>/\<parameter\>=\<value\> format. For example, if you want to extend the simulation time limit when restarting, 
 
     > athena -r example.out1.00010.rst time/tlim=100
 
-
+This feature must be used with caution, because it can cause inconsistency. Also, you cannot change some parameters, such as the sizes of Mesh and MeshBlock. Changing the time or number limit of the simulation, or output parameters is generally safe.
