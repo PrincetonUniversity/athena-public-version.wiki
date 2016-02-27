@@ -43,3 +43,5 @@ Generally, we recommend to use MeshBlocks with at least 32^3 cells, preferably 6
 
 #### Changes from the old Athena
 Because we completely redesigned the data structure, the domain decomposition is considerably different from Athena. In Athena, the number of processes in each direction was specified, or automatic decomposition was available. In Athena++, now a user must specify the MeshBlock size explicitly. Also, each MeshBlock is numbered using the Z-ordering (Morton ordering). These changes are maninly for implementation of Adaptive Mesh Refinement.
+
+Also, previously the data hierarchy is organized as Mesh (the whole computing domain) -\> Domain (SMR level) -\> Grid (a decomposition unit). Athena++ does not have Domain, and the level is only a property of each MeshBlock.
