@@ -20,5 +20,5 @@ A variety of command line options have been implemented in Athena. The list of t
 * -m <nproc> : output mesh structure and quit (see [[Static Mesh Refinement]])
 * -t hh:mm:ss : set wall time limit for final output
 
-The -t option is convenient for running simulations on super computing systems (see [[Outputs#Restart]]).
+The -t option is convenient for running simulations on super computing systems (see also [[Outputs#restart-file]]).
 
