@@ -40,3 +40,6 @@ Generally speaking, larger MeshBlocks are better for performance, but it is a ma
 
 Generally, we recommend to use MeshBlocks with at least 32^3 cells, preferably 64^3 cells per process (thread). For [[Adaptive Mesh Refinement]], smaller MeshBlocks like 16^3 are useful allowing more flexibility, but if it is too small the overhead will become significant. However, these numbers depend on computers. Therefore we recommend you to test the performance of your system before you start production runs.
 
+
+#### Changes from the old Athena
+Because we completely redesigned the data structure, the domain decomposition is considerably different from Athena. In Athena, the number of processes in each direction was specified, or automatic decomposition was available. In Athena++, now a user must specify the MeshBlock size explicitly. Also, each MeshBlock is numbered using the Z-ordering (Morton ordering). These changes are maninly for implementation of Adaptive Mesh Refinement.
