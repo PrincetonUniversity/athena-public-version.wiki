@@ -1,7 +1,4 @@
-* Quick note: how to run a MPI job
-
-Specify the size of meshblocks in the input file so that the computational domain is divided evenly among processes. The following example allows you to run a 256^3 simulations on (up to) 64 processors.
-
+# Domain Decomposition: MeshBlock
     <mesh>
     nx1     =    256
     nx2     =    256
