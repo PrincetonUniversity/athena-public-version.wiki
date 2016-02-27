@@ -15,7 +15,7 @@ The MeshBlock size is specified by \<meshblock\> parameters in an input file. Th
     nx2     =    64
     nx3     =    64
 
-The data output for non-parallelized formats (e.g. VTK), one file is generated per MeshBlock regardless of the actual number of processes. We recommend the HDF5 output because it combines all the MeshBlocks and outputs only two files per output timestep. For detailes, see [[Outputs]].
+The data output for non-parallelized formats (e.g. VTK), one file is generated per MeshBlock regardless of the actual number of processes. We recommend the HDF5 output because it combines all the MeshBlocks and outputs only two files per output timestep. For details, see [[Outputs]].
 
 ### MPI Parallelization
 Athena++ is parallelized using standard Message Passing Interface (MPI-2). Each MPI process owns one or more MeshBlocks. The number of MeshBlocks per process may differ, but of course the best load balance is achieved when the computation load is distributed evenly. For MHD, the computational cost of a process is proportional to the number of MeshBlocks, but Athena++ supports weighting based-on actual computational costs when additional physics causes load-inbalance (not available in the current release). To check the load balance, use -m [nproc] option before running the simulation.
