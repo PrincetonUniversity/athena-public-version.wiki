@@ -15,8 +15,10 @@ A variety of command line options have been implemented in Athena. The list of t
 * -i <file> : specify an input file (default = athinput)
 * -r <file> : restart from a restarting file
 * -d <directory> : specify a run dir (default = current dir)
-* -n : testthe input file and quit
+* -n : test an input file and quit
 * -c : show configuration and quit
 * -m <nproc> : output mesh structure and quit (see [[Static Mesh Refinement]])
-* -t hh:mm:ss : wall time limit for final output (see [[Using MPI and OpenMP]])
+* -t hh:mm:ss : set wall time limit for final output
+
+The -t option is convenient for running simulations on super computing systems (see [[Outputs]](#Restart)).
 
