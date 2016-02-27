@@ -22,7 +22,7 @@ Athena++ is parallelized using standard Message Passing Interface (MPI-2). Each 
 
     > athena -i athinput.example -m 64
 
-(This can be done with a single process) This tells you how many MeshBlocks are assigned to each process (see also [[Static Mesh Refinement]]). 
+This can be done with a single process. This tells you how many MeshBlocks are assigned to each process (see also [[Static Mesh Refinement]]). 
 
 In the previous example, up to 64 processes can be launched. To start simulations, simply launch the code using the mpiexec/mpirun commands, etc..
 
