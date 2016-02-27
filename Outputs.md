@@ -46,7 +46,7 @@ This output generates two files per output timestep: .athdf and .athdf.xdmf. The
 
 In order to enable this option, the HDF5 library is needed and the code must be configured with -hdf5 option. Also note that a parallel version of the HDF5 is required for parallel simulations with MPI.
 
-#### Restart File
+#### <a id="Restart">Restart File</a>
 A restarting file (.rst) is used literally for restarting simulations. For example, on many supercomputing systems, the time per one run is limited, and you want to continue your simulations connecting simulations many times. This is a parallel format using MPI-IO, so only one file per output timestep is generated but no external library other than MPI is required. Because this file necessarily contains all the information, the variable field is ignored. When the code is launched with -t the hh:mm:ss option, a restarting file named *.latest.rst that contains the data at the end of the simulation is created. 
 
 To restart a simulation, simply specify a restarting file using the -r option instead of -i
