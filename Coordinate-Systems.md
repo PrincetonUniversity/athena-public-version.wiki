@@ -30,9 +30,18 @@ And then enroll it in Mesh::InitUserMeshProperties:
 
     EnrollUserMeshGenerator(x2dir, MyMeshSpacingX2);
 
-The MeshGenerator function must be a monotonic, 1:1 map function from [0:1] to [rs.x?min:rs.x?max], which returns a coordinate location between rs.x?min:rs.x?max for given x.
+The MeshGenerator function must be a monotonic, 1:1 map function from [0:1] to [rs.x?min:rs.x?max], which returns a coordinate location between rs.x?min:rs.x?max for given x = i/Nx (the logical location of the cell).
 
-For example, let us consider a mesh generator which produces high resolution near the mid-plane in the theta direction in spherical polar coordinates.
+For example, let us consider a mesh generator which produces high resolution near the mid-plane in the theta (x2) direction in spherical polar coordinates.
+
+    Real CompressedX2(Real x, RegionSize rs)
+    {
+      Real t=2.0*x-1.0;
+      Real w=0.5*(t*(t*t+1.0));
+      return w*rs.x2max+(1.0-w)*rs.x2min;
+    }
+
+This function gives mesh spacing proportional to (3 x psi^2 + 1) where psi is the angle from the mid-plane, and the mesh spacing near the pole is about 4 times larger than that near the mid-plane.
 
 For details, see the Programmer Guide.
 
