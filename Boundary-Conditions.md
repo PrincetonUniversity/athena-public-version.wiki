@@ -24,4 +24,8 @@ First, the boundary condition function must be defined. This function has a cert
     void MyBoundary_ix1(MeshBlock *pmb, Coordinates *pco, AthenaArray<Real> &a, FaceField &b,
                         int is, int ie, int js, int je, int ks, int ke);
 
+And then enroll it:
 
+      EnrollUserBoundaryFunction(INNER_X1, MyBoundary_ix1);
+
+For detailes, see the Programmer Guide.
