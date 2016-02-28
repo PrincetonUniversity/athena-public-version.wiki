@@ -30,7 +30,9 @@ And then enroll it in Mesh::InitUserMeshProperties:
 
     EnrollUserMeshGenerator(x2dir, MyMeshSpacingX2);
 
-The MeshGenerator function must be a monotonic, 1:1 map function from [0:1] to [rs.x?min:rs.x?max]. It should return a coordinate location between rs.x?min:rs.x?max for given x. 
+The MeshGenerator function must be a monotonic, 1:1 map function from [0:1] to [rs.x?min:rs.x?max], which returns a coordinate location between rs.x?min:rs.x?max for given x.
+
+For example, let us consider a mesh generator which produces high resolution near the mid-plane in the theta direction in spherical polar coordinates.
 
 For details, see the Programmer Guide.
 
