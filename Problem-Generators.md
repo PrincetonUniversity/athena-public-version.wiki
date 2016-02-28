@@ -21,7 +21,7 @@ A problem generator contains at least four functions:
 This function is called at the beginning of a simulation (both the first run and restarting) for allocating and initializing global variables shared with all the MeshBlocks, and for enrolling user-defined functions. The following functions can be enrolled here:
 * Boundary conditions (see [[Boundary Conditions]])
 * Mesh generator (mesh spacing) (see [[Coordinates]])
-* Source Terms (see the Programmer Guid)
+* Source terms (see the Programmer Guid)
 * Mesh refinement criteria (see [[Adaptive Mesh Refinement]])
 
 #### TerminateUserMeshProperties
