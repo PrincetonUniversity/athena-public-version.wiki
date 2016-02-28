@@ -36,15 +36,15 @@ White space after the parameter name, after the `=', and before the # character 
   * x1min,x1max, etc. (mandatory) : positions of the minimum and maximum surfaces (see [[Coordinates]])
   * x1rat, etc. (optional) : size ratio between neighboring cells in the x1 direction (see [[Coordinates]])
   * ix1_bc,ox1_bc, etc. (mandatory) : boundary conditions (see [[Boundary Conditions]])
-  * num_threads (optional) : maximum number of OpenMP threads
-  * refinement (optional) : enabling adaptive mesh refinement (see [[Adaptive Mesh Refinement]])
+  * num_threads (optional) : maximum number of OpenMP threads (default = 1)
+  * refinement (optional) : enabling adaptive mesh refinement (default = static, see [[Adaptive Mesh Refinement]])
 * \<meshblock\> (optional) : domain decomposition unit (see [[Using MPI and OpenMP]])
   * nx1,nx2,nx3 (mandatory) : the number of the cells in x1,x2,x3 per MeshBlock (decomposition unit)
 * \<refinement[n]\> (optional) : (static) refinement regions ([n] is a number, see [[Static Mesh Refinement]])
   * x1min,x1max, etc. (mandatory) : positions of the refined regions
   * level (mandatory) : refinement level (root level = 0)
 * \<hydro\> (mandatory) : parameters of hydrodynamics
-  * iso_sound_speed (mandatory for isothermal) : sounds speed
+  * iso_sound_speed (mandatory for isothermal) : sounds speed in the isothermal EOS
   * gamma (mandatory for adiabatic) : adiabatic index
 * \<problem\> (optional) : problem specific parameters
   * GM (optional) : enables point source gravity; gravitational constant x mass of the point source
