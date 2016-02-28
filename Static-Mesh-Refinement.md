@@ -26,6 +26,8 @@ Because the code automatically generates MeshBlocks, it is difficult for users t
 
 Then it shows a list of MeshBlocks. Then, based on the total number of MeshBlocks, you should decide how many processes should be used in order to balance the load as much as possible. By specifying nproc after the -m option, it shows the actual load balance. Note that the total number of MeshBlocks can be a weird number, because Athena++ does not solve the overlapping coarse grids where finer MeshBlocks exist. In other words, when a MeshBlock is refined, it creates 8 fine MeshBlocks and destroys 1 coarse MeshBlock, yielding +7 MeshBlocks. Do not worry about this at all, as it is anyway more efficient than solving the unneccesary overlapping coarse regions. Also note that one process can own more than one MeshBlocks, which is especially important when small MeshBlocks are used.
 
+Note that our approach of oct-tree-block based mesh refinement tends to produce a lot of MeshBlocks. A user always should check the mesh structure before running simulations and see it is reasonable.
+
 #### Visualizing the Mesh Structure
 The -m option produces "meshtest.dat" in the working directory. This file contains the (logical) distribution of MeshBlocks, and can be visualized using [[gnuplot|http://www.gnuplot.info/]]. You can see the mesh structure like:
 
