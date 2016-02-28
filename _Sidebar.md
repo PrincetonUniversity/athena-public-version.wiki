@@ -2,6 +2,7 @@
 
 **Getting Started**
 
+* [[Download]]
 * [[Requirements]]
 * [[Quick Start]]
 * [[Tutorial]]
