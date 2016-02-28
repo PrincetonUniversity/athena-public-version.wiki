@@ -1,0 +1,20 @@
+### Input File
+The boundary condition flags must be specified in the input file. 
+
+    <mesh>
+    ix1_bc     = user          # inner-X1 boundary flag
+    ox1_bc     = user          # outer-X1 boundary flag
+    ix2_bc     = outflow       # inner-X2 boundary flag
+    ox2_bc     = outflow       # outer-X2 boundary flag
+    ix3_bc     = periodic      # inner-X3 boundary flag 
+    ox3_bc     = periodic      # outer-X3 boundary flag
+
+The following flags are available:
+* outflow : outflowing (zero-gradient) boundary condition
+* reflecting : reflecting bundary condition
+* periodic : periodic boundary condition
+* polar : geometric boundary condition at the pole, available only for the x2 direction in spherical polar coordinates and its variation
+* user : user-defined boundary condition
+
+### User-Defined Boundary Conditions
+In order to use the user-defined boundary conditions, the user-defined boundary conditions must be enrolled in Mesh::InitUserMeshProperties.
