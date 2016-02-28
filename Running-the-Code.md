@@ -20,7 +20,7 @@ A variety of command line options have been implemented in Athena. The list of t
 * -m <nproc> : output mesh structure and quit (see [[Static Mesh Refinement]])
 * -t hh:mm:ss : set wall time limit for final output
 
-The -t option is convenient for running simulations on super computing systems (see also [[Outputs#restart-file]]).
+The -t option is convenient for running simulations on super computing systems (see also [[Outputs#restart-file]]).  Allow some time for the final output as the code makes the final output after the specified time limit is reached.
 
 ### Overriding Input Parameters
 Some input parameters can be overridden by command line parameters with \<parameter_block\>/\<parameter\>=\<value\> format. For example, if you want to extend the simulation time limit when restarting, 
