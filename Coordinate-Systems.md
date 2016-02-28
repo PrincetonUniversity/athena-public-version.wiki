@@ -22,5 +22,15 @@ While Athena++ uses formulae consistent with non-uniform mesh spacing, too large
 Note that this ratio should be adjusted when resolution is changed. For example, when the number of cells in the direction is doubled, the ratio should be adjusted to square root of the original one to maintain consistency. 
 
 ### User-Defined Mesh Generator
-More generally, any kind of mesh spacing can be used through the user-defined mesh generator. 
+More generally, any kind of mesh spacing can be used through the user-defined mesh generator feature. Similar to the user-defined boundary conditions, define the MeshGenerator function first:
+
+    Real MyMeshSpacingX2(Real x, RegionSize rs);
+
+And then enroll it in Mesh::InitUserMeshProperties:
+
+    EnrollUserMeshGenerator(x2dir, MyMeshSpacingX2);
+
+The MeshGenerator function must be a monotonic, 1:1 map function from [0:1] to [rs.x?min:rs.x?max]. It should return a coordinate location between rs.x?min:rs.x?max for given x. 
+
+For details, see the Programmer Guide.
 
