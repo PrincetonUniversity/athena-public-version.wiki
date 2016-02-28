@@ -33,7 +33,7 @@ The -m option produces "meshtest.dat" in the working directory. This file contai
 
     gnuplot> splot "meshtest.dat" with lines
 
-In the case of 3D, this simply shows the spatial distribution of MeshBlocks in the logical coordinates. In 2D, the third dimension is the SMR level.
+In the case of 3D, this simply shows the spatial distribution of MeshBlocks in the logical coordinates. In 2D, the third dimension is the level of refinement.
 
 ### Data Output
 Because mesh refinement produces a lot of MeshBlocks, we strongly recommend the HDF5 format for data output. This format is much more convenient than other serial formats because it contains a hierarchical structure within one file.
