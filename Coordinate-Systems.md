@@ -42,6 +42,3 @@ For example, let us consider a mesh generator which produces high resolution nea
     }
 
 This function gives mesh spacing proportional to (3 x psi^2 + 1) where psi is the angle from the mid-plane, and the mesh spacing near the pole is about 4 times larger than that near the mid-plane. Note that the code will give you warning if the resulting mesh contains steep change in the mesh size.
-
-For details, see the Programmer Guide.
-
