@@ -1,4 +1,5 @@
-Problem Generators stored in src/pgen contain problem-specific functions and variables. This includes:
+When configuring the code, a problem generator must be specified using the --prob option. Problem generators stored in src/pgen contain problem-specific functions and variables. This includes:
+
 * Initial conditions
 * User-defined boundary conditions
 * User-defined physical source terms
@@ -15,10 +16,18 @@ A problem generator contains at least four functions:
 * void MeshBlock::ProblemGenerator(ParameterInput \*pin)
 * void MeshBlock::UserWorkInLoop(void)
 
-#### InitUserMeshProperties and TerminateUserMeshProperties
+#### InitUserMeshProperties
+This function is for allocating and setting global variables shared with all the MeshBlocks, and for enrolling user-defined functions. The following functions can be enrolled here:
+* Boundary conditions (see [[Boundary Conditions]])
+* Mesh generator (mesh spacing) (see [[Coordinates]])
+* Source Terms (see the Programmer Guid)
+* Mesh refinement criteria (see [[Adaptive Mesh Refinement]])
 
+#### TerminateUserMeshProperties
+This function is called at the end of the simulation, and is used for cleaning up memories allocated in InitUserMeshProperties.
 
 #### ProblemGenerator
+This function sets the initial condition for the problem.
 
 #### UserWorkInLoop
 
