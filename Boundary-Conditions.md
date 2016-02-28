@@ -17,4 +17,10 @@ The following flags are available:
 * user : user-defined boundary condition
 
 ### User-Defined Boundary Conditions
-In order to use the user-defined boundary conditions, the user-defined boundary conditions must be enrolled in Mesh::InitUserMeshProperties.
+In order to use the user-defined boundary conditions, the user-defined boundary conditions must be enrolled in Mesh::InitUserMeshProperties in the problem generator file.
+
+First, the boundary condition function must be defined. This function has a certain prototype:
+    void MyBoundary_ix1(MeshBlock *pmb, Coordinates *pco, AthenaArray<Real> &a, FaceField &b,
+                        int is, int ie, int js, int je, int ks, int ke);
+
+
