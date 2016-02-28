@@ -44,4 +44,13 @@ Users can read parameters from the input file in Mesh::InitUserMeshProperties(Pa
 * Real ParameterInput::GetOrAddReal(std::string block, std::string name, Real value)
 * std::string ParameterInput::GetOrAddString(std::string block, std::string name, std::string value)
 
+The first three functions return a parameter with name in \<block\>. These functions fail when that parameter is not defined in the input file. The latter three functions are similar but with a default value. For example, in order to read a plasma beta parameter named "beta" in the \<problem\> block, 
+
+    Real beta = pin->GetReal("problem", "beta");
+
+And if you want to set a default value if no value is specified in the input file, 
+
+    Real beta = pin->GetReal("problem", "beta", 1000.0);
+
+For details, again, see the Programmer Guide and sample files in the src/pgen directory.
 
