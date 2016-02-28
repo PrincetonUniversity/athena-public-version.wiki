@@ -11,6 +11,16 @@ To select a coordinate system, configure the code with the --coord [coord] optio
 The names of coordinate systems are corresponding to the file names in src/coordinates, and are listed in the help message (use the -h option).
 
 ### Mesh Spacing
-By default, the cell size is simply set evenly; dx = L / N_x.
+By default, the cell size is simply set evenly; dx = L / Nx. It is sometimes convenient to use logarithmic spacing, i.e. the cell size increases (or decreases) by a constant factor r. This is especially useful in spherical polar coodinates so that it can maintain the cell aspect ratio. To enable this, set x1rat, x2rat or x3rat in the \<mesh\> block in the input file.
 
+    <mesh>
+    ...
+    x1rat = 1.01
+
+While Athena++ uses formulae consistent with non-uniform mesh spacing, too large mesh ratio should not be used; it is restricted between 0.9 and 1.1. 
+
+Note that this ratio should be adjusted when resolution is changed. For example, when the number of cells in the direction is doubled, the cell size ratio should be adjusted to square root of the original one to maintain consistency. 
+
+### User-Defined Mesh Generator
+More generally, any kind of mesh spacing can be used through the user-defined mesh generator. 
 
