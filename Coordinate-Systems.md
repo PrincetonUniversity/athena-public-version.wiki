@@ -11,8 +11,6 @@ To select a coordinate system, configure the code with the --coord [coord] optio
 The names of coordinate systems are corresponding to the file names in src/coordinates, and are listed in the help message (use the -h option).
 
 ### Mesh Spacing
-By default, the cell size is simply set evenly;
-
-$$ \Delta x = L / N_x $$
+By default, the cell size is simply set evenly; $ \Delta x = L / N_x $.
 
 
