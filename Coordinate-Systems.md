@@ -19,7 +19,7 @@ By default, the cell size is simply set evenly; dx = L / Nx. It is sometimes con
 
 While Athena++ uses formulae consistent with non-uniform mesh spacing, too large mesh ratio should not be used; it is restricted between 0.9 and 1.1. 
 
-Note that this ratio should be adjusted when resolution is changed. For example, when the number of cells in the direction is doubled, the cell size ratio should be adjusted to square root of the original one to maintain consistency. 
+Note that this ratio should be adjusted when resolution is changed. For example, when the number of cells in the direction is doubled, the ratio should be adjusted to square root of the original one to maintain consistency. 
 
 ### User-Defined Mesh Generator
 More generally, any kind of mesh spacing can be used through the user-defined mesh generator. 
