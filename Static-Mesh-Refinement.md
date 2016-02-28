@@ -1,4 +1,4 @@
-### MEsh Structure
+### Mesh Structure
 The mesh structure in Athena++ is completely different from Athena. Athena used a grid structure like Berger & Colella (1989), in which rectangular finer grids can be placed anywhere in the computing domain. Although the terminology about mesh refinement is not well defined, here we call this a patch-based mesh refinement. In Athena++, we take a different approach which we call the oct-tree-block based mesh refinement. In this approach, the computational domain is split into small MeshBlocks, and each MeshBlock can be refined into smaller eight (in 3D; four in 2D, two in 1D) MeshBlocks self-similarly. This approach is less flexible but much simpler, therefore it is easier to implement and achieve a better performance.
 
 In Athena++, all the levels use the same time step (shared time stepping). This greatly simplifies the code and makes parallelization much easier.
@@ -32,6 +32,9 @@ The -m option produces "meshtest.dat" in the working directory. This file contai
     gnuplot> splot "meshtest.dat" with lines
 
 In the case of 3D, this simply shows the spatial distribution of MeshBlocks in the logical coordinates. In 2D, on the other hand, the third dimension is level, so the mesh structure is shown somewhat more graphically.
+
+### Data Output
+Because mesh refinement produces a lot of MeshBlocks, we strongly recommend the HDF5 format for data output. This format is much more convenient than other serial formats because it contains a hierarchical structure within one file.
 
 ### Changes from the old Athena
 In Athena, the refinement region is called Domain. Each Domain is divided into Grids and one Grid is corresponding to one process. In Athena++, this concept of Domain is discarded, and the computational domain (Mesh) is decomposed into MeshBlocks. The refinement level is now rather a property of each MeshBlock.
