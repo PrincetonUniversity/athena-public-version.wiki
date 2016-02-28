@@ -24,7 +24,12 @@ Because the code automatically generates MeshBlocks, it is difficult for users t
 
 Then it shows a list of MeshBlocks. Then, based on the total number of MeshBlocks, you should decide how many processes should be used in order to balance the load as much as possible. By specifying nproc after the -m option, it shows the actual load balance. Note that the total number of MeshBlocks can be a weird number, because Athena++ does not solve the overlapping coarse grids where finer MeshBlocks exist. In other words, when a MeshBlock is refined, it creates 8 fine MeshBlocks and destroys 1 coarse MeshBlock, yielding +7 MeshBlocks. Do not worry about this at all, as it is anyway more efficient than solving the unneccesary overlapping coarse regions. Also note that one process can own more than one MeshBlocks, which is especially important when small MeshBlocks are used.
 
-### Visualizing the Mesh Structure
+#### Visualizing the Mesh Structure
+The -m option produces "meshtest.dat" in the working directory. This file contains the (logical) distribution of MeshBlocks, and can be visualized using [[gnuplot|http://www.gnuplot.info/]]. You can see the mesh structure like:
+
+    gnuplot> splot "meshtest.dat" with lines
+
+In the case of 3D, this simply shows the spatial distribution of MeshBlocks in the logical coordinates. In 2D, on the other hand, the third dimension is level, so the mesh structure is shown somewhat more graphically.
 
 ### Changes from the old Athena
 In Athena, the refinement region is called Domain. Each Domain is divided into Grids and one Grid is corresponding to one process. In Athena++, this concept of Domain is discarded, and the computational domain (Mesh) is decomposed into MeshBlocks. The refinement level is now rather a property of each MeshBlock.
