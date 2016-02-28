@@ -1,6 +1,7 @@
 ### Problem Generator File
-When configuring the code, a problem generator must be specified using the --prob option. Problem generators stored in src/pgen contain problem-specific functions and variables. This includes:
+When configuring the code, a problem generator must be specified using the --prob option. A list of available problem generators is given in the help message of the configuration script (use -h option).
 
+Problem generators stored in src/pgen contain problem-specific functions and variables. This includes:
 * Initial conditions
 * User-defined boundary conditions
 * User-defined physical source terms
