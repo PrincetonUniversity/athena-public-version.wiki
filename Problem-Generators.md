@@ -28,12 +28,12 @@ This function is called at the beginning of a simulation (both the first run and
 This function is called at the end of the simulation for cleaning up the resources allocated in InitUserMeshProperties.
 
 #### ProblemGenerator
-This function sets the initial condition for the problem. For hydrodynamics, the cell-centered conservative variables must be set here. The face-centered magnetic fields also must be set for MHD.
+This function sets the initial condition for the problem. For hydrodynamics, the cell-centered conservative variables (phydro-\>u) must be set here. The face-centered magnetic fields (pfield-\>bx1f, bx2f, and bx3f) also must be set for MHD.
 
 For details, see the Programmer Guide and sample files in the src/pgen directory.
 
 #### UserWorkInLoop
-This function is called at the end of every timestep (note: it is not called at the half timestep). 
+This function is called at the end of every timestep (note: it is not called at the half timestep). A user can do analysis in this function. This is intended only for analysis, and not for manipulating the data. In such a case, one should use a user-defined source term function and/or the boundary conditions.
 
 ### Reading Parameters from the Input File
 Users can read parameters from the input file in Mesh::InitUserMeshProperties(ParameterInput \*pin) and MeshBlock::ProblemGenerator(ParameterInput \*pin). For this purpose, the following functions are provided:
