@@ -1,3 +1,4 @@
+### Problem Generator File
 When configuring the code, a problem generator must be specified using the --prob option. Problem generators stored in src/pgen contain problem-specific functions and variables. This includes:
 
 * Initial conditions
@@ -17,19 +18,30 @@ A problem generator contains at least four functions:
 * void MeshBlock::UserWorkInLoop(void)
 
 #### InitUserMeshProperties
-This function is for allocating and setting global variables shared with all the MeshBlocks, and for enrolling user-defined functions. The following functions can be enrolled here:
+This function is called at the beginning of a simulation (both the first run and restarting) for allocating and initializing global variables shared with all the MeshBlocks, and for enrolling user-defined functions. The following functions can be enrolled here:
 * Boundary conditions (see [[Boundary Conditions]])
 * Mesh generator (mesh spacing) (see [[Coordinates]])
 * Source Terms (see the Programmer Guid)
 * Mesh refinement criteria (see [[Adaptive Mesh Refinement]])
 
 #### TerminateUserMeshProperties
-This function is called at the end of the simulation, and is used for cleaning up memories allocated in InitUserMeshProperties.
+This function is called at the end of the simulation for cleaning up the resources allocated in InitUserMeshProperties.
 
 #### ProblemGenerator
-This function sets the initial condition for the problem.
+This function sets the initial condition for the problem. For hydrodynamics, the cell-centered conservative variables must be set here. The face-centered magnetic fields also must be set for MHD.
+
+For details, see the Programmer Guide and sample files in the src/pgen directory.
 
 #### UserWorkInLoop
+This function is called at the end of every timestep (note: it is not called at the half timestep). 
 
+### Reading Parameters from the Input File
+Users can read parameters from the input file in Mesh::InitUserMeshProperties(ParameterInput \*pin) and MeshBlock::ProblemGenerator(ParameterInput \*pin). For this purpose, the following functions are provided:
+* int ParameterInput::GetInteger(std::string block, std::string name)
+* Real ParameterInput::GetReal(std::string block, std::string name)
+* std::string GetString(std::string block, std::string name)
+* int ParameterInput::GetOrAddInteger(std::string block, std::string name, int value)
+* Real ParameterInput::GetOrAddReal(std::string block, std::string name, Real value)
+* std::string ParameterInput::GetOrAddString(std::string block, std::string name, std::string value)
 
 
