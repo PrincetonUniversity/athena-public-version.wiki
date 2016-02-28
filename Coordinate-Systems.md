@@ -37,11 +37,11 @@ For example, let us consider a mesh generator which produces high resolution nea
     Real CompressedX2(Real x, RegionSize rs)
     {
       Real t=2.0*x-1.0;
-      Real w=0.5*(t*(t*t+1.0));
+      Real w=0.25*(t*(t*t+1.0))+0.5;
       return w*rs.x2max+(1.0-w)*rs.x2min;
     }
 
-This function gives mesh spacing proportional to (3 x psi^2 + 1) where psi is the angle from the mid-plane, and the mesh spacing near the pole is about 4 times larger than that near the mid-plane.
+This function gives mesh spacing proportional to (3 x psi^2 + 1) where psi is the angle from the mid-plane, and the mesh spacing near the pole is about 4 times larger than that near the mid-plane. Note that the code will give you warning if the resulting mesh contains steep change in the mesh size.
 
 For details, see the Programmer Guide.
 
