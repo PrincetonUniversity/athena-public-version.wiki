@@ -12,5 +12,9 @@ The names of coordinate systems are corresponding to the file names in src/coord
 
 ### Mesh Spacing
 By default, the cell size is simply set evenly; $ \Delta x = L / N_x $.
+```math
+ \left( \sum_{k=1}^n a_k b_k \right)^{!!2} \leq
+ \left( \sum_{k=1}^n a_k^2 \right) \left( \sum_{k=1}^n b_k^2 \right)
+```
 
 
