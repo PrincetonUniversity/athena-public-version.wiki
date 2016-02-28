@@ -16,6 +16,8 @@ The following flags are available:
 * polar : geometric boundary condition at the pole, available only for the x2 direction in spherical polar coordinates and its variation
 * user : user-defined boundary condition
 
+Note that in cylindrical and spherical polar coordinates, the azimuthal direction must be periodic.
+
 ### User-Defined Boundary Conditions
 In order to use the user-defined boundary conditions, the user-defined boundary conditions must be enrolled in Mesh::InitUserMeshProperties in the problem generator file.
 
