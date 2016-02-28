@@ -17,7 +17,7 @@ Here, the x?min and x?max set the region covered by this resolution, and level i
 
 Also do not forget to set the \<meshblock\> size (see [[Using MPI and OpenMP]]), otherwise the meshblock size is the same as the whole root grid. For a better flexibility (i.e., higher adaptivity, more efficient grid generation), smaller MeshBlocks are better but it is trade-off between performance and flexibility. We recommend at least 16^3 cells per MeshBlock. 
 
-### Checking the Mesh
+### Checking the Mesh Structure
 Because the code automatically generates MeshBlocks, it is difficult for users to predict how many MeshBlocks exists, and how many processes are required for efficient parallel simulation.
 
 ### Changes from the old Athena
