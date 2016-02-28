@@ -15,5 +15,12 @@ A problem generator contains at least four functions:
 * void MeshBlock::ProblemGenerator(ParameterInput \*pin)
 * void MeshBlock::UserWorkInLoop(void)
 
-#### InitUserMeshProperties
+#### InitUserMeshProperties and TerminateUserMeshProperties
+
+
+#### ProblemGenerator
+
+#### UserWorkInLoop
+
+
 
