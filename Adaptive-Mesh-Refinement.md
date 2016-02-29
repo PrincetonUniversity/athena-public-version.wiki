@@ -40,4 +40,18 @@ When a MeshBlock is flagged to be refined, it is always refined at the end of th
 ### Running AMR Simulations
 As discussed in [[Using MPI and OpenMP]], the size of MeshBlocks should be determined considering the balance between flexibility and performance. For AMR, it is also important for load balancing. If a process has only a few MeshBlocks, the difference of computational load can be significant. If one process has about 10 MeshBlocks, the load difference is only about 10% (assuming all the MeshBlocks have the same costs), which is probably acceptable. A user must choose the MeshBlock size carefully.
 
-In the initialization process, the code check the refinment criteria on all the MeshBlocks. If refinement is needed, it creates finer MeshBlocks and call Problem Generator. It repeats this process until the refinement criteria are satisfied. This process ensures that the initial condition is resolved well enough, but it is difficult to predict how many MeshBlocks are created in advance. The [[-m option|Using MPI and OpenMP#mpi-paralellization]] does not work here
+In the initialization process, the code check the refinment criteria on all the MeshBlocks. If refinement is needed, it creates finer MeshBlocks and call Problem Generator. It repeats this process until the refinement criteria are satisfied. This process ensures that the initial condition is resolved well enough, but it is difficult to predict how many MeshBlocks are created in advance. The [[-m option|Using MPI and OpenMP#mpi-paralellization]] does not work here because the code does not run the problem generator in this mode and therefore refinement is not performed.
+
+In order to assign an adequate number of processes for an AMR simulation, "two step initialization" is needed. First, run the simulation just one zero step with restarting output, just for creating the initial condition. This can be done as a serial run, but if it requires a large memory or you want to save time, more processes can be used.
+
+    > mpiexec -n 16 athena -i athinput.amrexample time/nlim=0
+
+The created restarting file contains all the refined MeshBlocks. Then use the -m option for this restarting file to check the number of MeshBlocks, and determine how many processes are needed for the simulation.
+
+    > athena -r amrexample.out1.00000.rst -m 64
+
+Then run the simulation with the restarting file.
+
+    > mpiexec -n 64 athena -r amrexample.out1.00000.rst
+
+Note that this technique can be used also for adjusting the number of processes during the simulation. If the number of MeshBlocks significantly changes, you can increase or decrease the number of processes when you restart the simulation.
