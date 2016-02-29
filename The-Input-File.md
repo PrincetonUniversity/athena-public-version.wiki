@@ -38,6 +38,8 @@ White space after the parameter name, after the `=', and before the # character 
   * ix1_bc,ox1_bc, etc. (mandatory) : boundary conditions (see [[Boundary Conditions]])
   * num_threads (optional) : maximum number of OpenMP threads (default = 1)
   * refinement (optional) : enabling adaptive mesh refinement (default = static, see [[Adaptive Mesh Refinement]])
+  * numlevel (optional) : the number of AMR refinement levels (default = 1, see [[Adaptive Mesh Refinement]])
+  * derefine_count (optional) : the number of timesteps required before derefinement (default = 1, see [[Adaptive Mesh Refinement]])
 * \<meshblock\> (optional) : domain decomposition unit (see [[Using MPI and OpenMP]])
   * nx1,nx2,nx3 (mandatory) : the number of the cells in x1,x2,x3 per MeshBlock (decomposition unit)
 * \<refinement[n]\> (optional) : (static) refinement regions ([n] is a number, see [[Static Mesh Refinement]])
