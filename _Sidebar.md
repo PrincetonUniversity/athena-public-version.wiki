@@ -18,6 +18,7 @@
 * [[Running the Code]]
 * [[Outputs]]
 * [[Analysis Tools]]
+* [[Reading data into Python]]
 * [[Using MPI and OpenMP]]
 * [[Static Mesh Refinement]]
 * [[Adaptive Mesh Refinement]]
