@@ -11,7 +11,7 @@ The following options are available (as of March, 2016). [...] means a parameter
 + --eos [eos] : select an equation-of-state (adiabatic or isothermal)
 + --flux [riemann_solver] : select a Riemann solver
 + --order [reconstruction] : select a spatial reconstruction algorhithm (currently plm only)
-+ --fint [integrator] : select hydro time-integration algorithm (currently vl2 only)
++ --fint [integrator] : select a hydro time-integration algorithm (currently vl2 only)
 + --cxx [compiler] : select a C++ compiler
 + -b : enable magnetic field
 + -s : enable special relativity
