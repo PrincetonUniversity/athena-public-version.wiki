@@ -33,7 +33,7 @@ White space after the parameter name, after the `=', and before the # character 
   * tlim (mandatory) : time limit in computing time
 * \<mesh\> (mandatory) : grid configuration
   * nx1,nx2,nx3 (mandatory) : the number of cells in the x1,x2,x3 directions (nx3=1 means 2D, nx2=1 does 1D)
-  * x1min,x1max, etc. (mandatory) : positions of the minimum and maximum surfaces (see [[Coordinate Systems]])
+  * x1min,x1max, etc. (mandatory) : positions of the minimum and maximum surfaces (i.e., the box size)
   * x1rat, etc. (optional) : size ratio between neighboring cells in the x1 direction (see [[Coordinate Systems]])
   * ix1_bc,ox1_bc, etc. (mandatory) : boundary conditions (see [[Boundary Conditions]])
   * num_threads (optional) : maximum number of OpenMP threads (default = 1)
