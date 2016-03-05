@@ -12,7 +12,7 @@ Problem generators stored in src/pgen contain problem-specific functions and var
 
 It will probably be necessary to read the Programmer Guide in order to understand the data structures and Mesh in Athena++ well enough to write a new problem generator. The existing files in the /src/prob directory can be used as starting templates. In this section, we briefly explain the structure of problem generators.
 
-A problem generator contains at least four functions:
+A problem generator file contains at least four functions:
 * void Mesh::InitUserMeshProperties(ParameterInput \*pin)
 * void Mesh::TerminateUserMeshProperties(void)
 * void MeshBlock::ProblemGenerator(ParameterInput \*pin)
@@ -21,7 +21,7 @@ A problem generator contains at least four functions:
 #### InitUserMeshProperties
 This function is called at the beginning of a simulation (both the first run and restarting) for allocating and initializing global variables shared with all the MeshBlocks, and for enrolling user-defined functions. The following functions can be enrolled here:
 * Boundary conditions (see [[Boundary Conditions]])
-* Mesh generator (mesh spacing) (see [[Coordinates]])
+* Mesh generator (mesh spacing) (see [[Coordinate Systems]])
 * Source terms (see the Programmer Guid)
 * Mesh refinement criteria (see [[Adaptive Mesh Refinement]])
 
