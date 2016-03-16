@@ -1,5 +1,5 @@
 ### Configuration Script
-The configuration script (configure.py in the code root directory) is written in Python. Python 2.7 or above is required. Older version may work fine with argparse.py, but this is not officially supported. The configuration script selects a set of source codes and generate Makefile according to specified options. In order to see the list of available options, move to the code root directory and type:
+The configuration script (configure.py in the code root directory) is written in Python. Python 2.7 or above is required to run it (older version may work with argparse.py but are not officially supported). The configuration script selects a the source code and generates a Makefile according to specified options. In order to see the list of available options, within the code root directory use:
 
     > python configure.py -h
 
@@ -21,9 +21,9 @@ The following options are available (as of March, 2016). [...] means a parameter
 + -hdf5 : enable HDF5 Output 
 + --ifov IFOV : number of internal hydro output variables (see ***)
 
-Some combinations are prohibited. For example, you cannot use the HLLD approximate Riemann solver without enabling magnetic fields (-b). In such cases, the script will give you warnings. The ordering of options does not matter. Also, a certain set of options are required for some problem generators (files for setting the initial and boundary conditions, etc.), but the script cannot warn it against you.
+Some combinations are prohibited. For example, you cannot use the HLLD approximate Riemann solver without enabling magnetic fields (-b). In most (but not necessarily all!) such cases, the script will issue a warning and quit. The order of options does not matter.  Note that certain sets of options are required for some problem generators (e.g. an MHD problem requires that magnetic fields be enabled), but the script does not check this automatically.
 
-Because mesh refinement (both static and adaptive) is implemented as a part of the main code, you do not need to specify any option to use it.
+Because mesh refinement (both static and adaptive) is fully integrated into the underlying algorithms, options are not needed to use it.
 
 ##### Example 1:
 The linear-wave propagation test on a single core without magnetic fields using the HLLC approximate Riemann solver:
@@ -41,7 +41,7 @@ The MHD torus problem (like Stone & Pringle 2001) in spherical-polar coordinates
     > python configure.py --prob sphtorus --coord spherical_polar -b --flux hlld --cxx icc -mpi -omp -hdf5
 
 #### Recommended options
-While Athena++ supports many different algorithms, some are better than others. For hydrodynamics without magnetic fields, we recommend the HLLC (hllc) or Roe's (roe) approximate Riemann solvers, because they can capture all the hydrodynamic waves (two sound waves and one entropy wave) and are accurate. For MHD, the HLLD or Roe's solvers are recommened. Especially, HLLD is almost as accurate as Roe but it is somewhat faster and more robust in most situations.
+While Athena++ supports many different algorithms, some are better than others. For hydrodynamics without magnetic fields, we recommend the HLLC (hllc) or Roe's (roe) approximate Riemann solvers, because they can capture all the hydrodynamic waves (two sound waves and one entropy wave) and are accurate. For MHD, the HLLD or Roe's solvers are recommened.  The HLLD solver is almost as accurate as Roe's, but it is somewhat faster and more robust in most situations.
 
 #### Changes from old Athena
 + \+ OpenMP parallelization
