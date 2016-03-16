@@ -1,6 +1,6 @@
 ### Download the Code
 
-On your machine, go to the parent directory you want for the code. Clone the repository:
+Within the parent directory you want to use for the code, clone the repository:
 
     > git clone https://github.com/PrincetonUniversity/athena.git
 
@@ -8,7 +8,7 @@ You may be asked for your GitHub account credentials if they are not stored. Thi
 
 ### Testing that the code runs
 
-A quick way of testing that the code works on the machine is to run the regression test suite. From inside the `athena/` directory, go to the regression directory and run the tests:
+A quick way of testing that the code works is to run the regression test suite. From within the `athena/` directory, go to the regression directory and run the tests:
 
     > cd tst/regression
     > python run_tests.py
@@ -17,7 +17,7 @@ This may take several minutes, at the end of which a summary will be printed.
 
 ### Configuring and compiling
 
-Athena++ is compiled from an automatically generated makefile. From the top-level directory, the code can be configured and compiled as follows:
+Athena++ is compiled from an automatically generated `Makefile`. From the top-level directory, the code can be configured and compiled as follows:
 
     > python configure.py <options>
     > make clean
@@ -30,6 +30,6 @@ This places the executable `athena` in the `bin/` directory. Available configura
 The code is easily run by specifying an input file:
 
     > cd bin
-    > ./athena -i <path to input file>
+    > ./athena -i <path/filename>
 
 Additional command line options are covered in [[Running the Code]].
