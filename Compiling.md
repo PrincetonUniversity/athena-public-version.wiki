@@ -1,5 +1,5 @@
 ### Makefile
-The configuration script creates Makefile in the code directory, and you can build the code using standard make. Before building the code, it is strongly recommended to clean up temporary files.
+The configuration script creates a `Makefile` in the top-level directory, and you can build the code using standard make tools. Before building the code, it is strongly recommended that any stale or temporary files created by previous compilations be cleaned up.
 
     > make clean
 
@@ -7,14 +7,14 @@ Then simply,
 
     > make
 
-As Athena++ is fairly big, compilation may take a while. You can speed up this process using parallel make
+Depending on the compiler and level of optimization, the compilation may take a while. You can speed it up using parallel make
 
     > make -j
 
-The executable binary file is stored in bin/athena.
+This process creates the executable `bin/athena`.
 
-### Modifying Makefile
-On some machines, compilers may have different commands. For example, on some Cray systems, 'CC' is used no matter which compiler environment is selected. In this case, you need to modify Makefile accordingly.
+### Modifying the Makefile
+On some machines, compilers may have different names, or may have different options. For example, on some Cray systems, 'CC' is used no matter which compiler environment is selected.  In this case, the Makefile may be edited accordingly.
 
-### For the best performance
-On Intel-based systems (e.g. Cray XC40), we strongly recommend to use the Intel C++ Compiler (icc, version 15 or later) because it is significantly faster than other compilers. If you want to try more aggressive optimization, you can use "-fast" option which enables the most aggressive optimization. Also, static linking (-static) improves the performance of massively parallel simulations.
+### For best performance
+On Intel-based systems, we strongly recommend use of the Intel C++ Compiler suite (icc, version 15 or later) because it results in a significantly faster executable than other compilers. If you want to try more aggressive optimization, try the "-fast" option.  Also, static linking (-static) may improve the performance of highly parallel simulations.
