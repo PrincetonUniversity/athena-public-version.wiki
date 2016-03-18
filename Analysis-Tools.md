@@ -9,7 +9,7 @@ To visualize VTK or HDF5 files, there are some options publicly available, such 
 
 To read HDF5 data with VisIt or ParaView, load the corresponding .xdmf (eXtensible Data Model and Format) files which tell the software how to read the .athdf files. For now all the variables are stored as scalar. As this is inconvenient, we provide typical variable expression files for VisIt in the vis/vtk directory. You can load these files from Controls-\>Expressions.
 
-### Reading the Data into Python
+### Reading Data into Python
 See [[Reading data into Python]].
 
 ### Reading .athdf Files
