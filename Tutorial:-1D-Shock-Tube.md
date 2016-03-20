@@ -4,12 +4,11 @@ This is a step-by-step introduction to run the 1D Shock Tube test problem with A
     > cd athena
 
 2. Configure the code
+
     > python configure.py --prob shock_tube
 
     Your Athena++ distribution has now been configured with the following options:
-
       Problem generator:       shock_tube
-
       Coordinate system:       cartesian
 
       Equation of state:       adiabatic
