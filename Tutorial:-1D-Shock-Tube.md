@@ -2,7 +2,7 @@ This is a step-by-step introduction to run the 1D Shock Tube test problem with A
 
 1. Move into the Athena++ code root directory
 
-    > cd athena
+      > cd athena
 
 2. Configure the code
 
