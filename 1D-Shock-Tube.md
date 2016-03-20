@@ -1,3 +1,5 @@
+### Sod's Shock Tube Test
+
 This is a step-by-step introduction to run the 1D Sod Shock Tube test problem with Athena++. For simplicity, the GNU C++ compiler (default) is used. 
 
 0\. Move into the Athena++ code root directory
@@ -44,7 +46,7 @@ Your Athena++ distribution has now been configured with the following options:
     > mkdir work
     > cd work
 
-5\. Copy the sample input file to the working directory.
+5\. Copy the sample input file to the working directory
 
     > cp ~/athena/inputs/hydro/athinput.sod .
 
@@ -89,10 +91,55 @@ Sod.block0.out1.00004.tab  Sod.block0.out1.00011.tab  Sod.block0.out1.00018.tab 
 Sod.block0.out1.00005.tab  Sod.block0.out1.00012.tab  Sod.block0.out1.00019.tab  Sod.hst
 ``` 
 
-8\. To plot the data in one of the .tab files, your favorite graphics package can be used. Here is an example of plotting the density (3rd column in the file) using [[gnuplot|http://www.gnuplot.info/]].
+8\. To plot the data in one of the .tab files
+
+Any plotting software you like can be used. Here is an example of plotting the density (3rd column in the file) using [[gnuplot|http://www.gnuplot.info/]].
 
 ```
 > gnuplot
 gnuplot> plot "Sod.block0.out1.00025.tab" using 2:3 with lines
 ```
 ![Sod Test Result](https://github.com/PrincetonUniversity/athena/wiki/images/sod.png)
+
+Try plotting other variables (other columns in the .tab file; see the header), and variables at other times (other .tab files). You can also try making a movie by reading all the .tab files and making plots using the data in each file. 
+
+### Brio-Wu MHD Shock Tube Test
+Another shock-tube test including magnetic fields can be done very similarly.
+
+9\. Reconfigure the code to enable magnetic fields, then make it
+```
+> cd ~/athena
+> python configure
+> python configure.py --prob shock_tube -b
+Your Athena++ distribution has now been configured with the following options:
+  Problem generator:       shock_tube
+  Coordinate system:       cartesian
+  Equation of state:       adiabatic
+  Riemann solver:          hlle
+  Reconstruction method:   plm
+  Hydro integrator:        vl2
+  Magnetic fields:         ON
+  Special relativity:      OFF
+  General relativity:      OFF
+  Frame transformations:   OFF
+  Viscosity:               OFF
+  Compiler and flags:      g++  -O3
+  Debug flags:             OFF
+  Linker flags:
+  MPI parallelism:         OFF
+  OpenMP parallelism:      OFF
+  HDF5 Output:             OFF
+  Internal hydro outvars:  0
+> make clean
+> make
+```
+
+10\. Copy the sample input file to the working directory
+    > cd ~/work
+    > cp ~/athena/inputs/mhd/athinput.bw .
+
+11\. Run the code using the input file
+    > ~/athena/bin/athena -i athinput.bw
+
+12\. Plot the results
+
