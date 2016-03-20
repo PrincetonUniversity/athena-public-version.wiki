@@ -135,10 +135,12 @@ Your Athena++ distribution has now been configured with the following options:
 ```
 
 10\. Copy the sample input file to the working directory
+
     > cd ~/work
     > cp ~/athena/inputs/mhd/athinput.bw .
 
 11\. Run the code using the input file
+
     > ~/athena/bin/athena -i athinput.bw
 
 12\. Plot the results
