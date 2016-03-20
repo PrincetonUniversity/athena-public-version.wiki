@@ -1,13 +1,13 @@
 This is a step-by-step introduction to run the 1D Shock Tube test problem with Athena++. For simplicity, the GNU C++ compiler (default) is used. 
 
-1. Move into the Athena++ code root directory
+\1. Move into the Athena++ code root directory
 ```
-    > cd athena
+> cd athena
 ```
-2. Configure the code
-
-    > python configure.py --prob shock_tube
-The configuration parameters will be shown on the screen.
+\2. Configure the code
+```
+> python configure.py --prob shock_tube
+```
 
 3. Clean up any old files from the last compilation
 
