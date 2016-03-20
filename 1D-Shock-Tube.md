@@ -106,7 +106,7 @@ Try plotting other variables (other columns in the .tab file; see the header), a
 ### Brio-Wu MHD Shock Tube Test
 Another shock-tube test including magnetic fields can be done very similarly.
 
-9\. Reconfigure the code to enable magnetic fields, then make it
+9\. Reconfigure the code to enable magnetic fields (-b), then make it
 ```
 > cd ~/athena
 > python configure.py --prob shock_tube -b
