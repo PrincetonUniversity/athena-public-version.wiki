@@ -1,6 +1,6 @@
 ### Sod's Shock Tube Test
 
-This is a step-by-step introduction to run the 1D Sod Shock Tube test problem with Athena++. For simplicity, the GNU C++ compiler (default) is used. 
+This is a step-by-step introduction to run the 1D Sod Shock Tube test problem with Athena++. For simplicity, the GNU C++ compiler (default) is used. If you want to use other compiler, see [[Configuration]].
 
 0\. Move into the Athena++ code root directory
 
