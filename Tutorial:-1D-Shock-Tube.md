@@ -30,9 +30,10 @@ Your Athena++ distribution has now been configured with the following options:
 ```
 
 3\. Clean up any old files from the last compilation
+
     > make clean
 
-4. Build the code. The executable file will be created in bin/.
+4\. Build the code. The executable file will be created in bin/.
 
     > make
 
