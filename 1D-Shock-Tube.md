@@ -109,7 +109,6 @@ Another shock-tube test including magnetic fields can be done very similarly.
 9\. Reconfigure the code to enable magnetic fields, then make it
 ```
 > cd ~/athena
-> python configure
 > python configure.py --prob shock_tube -b
 Your Athena++ distribution has now been configured with the following options:
   Problem generator:       shock_tube
