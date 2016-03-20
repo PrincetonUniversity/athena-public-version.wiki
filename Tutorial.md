@@ -2,9 +2,9 @@ This tutorial provides a basic introduction to running Athena++.  It is where al
 
 ### Contents
 
-* 1D Hydrodynamics
-* 2D MHD
-* Modifying the Input File
-* Cylindrical and Spherical Polar Coordinates
-* Running 3D MHD with OpenMP and MPI
-* Adaptive Mesh Refinement
+1. [[1D Hydrodynamics|Tutorial: 1D Shock Tube]]
+2. 2D MHD
+3. Modifying the Input File
+4. Cylindrical and Spherical Polar Coordinates
+5. Running 3D MHD with OpenMP and MPI
+6. Adaptive Mesh Refinement
