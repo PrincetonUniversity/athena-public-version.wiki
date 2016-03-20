@@ -49,6 +49,8 @@ Your Athena++ distribution has now been configured with the following options:
     > cp ~/athena/inputs/hydro/athinput.sod .
 
 6\. Run the code using the input file
+
+The code will print information about each time step, and finish with diagnostic information like zone-cycles/second. 
 ```
 > ~/athena/bin/athena -i athinput.sod
 RootGrid = 1 x 1 x 1
@@ -70,4 +72,26 @@ tlim=2.50000000000000e-01 nlim=-1
 
 cpu time used  = 5.00000007450581e-02
 zone-cycles/cpu_second = 1.79200000000000e+06
+```
+
+7\. The code should have produced a series of .tab files, and a history file:
+
+The .tab files are formatted tables of the dependent variables output every 0.01 in problem time (the type and frequency of outputs are set by parameters in the input file).
+
+```
+> ls
+athinput.sod               Sod.block0.out1.00006.tab  Sod.block0.out1.00013.tab  Sod.block0.out1.00020.tab
+Sod.block0.out1.00000.tab  Sod.block0.out1.00007.tab  Sod.block0.out1.00014.tab  Sod.block0.out1.00021.tab
+Sod.block0.out1.00001.tab  Sod.block0.out1.00008.tab  Sod.block0.out1.00015.tab  Sod.block0.out1.00022.tab
+Sod.block0.out1.00002.tab  Sod.block0.out1.00009.tab  Sod.block0.out1.00016.tab  Sod.block0.out1.00023.tab
+Sod.block0.out1.00003.tab  Sod.block0.out1.00010.tab  Sod.block0.out1.00017.tab  Sod.block0.out1.00024.tab
+Sod.block0.out1.00004.tab  Sod.block0.out1.00011.tab  Sod.block0.out1.00018.tab  Sod.block0.out1.00025.tab
+Sod.block0.out1.00005.tab  Sod.block0.out1.00012.tab  Sod.block0.out1.00019.tab  Sod.hst
+``` 
+
+8\. To plot the data in one of the .tab files, your favorite graphics package can be used. Here is an example of plotting the density (3rd column in the file) using [[gnuplot|http://www.gnuplot.info/]].
+
+```
+> gnuplot
+gnuplot> plot "Sod.block0.out1.00025.tab" using 2:3 with lines
 ```
