@@ -62,4 +62,12 @@ Setup complete, entering main loop...
 cycle=0 time=0.00000000000000e+00 dt=1.32055352301331e-03
 cycle=1 time=1.32055352301331e-03 dt=8.96163836433927e-04
 ...
+cycle=350 time=2.50000000000000e-01 dt=7.11985791492906e-04
+
+Terminating on time limit
+time=2.50000000000000e-01 cycle=350
+tlim=2.50000000000000e-01 nlim=-1
+
+cpu time used  = 5.00000007450581e-02
+zone-cycles/cpu_second = 1.79200000000000e+06
 ```
