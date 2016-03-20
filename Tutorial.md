@@ -2,7 +2,7 @@ This tutorial provides a basic introduction to running Athena++.  It is where al
 
 ### Contents
 
-1. [[1D Hydrodynamics|Tutorial: 1D Shock Tube]]
+1. [[1D Hydrodynamics|1D Shock Tube]]
 2. 2D MHD
 3. Modifying the Input File
 4. Cylindrical and Spherical Polar Coordinates
