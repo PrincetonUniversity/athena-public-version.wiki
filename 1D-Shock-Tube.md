@@ -1,6 +1,6 @@
 ### Sod's Shock Tube Test
 
-This is a step-by-step introduction to run the 1D Sod Shock Tube test problem with Athena++. For simplicity, the GNU C++ compiler (default) is used. If you want to use other compiler, see [[Configuration]].
+This is a step-by-step introduction to run the 1D Sod Shock Tube test problem with Athena++. For simplicity, the GNU C++ compiler (default) is used. If you want to use other compiler, see [[Configuring]].
 
 0\. Move into the Athena++ code root directory
 
@@ -15,7 +15,7 @@ Your Athena++ distribution has now been configured with the following options:
   Problem generator:       shock_tube
   Coordinate system:       cartesian
   Equation of state:       adiabatic
-  Riemann solver:          hlle
+  Riemann solver:          hlle\
   Reconstruction method:   plm
   Hydro integrator:        vl2
   Magnetic fields:         OFF
