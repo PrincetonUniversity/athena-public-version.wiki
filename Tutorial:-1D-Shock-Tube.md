@@ -28,12 +28,18 @@ Your Athena++ distribution has now been configured with the following options:
   Internal hydro outvars:  0
 ```
 
-3\. Clean up any old files from the last compilation
+2\. Clean up any old files from the last compilation
 
     > make clean
 
-4\. Build the code. The executable file will be created in bin/.
+3\. Build the code. The executable file will be created in bin/.
 
     > make
+
+4\. Create a working directory somewhere and move there
+
+    > cd ~
+    > mkdir work
+    > cd work
 
 
