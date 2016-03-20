@@ -1,4 +1,4 @@
-This is a step-by-step introduction to run the 1D Shock Tube test problem with Athena++. For simplicity, the GNU C++ compiler (default) is used. 
+This is a step-by-step introduction to run the 1D Sod Shock Tube test problem with Athena++. For simplicity, the GNU C++ compiler (default) is used. 
 
 0\. Move into the Athena++ code root directory
 
@@ -44,6 +44,8 @@ Your Athena++ distribution has now been configured with the following options:
     > mkdir work
     > cd work
 
-5\. Copy the sample input file
+5\. Copy the sample input file to the working directory.
 
-    > cp ~/athena/
+    > cp ~/athena/inputs/hydro/athinput.sod .
+
+6\. Run the code using the input file
