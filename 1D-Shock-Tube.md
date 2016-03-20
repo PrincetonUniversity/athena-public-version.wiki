@@ -156,7 +156,7 @@ To familiarize yourself with Athena++, play with it for a while. Here are some s
 
 You can use Roe or HLLC for hydrodynamics, Roe or HLLD for MHD. These are better than the HLLE solver. To specify a Riemann solver, configure the code with --flux [rsolver] option like
 
-    > python configure.py --prob shock_tube -b --flux roe
+    > python configure.py --prob shock_tube --flux roe
     > python configure.py --prob shock_tube -b --flux hlld
 
 
