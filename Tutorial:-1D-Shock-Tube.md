@@ -3,6 +3,8 @@ This is a step-by-step introduction to run the 1D Shock Tube test problem with A
 0\. Move into the Athena++ code root directory
 
     > cd athena
+    > pwd
+    /home/(yourname)/athena
 
 1\. Configure the code
 ```
@@ -42,4 +44,6 @@ Your Athena++ distribution has now been configured with the following options:
     > mkdir work
     > cd work
 
+5\. Copy the sample input file
 
+    > cp ~/athena/
