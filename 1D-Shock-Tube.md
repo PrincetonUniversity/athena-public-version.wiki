@@ -154,7 +154,7 @@ gnuplot> plot "Brio-Wu.block0.out1.00040.tab" using 2:3 with lines
 To familiarize yourself with Athena++, play with it for a while. Here are some suggestions:
 * Different Riemann Solvers
 
-You can use Roe or HLLC for hydrodynamics, Roe or HLLD for MHD. These are better than the HLLE solver.
+You can use Roe or HLLC for hydrodynamics, Roe or HLLD for MHD. These are better than the HLLE solver. To specify a Riemann solver, configure the code with --flux [rsolver] option
 
 * Other parameter sets
 
