@@ -49,3 +49,17 @@ Your Athena++ distribution has now been configured with the following options:
     > cp ~/athena/inputs/hydro/athinput.sod .
 
 6\. Run the code using the input file
+```
+> ~/athena/bin/athena -i athinput.sod
+RootGrid = 1 x 1 x 1
+MeshBlock 0, rank = 0, lx1 = 0, lx2 = 0, lx3 = 0, level = 0
+is=2 ie=257 x1min=-0.5 x1max=0.5
+js=0 je=0 x2min=-0.5 x2max=0.5
+ks=0 ke=0 x3min=-0.5 x3max=0.5
+
+Setup complete, entering main loop...
+
+cycle=0 time=0.00000000000000e+00 dt=1.32055352301331e-03
+cycle=1 time=1.32055352301331e-03 dt=8.96163836433927e-04
+...
+```
