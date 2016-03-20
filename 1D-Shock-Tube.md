@@ -95,3 +95,4 @@ Sod.block0.out1.00005.tab  Sod.block0.out1.00012.tab  Sod.block0.out1.00019.tab 
 > gnuplot
 gnuplot> plot "Sod.block0.out1.00025.tab" using 2:3 with lines
 ```
+![Sod Test Result](https://github.com/PrincetonUniversity/athena/wiki/images/sod.png)
