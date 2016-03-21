@@ -80,7 +80,7 @@ In VisIt, you can draw typical color map using the Pseudocolor plot. Select "Add
 
 Then hit the Draw button on the control window. The result at the first step (i.e. the initial condition) is shown on the visualization window, but it is just all blue. Use the time slider or the buttons below to see the time evolution.
 
-![VisIt Result](https://github.com/PrincetonUniversity/athena/wiki/images/otvis3.png)
+![VisIt Result 1](https://github.com/PrincetonUniversity/athena/wiki/images/otvis3.png)
 
 4\.3\. Manipulate the plot
 You can manipulate the plot interactively with VisIt. 
@@ -95,6 +95,7 @@ To change the variable, click the Variables button on the control window, or rig
 
 You can change the plot attributes such as color range and color map by double-clicking the Pseudocolor icon. An example below is making a logarithmic plot with a fixed range from 0.06 to 0.6 using a dark-orange-white color map. Do not forget to press "Apply Button" after making a change. 
 
-![VisIt Plot Attributes](https://github.com/PrincetonUniversity/athena/wiki/images/otvis5.png)
+![VisIt Plot Attributes](https://github.com/PrincetonUniversity/athena/wiki/images/otvis6.png)
+![VisIt Result 2](https://github.com/PrincetonUniversity/athena/wiki/images/otvis7.png)
 
 If you want to make fancier plots or do more detailed analysis, please read the VisIt manual and Tutorial.
