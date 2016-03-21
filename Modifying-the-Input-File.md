@@ -91,5 +91,5 @@ dt         = 0.01      # time increment between outputs
 
 2\. Run the simulation with the new input file
 
-The code will output OrszagTang.block0.prim.*****.vtk and OrszagTang.block0.cons.*****.vtk files.
+The code will output OrszagTang.block0.prim.?????.vtk and OrszagTang.block0.cons.?????.vtk files.
 
