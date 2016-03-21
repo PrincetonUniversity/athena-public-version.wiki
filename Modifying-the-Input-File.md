@@ -60,3 +60,36 @@ zone-cycles/cpu_second = 5.49511000000000e+05
 
 ![Orszag-Tang Comparison](https://github.com/PrincetonUniversity/athena/wiki/images/otvis8.png)
 
+### Adding New Outputs
+Suppose you would like to output the data in the 2D Orszag-Tang vortex test not only in primitive variables but also in conservative variables. You need to add a new \<output\> block in the input file. Use the following steps. 
+
+1\. Add a new \<output\> block
+
+Open the input file and add another output block for conservative variables.
+
+```
+<output3>
+file_type  = vtk       # VTK data dump
+variable   = cons      # variables to be output
+dt         = 0.01      # time increment between outputs
+```
+
+This will work but the default file names do not tell what is the output variable. You can specify the output id to change the file names.
+```
+<output2>
+file_type  = vtk       # VTK data dump
+variable   = prim      # variables to be output
+id         = prim      # file ID
+dt         = 0.01      # time increment between outputs
+
+<output3>
+file_type  = vtk       # VTK data dump
+variable   = cons      # variables to be output
+id         = cons      # file ID
+dt         = 0.01      # time increment between outputs
+```
+
+2\. Run the simulation with the new input file
+
+The code will output OrszagTang.block0.prim.*****.vtk and OrszagTang.block0.cons.*****.vtk files.
+
