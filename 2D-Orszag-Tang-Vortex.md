@@ -65,4 +65,8 @@ You can use your favorite visualization software that can read VTK files, but he
 4\.1\. Open the files with VisIt
 
 When launched, VisIt opens two windows, one for control and the other for output. First, clock the Open button on the control window.
+![VisIt Open Button](https://github.com/PrincetonUniversity/athena/wiki/images/otvis0.png)
+
+VisIt automatically groups the files at different steps based on the file name. Select "OrszagTang.block0.out2.*.vtk database" and click "OK".
+![VisIt File open window](https://github.com/PrincetonUniversity/athena/wiki/images/otvis2.png)
 
