@@ -64,9 +64,20 @@ You can use your favorite visualization software that can read VTK files, but he
 
 4\.1\. Open the files with VisIt
 
-When launched, VisIt opens two windows, one for control and the other for output. First, clock the Open button on the control window.
+When launched, VisIt opens two windows, one for control and the other for output. First, clock the Open button on the control window. (The images below are taken on Windows 10 but VisIt also runs on Linux and Mac, and provides the same user interface.)
+
 ![VisIt Open Button](https://github.com/PrincetonUniversity/athena/wiki/images/otvis0.png)
 
 VisIt automatically groups the files at different steps based on the file name. Select "OrszagTang.block0.out2.*.vtk database" and click "OK".
+
+![VisIt File open window](https://github.com/PrincetonUniversity/athena/wiki/images/otvis1.png)
+
+4\.2\. Add a Pseudocolor plot
+
+In VisIt, you can draw typical color map using the Pseudocolor plot. Select "Add -\> Pseudocolor -\> rho" to plot the gas density.
+
 ![VisIt File open window](https://github.com/PrincetonUniversity/athena/wiki/images/otvis2.png)
+
+Then hit the Draw button on the control window.
+
 
