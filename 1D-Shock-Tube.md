@@ -1,6 +1,6 @@
 ### Sod's Shock Tube Test
 
-This is a step-by-step introduction to run the 1D Sod Shock Tube test problem with Athena++. For simplicity, the GNU C++ compiler (default) is used. 
+This is a step-by-step introduction to run the 1D Sod Shock Tube test problem with Athena++. For simplicity, the GNU C++ compiler (default) is used. If you want to use other compiler, see [[Configuring]].
 
 0\. Move into the Athena++ code root directory
 
@@ -101,15 +101,14 @@ gnuplot> plot "Sod.block0.out1.00025.tab" using 2:3 with lines
 ```
 ![Sod Test Result](https://github.com/PrincetonUniversity/athena/wiki/images/sod.png)
 
-Try plotting other variables (other columns in the .tab file; see the header), and variables at other times (other .tab files). You can also try making a movie by reading all the .tab files and making plots using the data in each file. 
+Try plotting other variables (other columns in the .tab file; see the header), and variables at other times (other .tab files). You can also try making a movie by reading all the .tab files and making plots using the data in each file. Compare the results with the analytic solution.
 
 ### Brio-Wu MHD Shock Tube Test
 Another shock-tube test including magnetic fields can be done very similarly.
 
-9\. Reconfigure the code to enable magnetic fields, then make it
+9\. Reconfigure the code to enable magnetic fields (-b), then make it
 ```
 > cd ~/athena
-> python configure
 > python configure.py --prob shock_tube -b
 Your Athena++ distribution has now been configured with the following options:
   Problem generator:       shock_tube
@@ -135,11 +134,32 @@ Your Athena++ distribution has now been configured with the following options:
 ```
 
 10\. Copy the sample input file to the working directory
+
     > cd ~/work
     > cp ~/athena/inputs/mhd/athinput.bw .
 
 11\. Run the code using the input file
+
     > ~/athena/bin/athena -i athinput.bw
 
 12\. Plot the results
+```
+> gnuplot
+gnuplot> plot "Brio-Wu.block0.out1.00040.tab" using 2:3 with lines
+```
+![Brio-Wu Test Result](https://github.com/PrincetonUniversity/athena/wiki/images/bw.png)
+
+### Try other configuration
+To familiarize yourself with Athena++, play with it for a while. Here are some suggestions:
+* Different Riemann Solvers
+
+You can use Roe or HLLC for hydrodynamics, Roe or HLLD for MHD. These are better than the HLLE solver. To specify a Riemann solver, configure the code with --flux [rsolver] option like
+
+    > python configure.py --prob shock_tube --flux roe
+    > python configure.py --prob shock_tube -b --flux hlld
+
+
+* Other parameter sets
+
+Try inputs/hydro/athinput.einfeldt1125 and einfeldt1203 using the code configured for hydrodynamics, and inputs/mhd/athinput.rj2a for MHD.
 
