@@ -1,6 +1,6 @@
 The previous two examples (the Shock tube tests in 1D, and Orszag-Tang vortex in 2D) used the default input files in the /athena/inputs directories. Suppose, however, one would like to change the grid resolution, or output files, or any other parameter of the runs. This is accomplished by editing the input files. 
 
-### Changing the grid resolution
+### Changing the Grid Resolution
 
 The grid resolution used in [[the previous example|2D Orszag Tang Vortex]] is not so high. Let us double the resolution.
 
