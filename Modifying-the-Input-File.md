@@ -58,4 +58,5 @@ zone-cycles/cpu_second = 5.49511000000000e+05
 ```
 3\. Visualize the result and compare it with the previous simulation
 
+![VisIt Comparison](https://github.com/PrincetonUniversity/athena/wiki/images/otvis8.png)
 
