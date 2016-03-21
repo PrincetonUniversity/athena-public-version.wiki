@@ -93,9 +93,10 @@ To change the variable, click the Variables button on the control window, or rig
 
 ![VisIt Variables](https://github.com/PrincetonUniversity/athena/wiki/images/otvis5.png)
 
-You can change the plot attributes such as color range and color map by double-clicking the Pseudocolor icon. An example below is making a logarithmic plot with a fixed range from 0.06 to 0.6 using a dark-orange-white color map. Do not forget to press "Apply Button" after making a change. 
+You can change the plot attributes such as color range and color map by double-clicking the Pseudocolor icon. An example below is making a logarithmic plot with a fixed range from 0.06 to 0.6 using a dark-orange-white color map. Do not forget to press the "Apply" button after making a change. 
 
 ![VisIt Plot Attributes](https://github.com/PrincetonUniversity/athena/wiki/images/otvis6.png)
+
 ![VisIt Result 2](https://github.com/PrincetonUniversity/athena/wiki/images/otvis7.png)
 
 If you want to make fancier plots or do more detailed analysis, please read the VisIt manual and Tutorial.
