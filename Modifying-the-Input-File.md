@@ -2,7 +2,7 @@ The previous two examples (the Shock tube tests in 1D, and Orszag-Tang vortex in
 
 ### Changing the Grid Resolution
 
-The grid resolution used in [[the previous example|2D Orszag Tang Vortex]] is not so high. Let us double the resolution.
+The grid resolution used in [[the previous example of the 2D Orszag-Tang Vortex test|2D Orszag Tang Vortex]] is not so high. Let us double the resolution.
 
 1\. Edit the input file
 
