@@ -3,7 +3,7 @@ This tutorial provides a basic introduction to running Athena++.  It is where al
 ### Contents
 
 1. [[1D Hydrodynamics and MHD|1D Shock Tube]]
-2. 2D MHD
+2. [[2D MHD|2D Orszag Tang Vortex]]
 3. Modifying the Input File
 4. Cylindrical and Spherical Polar Coordinates
 5. Running 3D MHD with OpenMP and MPI
