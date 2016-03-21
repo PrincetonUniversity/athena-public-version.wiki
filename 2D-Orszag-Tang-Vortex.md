@@ -89,7 +89,7 @@ You can manipulate the plot interactively with VisIt.
 
 Click the gear button and drag on the window to shift (or rotate in 3D) the plot. You can enlarge a region of interest using the magnifying glass button, or you can use your mouse wheel (or pinch on the pad). The graph icon (line out mode) enables you to show a 1D profile along a line you draw.
 
-To change the variable, click the Variables button on the control window, or right-click the Pseudocolor icon and select from Variables. For example, select pressure to plot the gas pressure.
+To change the variable, click the Variables button on the control window, or right-click the Pseudocolor icon and select from Variables. For example, select "press" to plot the gas pressure.
 
 ![VisIt Variables](https://github.com/PrincetonUniversity/athena/wiki/images/otvis5.png)
 
