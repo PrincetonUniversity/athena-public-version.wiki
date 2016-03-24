@@ -153,7 +153,7 @@ dt         = 0.1        # time increment between outputs
 
 3\. Run the simulation with MPI
 
-It depends on systems how to launch a MPI program, so please consult the manual of your system. On clusters and supercomputers typically job scheduling software such as PBS and Slurm is used. You need a job script to submit a job. Please note that we do not have sufficient man-power to support any machine-specific problem. To start a MPI program, usually "mpiexec" command is used. Depending on systems, it can be "mpirun", "aprun", etc.. In order to launch a parallel simulation using 8 cores, use
+It depends on systems how to launch a MPI program, so please consult the manual of your system. On clusters and supercomputers typically job scheduling software such as PBS and Slurm is used, and you need a job script to submit a job. Please note that we do not have sufficient man-power to support any machine-specific problem. To start a MPI program, usually "mpiexec" command is used. Depending on systems, it can be "mpirun", "aprun", etc.. In order to launch a parallel simulation using 8 cores, use
 
     > mpiexec -n 8 ~/athena/bin/athena -i athinput.blast > log 
 
@@ -174,4 +174,11 @@ and use it like
 ... is covered below.
 
 ### Hybrid Simulation
+OpenMP and MPI are different ways of paralleization, and therefore thereare advantages and disadvantages. The major difference between them is the unit of decomposition (or granularity). While MPI parallelizes the code over MeshBlocks (i.e., one process owns one or more MeshBlocks), OpenMP does it within MeshBlocks (i.e., calculate one MeshBlock using many threads). OpenMP parallelizes a program mainly based on loops using directives, and threads are launched, synchronized and merged frequently. Therefore it is relatively easy to implement but there are some overhead at every loop. On the other hand, MPI processes run independently once they are launched, and synchronize occasionally by messages and barriers. In terms of memory space, MPI processes are independent but OpenMP threads can share the data on the memory on the same node, so you may save some memory for shared data such as the MeshBlock tree.
+
+You can mix OpenMP and MPI. However, it is not trivial to achieve the maximum performance. On typical Intel processors (e.g. 2.5GHz Haswell Xeon), generally you should have at least 32^3 cells and preferably 64^3 cells per physical core for MHD simulations. Then you can launch 2 or 4 (possibly 8) processes per process. The total number of threads per node should match with the number of *physical* cores per node (i.e., do not count "virtual cores" of Hyper Threading).
+
+Note that, if you are using IBM BlueGene/Q, its CPU design is different from Intel. Therefore, you can and should use 2 or 4 threads (or MPI processes) per physical core. In other words, you can launch up to 64 threads (processes) per node in total.
+
+
 
