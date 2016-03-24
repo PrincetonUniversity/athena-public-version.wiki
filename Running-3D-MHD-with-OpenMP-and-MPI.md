@@ -151,5 +151,21 @@ variable   = prim       # variables to be output
 dt         = 0.1        # time increment between outputs
 ```
 
+3\. Run the simulation with MPI
+
+It depends on systems how to launch a MPI program, so please consult the manual of your system. On clusters and supercomputers typically job scheduling software such as PBS and Slurm is used. You need a job script to submit a job. Please note that we do not have sufficient man-power to support any machine-specific problem. To start a MPI program, usually "mpiexec" command is used. Depending on systems, it can be "mpirun", "aprun", etc.. In order to launch a parallel simulation using 8 cores, use
+
+    > mpiexec -n 8 ~/athena/bin/athena -i athinput.blast > log 
+
+The standard output is redirected into a file named "log". 
+
+4\. Join VTK files (if VTK file is used)
+
+When VTK output is specified, one file per MeshBlock is created at every output. For your convenience, the join_vtk++ program is provided in the vis/vtk directory. You can compile this like
+
+    > gcc -o join_vtk++ join_vtk++.cpp -lm
+
+and use it like 
+
 ### Hybrid Simulation
 
