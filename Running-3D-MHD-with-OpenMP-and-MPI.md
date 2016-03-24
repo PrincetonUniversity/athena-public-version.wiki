@@ -1,5 +1,5 @@
 ### Parallel Simulations with Athena++
-OK, now let us move onto more practical simulations. In order to run larger simulations, parallelization is required. Athena++ is parallelized in two ways: shared-memory parallelization using OpenMP and distributed-memory parallelization using MPI. Hybrid parallelization mixing both is also possible. In this chapter, you will learn how to run parallel simulations. We do not cover how to set up environment for parallel simulations, so please consult your system administrator about it.
+Now let us move onto more practical simulations. In order to run larger simulations, parallelization is required. Athena++ is parallelized in two ways: shared-memory parallelization using OpenMP and distributed-memory parallelization using MPI. Hybrid parallelization mixing both is also possible. In this chapter, you will learn how to run parallel simulations. We do not cover how to set up environment for parallel simulations, so please consult your system administrator about it.
 
 ### OpenMP Parallelization
 OpenMP is directive-based parallization, and it can parallelize within a computing node. It is supported by many compilers without installing special software. Let us take 3D MHD blast wave as an example.
