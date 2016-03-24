@@ -159,13 +159,19 @@ It depends on systems how to launch a MPI program, so please consult the manual 
 
 The standard output is redirected into a file named "log". 
 
-4\. Join VTK files (if VTK file is used)
+4\. Join VTK files (for VTK output)
 
-When VTK output is specified, one file per MeshBlock is created at every output. For your convenience, the join_vtk++ program is provided in the vis/vtk directory. You can compile this like
+When VTK output is specified, one file per MeshBlock is created at every output. For your convenience, the join_vtk++ program is provided in the vis/vtk directory. This program combines VTK files into one big VTK file. You can compile this like
 
     > gcc -o join_vtk++ join_vtk++.cpp -lm
 
 and use it like 
+
+    > join_vtk++ -o Blast.00000.vtk Blast.block0.out1.00000.vtk Blast.block1.out1.00000.vtk ...
+
+5\. Visualization
+
+... is covered below.
 
 ### Hybrid Simulation
 
