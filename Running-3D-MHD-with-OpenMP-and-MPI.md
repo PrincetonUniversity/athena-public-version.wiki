@@ -229,13 +229,26 @@ The HDF5 format stores all the data as scalar variables. Using Expression of Vis
 First, let us see the gas pressure distribution. Click "Add -\> Pseudocolor -\> gas_pressure" then "Draw". You see only a blue box, because only the surface of the computational domain is shown. To see the inside, there are many different ways.
  You can add operators to manipulate the plots. Click "Operators -\> Slicing -\> ThreeSlice" then "Draw". Sliced pseudocolor maps on X, Y and Z planes are shown. You can drag on the visualization window to rotate the plot. Use the time slider to see the time evolution.
 
+![Blast Wave Visualization](https://github.com/PrincetonUniversity/athena/wiki/images/blastvis0.png)
+
 To change the parameters of an operator, click the triangle next to the Pseudocolor icon. The list of operators will be expanded. Then double click the ThreeSlice operator to change the parameters. You can remove an operator by clicking the x icon. When there are more than one operators, you can change the ordering by clicking the triangles on the right side.
+
+![VisIt Expanding Plot Icons](https://github.com/PrincetonUniversity/athena/wiki/images/blastvis1.png)
 
 4\. Velocity vectors
 
 You can overlay many plots using VisIt. Using this feature, let us add the velocity vectors to see the flow. By default VisIt applies operators to all the plots; this is convenient in some situations but for now disable this. Then add "Add -\> Vectors -\> gas_velocity".
 
+![VisIt Operators](https://github.com/PrincetonUniversity/athena/wiki/images/blastvis2.png)
+
 Then double click the Vector icon to open the window to set the attributes. In crease the number of vectors, and adjust the glyph size by changing the scale in the Glyphs tab. Also the vector origin should be set to middle.
+
+![VisIt Vectors Attributes](https://github.com/PrincetonUniversity/athena/wiki/images/blastvis3.png)
+
+Then go back to the Control window and click "Draw". Adjust parameters to make a beautiful plot.
+
+![Blast Wave Vectors](https://github.com/PrincetonUniversity/athena/wiki/images/blastvis4.png)
+
 
 5\. Magnetic field lines
 
@@ -243,6 +256,13 @@ Another important analysis is visualizing the magnetic field lines. Streamline p
 
 First, specify the source (a set of integration starting points) in the Streamlines tab. Select source type "Plane", and set Normal to "1 0 0". This setting is specific to this problem and needs to be changed for each problem. Then increase the samples in X and Y to 10. Set the distances both in X and Y to 2.0 to cover the whole domain. Also change the integration direction to "Both".
 
-Second, go to the Appearance tab. Change Data Value to Speed to visualize the amplitude, or set it to solid to use a single color. You can select your favorite color table. Lastly, uncheck the "Show seeds" box. Then do not forget to click the Apply button. Go back to the Control window and click "Draw".
+![Streamlines Attributes 1](https://github.com/PrincetonUniversity/athena/wiki/images/blastvis5.png)
 
+Second, go to the Appearance tab. Change Data Value to Speed to visualize the amplitude, or set it to solid to use a single color. You can select your favorite color table. Lastly, uncheck the "Show seeds" box. Then do not forget to click the Apply button.
+
+![Streamlines Attributes 2](https://github.com/PrincetonUniversity/athena/wiki/images/blastvis6.png)
+
+Go back to the Control window and click "Draw".
+
+![Blast Wave Magnetic Fields](https://github.com/PrincetonUniversity/athena/wiki/images/blastvis7.png)
 
