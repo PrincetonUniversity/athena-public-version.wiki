@@ -173,12 +173,44 @@ and use it like
 
 ... is covered below.
 
-### Hybrid Simulation
+### Hybrid Simulation (not for beginner)
 OpenMP and MPI are different ways of paralleization, and therefore thereare advantages and disadvantages. The major difference between them is the unit of decomposition (or granularity). While MPI parallelizes the code over MeshBlocks (i.e., one process owns one or more MeshBlocks), OpenMP does it within MeshBlocks (i.e., calculate one MeshBlock using many threads). OpenMP parallelizes a program mainly based on loops using directives, and threads are launched, synchronized and merged frequently. Therefore it is relatively easy to implement but there are some overhead at every loop. On the other hand, MPI processes run independently once they are launched, and synchronize occasionally by messages and barriers. In terms of memory space, MPI processes are independent but OpenMP threads can share the data on the memory on the same node, so you may save some memory for shared data such as the MeshBlock tree.
 
-You can mix OpenMP and MPI. However, it is not trivial to achieve the maximum performance. On typical Intel processors (e.g. 2.5GHz Haswell Xeon), generally you should have at least 32^3 cells and preferably 64^3 cells per physical core for MHD simulations. Then you can launch 2 or 4 (possibly 8) processes per process. The total number of threads per node should match with the number of *physical* cores per node (i.e., do not count "virtual cores" of Hyper Threading).
+You can mix OpenMP and MPI. However, it is not trivial to achieve the maximum performance. On typical Intel processors (e.g. 2.5GHz Haswell Xeon), generally you should have at least 32^3 cells and preferably 64^3 cells per physical core for MHD simulations. Then you can launch 2 or 4 (possibly 8) processes per process. The total number of threads per node should match with the number of *physical* cores per node (i.e., do not count "virtual cores" of Hyper Threading). For example, if there are 24 physical cores per node, you can run your program with 24 processes (Flat MPI), 2 threads x 12 processes, 4 threads x 6 processes, or even 24 threads x 1 process (not recommended) per node. The best balance depends on problems and systems. If you do not understand this, we would suggest you to start from Flat MPI parallelization (i.e., MPI only, without OpenMP). 
 
 Note that, if you are using IBM BlueGene/Q, its CPU design is different from Intel. Therefore, you can and should use 2 or 4 threads (or MPI processes) per physical core. In other words, you can launch up to 64 threads (processes) per node in total.
 
+For example, suppose you want to run a simulation on a cluster, which has 16 cores per node, and you want to use 16 nodes (256 cores), using 4 threads x 4 processes per node (64 processes in total). This can be done as follows:
+
+1\. Configure and compile the code with both -omp and -mpi flags
+```
+> cd ~/athena
+> python configure.py --prob blast -b --flux hlld -omp -mpi -hdf5
+> make clean
+> make
+```
+(It is highly recommended to use the HDF5 output for large simulations.)
+
+2\. Edit the input file
+```
+<mesh>
+nx1        = 256        # Number of zones in X1-direction
+nx2        = 256        # Number of zones in X2-direction
+nx3        = 256        # Number of zones in X3-direction
+...
+num_threads = 4         # Number of OpenMP threads per process
+
+<meshblock>
+nx1        = 64         # Number of zones per MeshBlock in X1-direction
+nx2        = 64         # Number of zones per MeshBlock in X2-direction
+nx3        = 64         # Number of zones per MeshBlock in X3-direction
+```
+This will produce 4x4x4 = 64 MeshBlocks, each process will own one MeshBlock, and one MeshBlock is processed by 4 threads. 
+
+3\. Launch the program
+
+You need to tell the system how to map the processes to the computing nodes. This depends on systems, so please read the manual. For OpenMPI, this can be done with -map-by ppr:4:node (if there are two sockets, this should be ppr:2:socket):
+
+    > mpiexec -n 64 --map-by ppr:4:node ~/athena/bin/athena -i athinput.blast > log
 
 
