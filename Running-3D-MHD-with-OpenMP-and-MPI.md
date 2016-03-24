@@ -47,7 +47,14 @@ In this example, 4 threads will be launched. It depends on systems and the size 
 
     > ~/athena/bin/athena -i athinput.blast
 
-5\. Compare the performance by changing the number of threads
+5\. Visualize the result
+
+In this run, the code creates one VTK file per output time step. OpenMP parallelization does not affect the output at all, so you can visualize it as in the previous examples. Again we use VisIt for example.
+
+5\.1 Open the 
+
+
+6\. Compare the performance by changing the number of threads
 
 At the end of the simulation, the code shows the time and performance achieved in the run.
 ```
@@ -60,5 +67,12 @@ zone-cycles/omp_wsecond = 1.14120725000000e+06
 The omp wtime is the actual wall-clock time spent, and the cpu time is the total CPU time. So the ratio between these numbers is the speed-up achieved by the OpenMP parallelization. You need to compare these numbers and adjust it to obtain the best result. Again, it depends on systems how many threads per process (MPI rank) should be used. We will come back to this issue later.
 
 ### MPI Parallelization
+OpenMP parallelization is shared-memory parallelization, which usually works only within one computing node. For larger simulations, distributed-memory parallelization is required. Message Passing Interface is a de facto standard for this. To use MPI, you need to have MPI installed on your system. Most of cluster systems at unviersities or supercomputers should have it, but sometimes you need to load modules. Please refer to the manual of your system. Installation of MPI is beyond this tutorial.
+
+There are many variants of MPI, but most of them should work. Here we assume the name of the MPI C++ compiler is mpicxx, but please replace it accordingly.
+
+1a\. Configure and compile the code with the -mpi switch
+
+1b\. Configure and compile the code with the -mpi and -hdf5 switches (optional but recommended)
 
 ### Hybrid Simulations
