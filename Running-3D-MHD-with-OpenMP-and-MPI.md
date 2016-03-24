@@ -239,4 +239,10 @@ Then double click the Vector icon to open the window to set the attributes. In c
 
 5\. Magnetic field lines
 
-Another important analysis is visualizing the magnetic field lines. 
+Another important analysis is visualizing the magnetic field lines. Streamline plot is used for this purpose. Select "Add -\> Streamline -\> bfield" and double-click the Streamline icon. This requires a little bit complicated setting.
+
+First, specify the source (a set of integration starting points) in the Streamlines tab. Select source type "Plane", and set Normal to "1 0 0". This setting is specific to this problem and needs to be changed for each problem. Then increase the samples in X and Y to 10. Set the distances both in X and Y to 2.0 to cover the whole domain. Also change the integration direction to "Both".
+
+Second, go to the Appearance tab. Change Data Value to Speed to visualize the amplitude, or set it to solid to use a single color. You can select your favorite color table. Lastly, uncheck the "Show seeds" box. Then do not forget to click the Apply button. Go back to the Control window and click "Draw".
+
+
