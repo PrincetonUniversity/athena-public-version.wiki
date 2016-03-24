@@ -71,7 +71,84 @@ There are many variants of MPI, but most of them should work. Here we assume the
 Here we also explain how to use the HDF5 output, which is convenient for parallel simulations.
 
 1a\. Configure and compile the code with the -mpi switch
+> cd ~/athena
+> python configure.py --prob blast -b --flux hlld -mpi
+Your Athena++ distribution has now been configured with the following options:
+  Problem generator:       blast
+  Coordinate system:       cartesian
+  Equation of state:       adiabatic
+  Riemann solver:          hlld
+  Reconstruction method:   plm
+  Hydro integrator:        vl2
+  Magnetic fields:         ON
+  Special relativity:      OFF
+  General relativity:      OFF
+  Frame transformations:   OFF
+  Viscosity:               OFF
+  Compiler and flags:      mpicxx  -O3
+  Debug flags:             OFF
+  Linker flags:              -lhdf5
+  MPI parallelism:         ON
+  OpenMP parallelism:      OFF
+  HDF5 Output:             ON
+  Internal hydro outvars:  0
+> make clean
+> make
+```
 
-1b\. Configure and compile the code with the -mpi and -hdf5 switches (optional but recommended)
+1b\. Configure and compile the code with MPI and HDF5 (optional but recommended)
+If you have the HDF5 library  (a parallel version is often called pHDF5) installed on your system, you can use the HDF5 output. To enable this, configure the code with -hdf5 option. The code assumes that the library name is libhdf5. If not, you need to edit Makefile (see [[Compiling]]).
+```
+> python configure.py --prob blast -b --flux hlld -mpi -hdf5
+> make clean
+> make
+```
 
-### Hybrid Simulations
+2\. Edit the input file to set up domain decomposition
+
+Let us use the 3D MHD blast wave test as in the previous section. First, comment out the num_threads parameter (this is not needed, but just for avoiding confusuion).
+```
+<mesh>
+...
+#num_threads = 4         # Number of OpenMP threads per process
+```
+Then, specify the size of decomposition unit, MeshBlock. The root grid size is:
+```
+<mesh>
+nx1        = 64         # Number of zones in X1-direction
+nx2        = 64         # Number of zones in X2-direction
+nx3        = 64         # Number of zones in X3-direction
+```
+To decompose this domain into 32^3 cells, add the following output block after the \<mesh\> block (actually, anywhere is OK) in the input file.
+
+```
+<meshblock>
+nx1        = 32         # Number of zones per MeshBlock in X1-direction
+nx2        = 32         # Number of zones per MeshBlock in X2-direction
+nx3        = 32         # Number of zones per MeshBlock in X3-direction
+```
+This produces 2x2x2=8 MeshBlocks. Obviously, the root grid must be evenly divisible by the MeshBlock size. Each MPI process can process one or more MeshBlocks, and the number of MeshBlocks per process is not necessarily equal although it is recommended. Therefore, in this configuration, you can use up to 8 processes. If you want to run larger simulations, you can increase the root grid size. For example, if you want to double the resolution and use 64 processes, modify the input file like:
+```
+<mesh>
+nx1        = 128        # Number of zones in X1-direction
+nx2        = 128        # Number of zones in X2-direction
+nx3        = 128        # Number of zones in X3-direction
+
+<meshblock>
+nx1        = 32         # Number of zones per MeshBlock in X1-direction
+nx2        = 32         # Number of zones per MeshBlock in X2-direction
+nx3        = 32         # Number of zones per MeshBlock in X3-direction
+```
+
+The problem size used here is relatively small because this is a part of tutorial and we want to get results quickly. For better performance, it is recommended to use somewhat larger MeshBlocks. For typical Intel processors (like 2.5GHz Haswell Xeon), about 64^3 cells per core (either process or thread) is recommended, but this depends on problems and computers (and your tolerance). It is users' responsibility to use the code and computers efficiently!
+
+(optional) If you configured the code with the HDF5 option, change the output format to HDF5.
+```
+<output1>
+file_type  = hdf5       # HDF5 data dump
+variable   = prim       # variables to be output
+dt         = 0.1        # time increment between outputs
+```
+
+### Hybrid Simulation
+
