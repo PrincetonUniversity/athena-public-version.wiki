@@ -71,6 +71,7 @@ There are many variants of MPI, but most of them should work. Here we assume the
 Here we also explain how to use the HDF5 output, which is convenient for parallel simulations.
 
 1a\. Configure and compile the code with the -mpi switch
+```
 > cd ~/athena
 > python configure.py --prob blast -b --flux hlld -mpi
 Your Athena++ distribution has now been configured with the following options:
