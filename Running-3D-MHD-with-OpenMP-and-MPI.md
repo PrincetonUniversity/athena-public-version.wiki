@@ -214,4 +214,23 @@ You need to tell the system how to map the processes to the computing nodes. Thi
     > mpiexec -n 64 --map-by ppr:4:node ~/athena/bin/athena -i athinput.blast > log
 
 ### Visualization of 3D MHD data
+Visualization of 3D data is slightly more complicated. Here again we take VisIt as an example.
 
+1\. Load the data
+
+If you are using the VTK format, open the \*.vtk database. If you are using the HDF5 format, open *\*.athdf.xdmf* files, not \*.athdf files. VisIt does not know how to read the Athena++ HDF5 format, and the XDMF file explains it.
+
+2\. Load the expression file (only for HDF5)
+
+The HDF5 format stores all the data as scalar variables. Using Expression of VisIt we can construct useful variables. On the control window's menu, click "Controls -\> Expressions". Then click the Load button and open "athena/vis/visit/athdf_MHD_primitive.xml". Close the window.
+
+3\. Add a pseudocolor plot and a slicing operator
+
+First, let us see the gas pressure distribution. Click "Add -\> Pseudocolor -\> gas_pressure" then "Draw". You see only a blue box, because only the surface of the computational domain is shown. To see the inside, there are many different ways.
+ You can add operators to manipulate the plots. Click "Operators -\> Slicing -\> ThreeSlice" then "Draw". Sliced pseudocolor maps on X, Y and Z planes are shown. You can drag on the visualization window to rotate the plot. Use the time slider to see the time evolution.
+
+To change the parameters of an operator, click the triangle next to the Pseudocolor icon. The list of operators will be expanded. Then double click the ThreeSlice operator to change the parameters. You can remove an operator by clicking the x icon. When there are more than one operators, you can change the ordering by clicking the triangles on the right side.
+
+4\. Velocity vectors
+
+To see the flow, let us add the velocity vectors. By default VisIt 
