@@ -233,4 +233,10 @@ To change the parameters of an operator, click the triangle next to the Pseudoco
 
 4\. Velocity vectors
 
-To see the flow, let us add the velocity vectors. By default VisIt 
+You can overlay many plots using VisIt. Using this feature, let us add the velocity vectors to see the flow. By default VisIt applies operators to all the plots; this is convenient in some situations but for now disable this. Then add "Add -\> Vectors -\> gas_velocity".
+
+Then double click the Vector icon to open the window to set the attributes. In crease the number of vectors, and adjust the glyph size by changing the scale in the Glyphs tab. Also the vector origin should be set to middle.
+
+5\. Magnetic field lines
+
+Another important analysis is visualizing the magnetic field lines. 
