@@ -173,7 +173,7 @@ and use it like
 
 ... is covered below.
 
-### Hybrid Simulation (not for beginner)
+### Hybrid Simulation (not for beginners)
 OpenMP and MPI are different ways of paralleization, and therefore thereare advantages and disadvantages. The major difference between them is the unit of decomposition (or granularity). While MPI parallelizes the code over MeshBlocks (i.e., one process owns one or more MeshBlocks), OpenMP does it within MeshBlocks (i.e., calculate one MeshBlock using many threads). OpenMP parallelizes a program mainly based on loops using directives, and threads are launched, synchronized and merged frequently. Therefore it is relatively easy to implement but there are some overhead at every loop. On the other hand, MPI processes run independently once they are launched, and synchronize occasionally by messages and barriers. In terms of memory space, MPI processes are independent but OpenMP threads can share the data on the memory on the same node, so you may save some memory for shared data such as the MeshBlock tree.
 
 You can mix OpenMP and MPI. However, it is not trivial to achieve the maximum performance. On typical Intel processors (e.g. 2.5GHz Haswell Xeon), generally you should have at least 32^3 cells and preferably 64^3 cells per physical core for MHD simulations. Then you can launch 2 or 4 (possibly 8) processes per process. The total number of threads per node should match with the number of *physical* cores per node (i.e., do not count "virtual cores" of Hyper Threading). For example, if there are 24 physical cores per node, you can run your program with 24 processes (Flat MPI), 2 threads x 12 processes, 4 threads x 6 processes, or even 24 threads x 1 process (not recommended) per node. The best balance depends on problems and systems. If you do not understand this, we would suggest you to start from Flat MPI parallelization (i.e., MPI only, without OpenMP). 
@@ -213,4 +213,5 @@ You need to tell the system how to map the processes to the computing nodes. Thi
 
     > mpiexec -n 64 --map-by ppr:4:node ~/athena/bin/athena -i athinput.blast > log
 
+### Visualization of 3D MHD data
 
