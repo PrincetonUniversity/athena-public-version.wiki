@@ -39,7 +39,7 @@ Your Athena++ distribution has now been configured with the following options:
 ```
 <mesh>
 ...
-num_threads = 4
+num_threads = 4         # Number of OpenMP threads per process
 ```
 In this example, 4 threads will be launched. It depends on systems and the size of the problem what is the best number of threads for OpenMP parallelization. Note that the problem size in this input file is relatively small.
 
