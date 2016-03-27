@@ -11,12 +11,23 @@ The boundary condition flags must be specified in the input file.
 
 The following flags are available:
 * outflow : outflowing (zero-gradient) boundary condition
-* reflecting : reflecting bundary condition
+* reflecting : reflecting boundary condition
 * periodic : periodic boundary condition
-* polar : geometric boundary condition at the pole, available only for the x2 direction in spherical polar coordinates and its variation
+* polar : geometric boundary condition at the pole, available only for the x2-direction in spherical polar and similar coordinates
 * user : user-defined boundary condition
 
-Note that in cylindrical and spherical polar coordinates, the azimuthal direction must be periodic.
+For cylindrical- and spherical-like coordinates one often has the azimuthal angle run from 0 to 2π with periodic boundaries. In addition, spherical-like coordinates often have the polar angle run from 0 to π with polar boundaries. See the next section for restrictions on polar boundary conditions.
+
+### Polar Boundary Conditions
+
+While Athena++ supports having a reflecting wall or even outflow conditions along the polar axes in spherical-like coordinates, it also supports physically connecting the domain across the axes, allowing fluid to flow from one side to the other with no artificial boundary. This is done by specifying "polar" as the boundary condition for the polar angle. The following restrictions affect this mode:
+* The polar angle must extend to exactly 0 if connecting across the inner (North) pole, and to exactly π (3.141592653589793) if connecting across the outer (South) pole.
+* The azimuthal angle must extend from 0 to 2π (6.283185307179586), and it must have both inner and outer boundaries be periodic, if any polar boundary is used.
+* There must be an even number of cells in the azimuthal direction.
+* The number of MeshBlocks in the azimuthal direction must be either 1 or an even number.
+* All MeshBlocks touching a given pole, no matter at what radius, must be at the same level of refinement.
+
+The last condition is not currently checked by the code. Polar boundaries work with [[static mesh refinement]], but the user must make sure the refinement scheme does not violate the same-level requirement. Currently [[adaptive mesh refinement]] does not protect against the grid evolving to an invalid refinement state.
 
 ### User-Defined Boundary Conditions
 In order to use the user-defined boundary conditions, the user-defined boundary conditions must be enrolled in Mesh::InitUserMeshProperties in the problem generator file.
@@ -30,4 +41,4 @@ And then enroll it:
 
       EnrollUserBoundaryFunction(INNER_X1, MyBoundary_ix1);
 
-For detailes, see the Programmer Guide.
+For details, see the Programmer Guide.
