@@ -266,3 +266,4 @@ Go back to the Control window and click "Draw".
 
 ![Blast Wave Magnetic Fields](https://github.com/PrincetonUniversity/athena/wiki/images/blastvis7.png)
 
+Interpretation of the time evolution of the Streamlines requires caution. The motion of these Streamlines does *NOT* trace the time evolution of acutual magnetic field lines because the source locations are fixed. In other words, it shows Streamlines corresponding to different field lines every time step.
