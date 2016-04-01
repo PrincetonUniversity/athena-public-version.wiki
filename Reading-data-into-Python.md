@@ -7,34 +7,54 @@ The file [`athena/vis/python/athena_read.py`][1] contains functions for reading 
 A Python script must import a file as a module before using it. This can be a bit unintuitive for files located in arbitrary locations. In your script, use the standard `sys` module to add the `athena/vis/python` directory to Python's path, then load the desired module:
 ```Python
 import sys
-sys.path.insert(0, '<path/to/>python')
+sys.path.insert(0, '<path/to/>athena/vis/python')
 import athena_read
 ```
 
 ### Available functions
 
-Currently, there are readers for tabular, VTK, and HDF5 output, all tailored for Athena++. These read a single file at a time, so if for instance you have many VTK files you can either read them one at a time or join them into a single file using the [join script][2]. At present data produced on a grid with mesh refinement is not supported. The function specifications are below.
+Currently, there are readers for HDF5, VTK, and tabular output, all tailored for Athena++. These read a single file at a time, so if for instance you have many VTK files you can either read them one at a time or join them into a single file using the [join script][2]. The HDF5 reader supports files produced with mesh refinement, while the others require that all data be at the same level of refinement. The function specifications are below.
 
-##### `tab(filename, headings=None, dimensions=1)`
+##### `athdf(filename, data=None, quantities=None, level=0, subsample=False, fast_restrict=False, vol_func=None, coord='cartesian')`
 
 - Inputs:
-  - `filename`: string containing the path to the desired Athena++ tabular output file to be read
-  - `headings` (optional, default `None`): list of strings to name columns of output file, excluding first column (zone number)
-  - `dimensions` (optional, default `1`): integer specifying if the file has 1D, 2D, or 3D data
-- Outputs: If `headings` is `None`, a 4D numpy array containing the data from the file, excluding the first column, indexed with k, j, i, and the column number. Otherwise a dictionary whose keywords are the elements in `headings` and whose values are the corresponding 3D arrays read from the file, again in k, j, i order. Note the arrays will have all dimensions present, even for 1D or 2D data.
-- Example: Suppose one wants to read the 1D primitive hydrodynamics data from `my_output.tab`. The following code snippet does this, printing the values from the third column in the file:
+  - `filename`: string containing the path to the desired Athena++ HDF5 output file to be read.
+  - `data` (optional, default `None`): dictionary similar in structure to output, containing arrays of the correct size to be overwritten by the read-in data. Values will only be written corresponding to existing keys, overriding `quantities` argument. If `None`, a new dictionary is created.
+  - `quantities` (optional, default `None`): list of strings naming desired quantities to be read. The interface locations `x1f`, `x2f`, and `x3f` will be read automatically and need not be given explicitly. Overridden by keys present in `data` argument.
+  - `level` (optional, default `0`): nonnegative integer specifying refinement level relative to root grid (defined to be 0) to which data should be cast. All data must be cast to the same level. See notes for how this is accomplished.
+  - `subsample` (optional, default `False`): Boolean indicating restriction should be accomplished via subsampling (defined in notes). If `True`, `fast_restrict`, `vol_func`, and `coord` are ignored.
+  - `fast_restrict` (optional, default `False`): Boolean indicating restriction should be accomplished via an approximate fast method. Ignored if `subsample` is `True`. If `True`, `vol_func` and `coord` are ignored.
+  - `vol_func` (optional, default `None`): function taking 6 numeric inputs and returning a numeric output. The inputs should be the lower and upper x1 coordinates, lower and upper x2 coordinates, and lower and upper x3 coordinates of a constant-coordinate-surface region, and the output should be the volume of the region. Used only for exact restriction; ignored if `subsample` or `fast_restrict` is `True`. If set, `coord` is ignored.
+  - `coord` (optional, allowed values: `'cartesian'` (default), `'cylindrical'`, `'spherical'`): string indicating which pre-defined volume function to use. Cylindrical coordinates are assumed to be radial/azimuthal/vertical with nonnegative radius. Spherical coordinates are assumed to be radial/polar/azimuthal with nonnegative radius and with polar angle in [0,π]. Used only for exact restriction; ignored if `subsample` or `fast_restrict` is `True`, or if `vol_func` is set.
+- Outputs:
+  1. 1D array of `nx1+1` x-interfaces.
+  2. 1D array of `nx2+1` y-interfaces.
+  3. 1D array of `nx3+1` z-interfaces.
+  4. Dictionary of quantities defined on grid, given as 3D arrays with indices ordered k, j, i. Note all data is scalar data. Dictionary keys correspond to array names as stored in the HDF5 file.
+- Notes:
+  - This function requires the `h5py` package to be installed.
+  - Where coarse data needs to be prolongated to a finer output refinement level, values in coarse cells are copied to every fine cell overlapping in volume.
+  - Finer data will be restricted according to the specified method:
+    - Subsampling: Each output coarse cell will copy values from a single fine cell from the data file, the chosen fine cell being closest (on the low side) to the logical center of the coarse cell. For example, if a block in the data file is 3 levels (a factor of 8) too refined, its cells with (0-indexed) indices 3, 11, 17, ... will be copied. This is generally the fastest restriction method. If the maximum amount of coarsening needed is k refinement levels, this method requires all nonsingleton MeshBlock sizes be divisible by 2^k; equivalently the most refined MeshBlock boundaries in the data file must lie on cell boundaries in the output grid.
+    - Fast restriction: Each output coarse cell will be an unweighted average of all fine cells overlapping it. This is equivalent to exact, volume-weighted restriction in the case of uniform grid spacing and Cartesian coordinates. This is generally slightly slower than subsampling, but much faster than exact, volume-weighted averaging. If the maximum amount of coarsening needed is k refinement levels, this method requires all nonsingleton MeshBlock sizes be divisible by 2^k; equivalently the most refined MeshBlock boundaries in the data file must lie on cell boundaries in the output grid.
+    - Exact, volume-weighted restriction: Each output coarse cell will be a volume-weighted average of the fine cells overlapping it. **Caution:** this method can be extremely slow.
+- Example: This function works almost identically to `vtk()`, with the notable exception that Athena++'s HDF5 format stores even vector quantities as separate scalars. The analogous example becomes
 ```Python
 import sys
 sys.path.insert(0, '<path/to/>python')
 import athena_read
-data = athena_read.tab('my_output.tab', ['x', 'rho', 'pgas', 'v1', 'v2', 'v3'])
-print(data['rho'][0,0,:])
+x,y,z,data = athena_read.athdf('my_output.athdf')
+print('x-bounds: {0} to {1}'.format(x[10],x[11]))
+print('y-bounds: {0} to {1}'.format(y[20],y[21]))
+print('z-bounds: {0} to {1}'.format(z[30],z[31]))
+print('total energy: {0}'.format(data['Etot'][30,20,10]))
+print('x-momentum: {0}'.format(data['mom1'][30,20,10]))
 ```
 
 ##### `vtk(filename)`
 
 - Inputs:
-  - `filename`: string containing the path to the desired Athena++ VTK output file to be read
+  - `filename`: string containing the path to the desired Athena++ VTK output file to be read.
 - Outputs:
   1. 1D array of `nx1+1` x-interfaces.
   2. 1D array of `nx2+1` y-interfaces.
@@ -53,29 +73,20 @@ print('total energy: {0}'.format(data['Etot'][30,20,10]))
 print('x-momentum: {0}'.format(data['mom'][30,20,10,0]))
 ```
 
-##### `athdf(filename, data=None, quantities=None)`
+##### `tab(filename, headings=None, dimensions=1)`
 
 - Inputs:
-  - `filename`: string containing the path to the desired Athena++ HDF5 output file to be read
-  - `data` (optional, default `None`): Presently unsupported option to be used in the future with mesh refinement
-  - `quantities` (optional, default `None`): List of strings naming desired quantities to be read. The interface locations `x1f`, `x2f`, and `x3f` will be read automatically and should not be given explicitly.
-- Outputs:
-  1. 1D array of `nx1+1` x-interfaces.
-  2. 1D array of `nx2+1` y-interfaces.
-  3. 1D array of `nx3+1` z-interfaces.
-  4. Dictionary of quantities defined on grid, given as 3D arrays with indices ordered k, j, i. Note all data is scalar data. Dictionary keys correspond to array names as stored in the HDF5 file.
-- Note: This function requires the `h5py` package to be installed.
-- Example: This function works almost identically to `vtk()`, with the notable exception that Athena++'s HDF5 format stores even vector quantities as separate scalars. The analogous example becomes
+  - `filename`: string containing the path to the desired Athena++ tabular output file to be read.
+  - `headings` (optional, default `None`): list of strings to name columns of output file, excluding first column (zone number).
+  - `dimensions` (optional, default `1`): integer specifying if the file has 1D, 2D, or 3D data.
+- Outputs: If `headings` is `None`, a 4D numpy array containing the data from the file, excluding the first column, indexed with k, j, i, and the column number. Otherwise a dictionary whose keywords are the elements in `headings` and whose values are the corresponding 3D arrays read from the file, again in k, j, i order. Note the arrays will have all dimensions present, even for 1D or 2D data.
+- Example: Suppose one wants to read the 1D primitive hydrodynamics data from `my_output.tab`. The following code snippet does this, printing the values from the third column in the file:
 ```Python
 import sys
 sys.path.insert(0, '<path/to/>python')
 import athena_read
-x,y,z,data = athena_read.athdf('my_output.athdf')
-print('x-bounds: {0} to {1}'.format(x[10],x[11]))
-print('y-bounds: {0} to {1}'.format(y[20],y[21]))
-print('z-bounds: {0} to {1}'.format(z[30],z[31]))
-print('total energy: {0}'.format(data['Etot'][30,20,10]))
-print('x-momentum: {0}'.format(data['mom1'][30,20,10]))
+data = athena_read.tab('my_output.tab', ['x', 'rho', 'pgas', 'v1', 'v2', 'v3'])
+print(data['rho'][0,0,:])
 ```
 
   [1]: https://github.com/PrincetonUniversity/athena/blob/master/vis/python/athena_read.py
