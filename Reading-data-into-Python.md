@@ -38,18 +38,19 @@ Currently, there are readers for HDF5, VTK, and tabular output, all tailored for
     - Subsampling: Each output coarse cell will copy values from a single fine cell from the data file, the chosen fine cell being closest (on the low side) to the logical center of the coarse cell. For example, if a block in the data file is 3 levels (a factor of 8) too refined, its cells with (0-indexed) indices 3, 11, 17, ... will be copied. This is generally the fastest restriction method. If the maximum amount of coarsening needed is k refinement levels, this method requires all nonsingleton MeshBlock sizes be divisible by 2^k; equivalently the most refined MeshBlock boundaries in the data file must lie on cell boundaries in the output grid.
     - Fast restriction: Each output coarse cell will be an unweighted average of all fine cells overlapping it. This is equivalent to exact, volume-weighted restriction in the case of uniform grid spacing and Cartesian coordinates. This is generally slightly slower than subsampling, but much faster than exact, volume-weighted averaging. If the maximum amount of coarsening needed is k refinement levels, this method requires all nonsingleton MeshBlock sizes be divisible by 2^k; equivalently the most refined MeshBlock boundaries in the data file must lie on cell boundaries in the output grid.
     - Exact, volume-weighted restriction: Each output coarse cell will be a volume-weighted average of the fine cells overlapping it. **Caution:** this method can be extremely slow.
-- Example: This function works almost identically to `vtk()`, with the notable exception that Athena++'s HDF5 format stores even vector quantities as separate scalars. The analogous example becomes
+- Example: Suppose one wants to read the conserved quantities from `my_output.athdf`. The following code snippet does this, describing the total energy and x-momentum in the cell with coordinates `i=10`, `j=20`, and `k=30`.
 ```Python
 import sys
 sys.path.insert(0, '<path/to/>python')
 import athena_read
-x,y,z,data = athena_read.athdf('my_output.athdf')
-print('x-bounds: {0} to {1}'.format(x[10],x[11]))
-print('y-bounds: {0} to {1}'.format(y[20],y[21]))
-print('z-bounds: {0} to {1}'.format(z[30],z[31]))
+data = athena_read.athdf('my_output.athdf')
+print('x-bounds: {0} to {1}'.format(data['x1f'][10],data['x1f'][11]))
+print('y-bounds: {0} to {1}'.format(data['x2f'][20],data['x2f'][21]))
+print('z-bounds: {0} to {1}'.format(data['x3f'][30],data['x3f'][31]))
 print('total energy: {0}'.format(data['Etot'][30,20,10]))
 print('x-momentum: {0}'.format(data['mom1'][30,20,10]))
 ```
+Note that Athena++'s HDF5 format stores even vector quantities as separate scalars.
 
 ##### `vtk(filename)`
 
@@ -72,6 +73,7 @@ print('z-bounds: {0} to {1}'.format(z[30],z[31]))
 print('total energy: {0}'.format(data['Etot'][30,20,10]))
 print('x-momentum: {0}'.format(data['mom'][30,20,10,0]))
 ```
+Note that Athena++'s VTK format stores vector quantities in 4D arrays, with the last index corresponding to the vector component.
 
 ##### `tab(filename, headings=None, dimensions=1)`
 
