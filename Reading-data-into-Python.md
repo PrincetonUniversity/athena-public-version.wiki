@@ -15,22 +15,22 @@ import athena_read
 
 Currently, there are readers for HDF5, VTK, and tabular output, all tailored for Athena++. These read a single file at a time, so if for instance you have many VTK files you can either read them one at a time or join them into a single file using the [join script][2]. The HDF5 reader supports files produced with mesh refinement, while the others require that all data be at the same level of refinement. The function specifications are below.
 
-##### `athdf(filename, data=None, quantities=None, level=0, subsample=False, fast_restrict=False, vol_func=None, coord='cartesian')`
+##### `athdf(filename, data=None, quantities=None, level=0, subsample=False, fast_restrict=False, vol_func=None, vol_params=None)`
 
 - Inputs:
   - `filename`: string containing the path to the desired Athena++ HDF5 output file to be read.
   - `data` (optional, default `None`): dictionary similar in structure to output, containing arrays of the correct size to be overwritten by the read-in data. Values will only be written corresponding to existing keys, overriding `quantities` argument. If `None`, a new dictionary is created.
   - `quantities` (optional, default `None`): list of strings naming desired quantities to be read. The interface locations `x1f`, `x2f`, and `x3f` will be read automatically and need not be given explicitly. Overridden by keys present in `data` argument.
   - `level` (optional, default `0`): nonnegative integer specifying refinement level relative to root grid (defined to be 0) to which data should be cast. All data must be cast to the same level. See notes for how this is accomplished.
-  - `subsample` (optional, default `False`): Boolean indicating restriction should be accomplished via subsampling (defined in notes). If `True`, `fast_restrict`, `vol_func`, and `coord` are ignored.
-  - `fast_restrict` (optional, default `False`): Boolean indicating restriction should be accomplished via an approximate fast method. Ignored if `subsample` is `True`. If `True`, `vol_func` and `coord` are ignored.
-  - `vol_func` (optional, default `None`): function taking 6 numeric inputs and returning a numeric output. The inputs should be the lower and upper x1 coordinates, lower and upper x2 coordinates, and lower and upper x3 coordinates of a constant-coordinate-surface region, and the output should be the volume of the region. Used only for exact restriction; ignored if `subsample` or `fast_restrict` is `True`. If set, `coord` is ignored.
-  - `coord` (optional, allowed values: `'cartesian'` (default), `'cylindrical'`, `'spherical'`): string indicating which pre-defined volume function to use. Cylindrical coordinates are assumed to be radial/azimuthal/vertical with nonnegative radius. Spherical coordinates are assumed to be radial/polar/azimuthal with nonnegative radius and with polar angle in [0,π]. Used only for exact restriction; ignored if `subsample` or `fast_restrict` is `True`, or if `vol_func` is set.
-- Outputs:
-  1. 1D array of `nx1+1` x-interfaces.
-  2. 1D array of `nx2+1` y-interfaces.
-  3. 1D array of `nx3+1` z-interfaces.
-  4. Dictionary of quantities defined on grid, given as 3D arrays with indices ordered k, j, i. Note all data is scalar data. Dictionary keys correspond to array names as stored in the HDF5 file.
+  - `subsample` (optional, default `False`): Boolean indicating restriction should be accomplished via subsampling (defined in notes). If `True`, `fast_restrict` and `vol_func` are ignored.
+  - `fast_restrict` (optional, default `False`): Boolean indicating restriction should be accomplished via an approximate fast method. Ignored if `subsample` is `True`. If `True`, `vol_func` is ignored.
+  - `vol_func` (optional, default `None`): function taking 6 numeric inputs and returning a numeric output. The inputs should be the lower and upper x1 coordinates, lower and upper x2 coordinates, and lower and upper x3 coordinates of a constant-coordinate-surface region, and the output should be the volume of the region. Used only for exact restriction; ignored if `subsample` or `fast_restrict` is `True`. If `subsample` and `fast_restrict` are `False` and `vol_func` is `None`, the appropriate volume function will be used based on the coordinates specified in the file.
+  - `vol_params` (optional, default `None`): arguments to be passed into predefined volume functions, in cases where data not stored in the file is needed. Presently this only applies to Kerr-Schild coordinates, where `vol_params[0]` is expected to be the spin of the black hole (with the same units as mass). Only used if `subsample` and `fast_restrict` are `False`, `vol_func` is `None`, and the file specifies `'kerr-schild'` for its `Coordinates` attribute.
+- Outputs: Dictionary with the following entries:
+  - `'x1f'`: 1D array of `nx1+1` x1-interfaces.
+  - `'x2f'`: 1D array of `nx2+1` x2-interfaces.
+  - `'x3f'`: 1D array of `nx3+1` x3-interfaces.
+  - 3D array for each desired quantity, with indices ordered k, j, i. Note all data is scalar data. Dictionary keys correspond to array names as stored in the HDF5 file.
 - Notes:
   - This function requires the `h5py` package to be installed.
   - Where coarse data needs to be prolongated to a finer output refinement level, values in coarse cells are copied to every fine cell overlapping in volume.
