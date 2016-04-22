@@ -57,7 +57,7 @@ Let "NBlocks" be the value of the `NumMeshBlocks` attribute. Let "nx1," "nx2," a
   - Values of interface locations along x1/x2/x3-direction, where nx1/nx2/nx3 is the number of cells in the x1/x2/x3-direction in each MeshBlock
 - Cell-centered datasets
   - One for each entry in `DatasetNames`
-  - Each one is an (NBlocks)x(NVars)x(nx3)x(nx2)x(nx1) array of 32-bit floats
+  - Each one is an (NVars)x(NBlocks)x(nx3)x(nx2)x(nx1) array of 32-bit floats
   - NVars varies between datasets and is given by corresponding entry in `NumVariables`
 
 ### Names of quantities
