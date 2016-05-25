@@ -1,0 +1,32 @@
+The Python script [`athena/vis/python/uniform.py`][1] can be used to rewrite `.athdf` HDF5 files with a single, uniform MeshBlock. This is useful for reading into VisIt (whose performance suffers when thousands of MeshBlocks are present), or for any other analysis tool that would be better served without dealing with the MeshBlock structure.
+
+The script is used as
+```
+python uniform.py <input_filename> <output_filename> <output_num> <start> <end> <stride>
+```
+
+The necessary arguments are:
+- `input_filename`: base name of files to be rewritten, including the path. Files are not modified unless `output_filename` is the same.
+- `output_filename`: base name of output files to be written. This can be same as `input_filename`.
+- `output_num`: integer appearing in `.out*.` portion of filename, corresponding to output block.
+- `start`: integer of first file to rewrite, corresponding to 5-digit identifier (does not need to include leading zeros).
+- `end`: integer of last file to rewrite, corresponding to 5-digit identifier (does not need to include leading zeros).
+- `stride`: stride in file identifiers, useful for only rewriting some of them.
+
+Optional arguments are:
+- `-x`: do not write corresponding XDMF (`.athdf.xdmf`) files
+- `-l <level>`, `--level <level>`: force refinement level of output to be this, relative to root grid in input. Must be nonnegative integer. If omitted, each file is upsampled to its own maximum refinement level.
+- `-q <quantity_1> [<quantity_2> ...]`, `--quantities <quantity_1> [<quantity_2> ...]`: list of quantities to include in rewriting. These should be variable names, not dataset names. If omitted, all cell-centered quantities are included.
+
+For example, to create 10 new files that include only density and the first component of magnetic field, one might use the script as
+```
+python uniform.py ../../bin/old ../../bin/new 1 0 9 1 --quantities rho B1
+```
+This would use the data in `athena/bin/old.out1.0000{0..9}.athdf` to create `athena/bin/new.out1.0000{0..9}.athdf` and `athena/bin/new.out1.0000{0..9}.athdf.xdmf`.
+
+If a refinement level is forced with `--level` to be less than the maximum refinement of a file, the `subsample=True` option will be used in the internal call to the [Python HDF5 data reader][2].
+
+The new HDF5 file will internally consist of a single MeshBlock covering the entire domain. The format is the same as the [[HDF5 format produced by Athena++|HDF5-Format]], with the exception that datasets are not preserved if the `--quantities` option is used. In this case the only cell-centered dataset present will be called `"quantities"`, and all variables will be inside this dataset.
+
+  [1]: https://github.com/PrincetonUniversity/athena/blob/master/vis/python/uniform.py
+  [2]: https://github.com/PrincetonUniversity/athena/wiki/Reading-data-into-Python#athdffilename-datanone-quantitiesnone-level0-subsamplefalse-fast_restrictfalse-vol_funcnone-vol_paramsnone
