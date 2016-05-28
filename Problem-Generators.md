@@ -62,6 +62,21 @@ And if you want to set a default value if no value is specified in the input fil
 For details, again, see the Programmer Guide and sample files in the src/pgen directory.
 
 ### User-defined Data Field
-While any variables can be defined in the problem generator file, they are not saved or transferred when the simulation is restarted. Athena++ provides interfaces for users to allocate variables that can be automatically saved and loaded when the simulation is restarted.
+While any variables can be defined in the problem generator file, they are not saved or transferred when the simulation is restarted. Athena++ provides interfaces for users to allocate variables that can be automatically saved and loaded when the simulation is restarted. The data can be arrays of any shape, and can be Real or integer. The data field can be stored in Mesh and MeshBlock. User Mesh Data can be used to store the data shared among nodes (i.e. global, common data), while User MeshBlock Data are accessible only within a MeshBlock.
 
+In order to use this feature, first declare the number of the data field:
+* void Mesh::AllocateRealUserMeshDataField(int n)
+* void Mesh::AllocateIntUserMeshDataField(int n)
+* void MeshBlock::AllocateRealUserMeshBlockDataField(int n)
+* void MeshBlock::AllocateIntUserMeshBlockDataField(int n)
+Then, allocate the data arrays such as
+* AthenaArray<int> Mesh::iusermeshdata[i]
+* AthenaArray<Real> Mesh::rusermeshdata[i]
+* AthenaArray<int> MeshBlock::iusermeshblockdata[i]
+* AthenaArray<Real> MeshBlock::rusermeshblockdata[i]
+These functions should be called in Mesh::InitUserMeshData or MeshBlock::InitUserMeshBlockData.
+For example, in order to allocate two real arrays in Mesh, 
+
+
+Note that the data fields allocated using this feature are automatically cleaned up at the end of the simulation, so users do not need to delete them.
 
