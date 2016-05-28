@@ -119,7 +119,7 @@ void MeshBlock::InitUserMeshBlockData(ParameterInput *pin)
   return;
 }
 ````
-
+Because these data are local data within MeshBlocks, each MeshBlock outputs its own data into the restarting file.
 
 Note that the data fields allocated using this feature are automatically cleaned up at the end of the simulation, so users do not need to delete them.
 
