@@ -110,7 +110,7 @@ void MeshBlock::InitUserMeshBlockData(ParameterInput *pin)
     for(int j=0; j<16; j++) {
       for(int i=0; i<16; i++) {
         // initialization
-        iusermeshdata[1](k,j,i)=0; 
+        iusermeshdata[0](k,j,i)=0; 
       }
     }
   }
