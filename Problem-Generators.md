@@ -8,6 +8,8 @@ Problem generators stored in src/pgen contain problem-specific functions and var
 * User-defined Mesh spacing functions
 * User-defined mesh refinement criteria
 * User-defined analysis functions
+* User-defined Mesh data field
+* User-defined MeshBlock data field
 * etc...
 
 It will probably be necessary to read the Programmer Guide in order to understand the data structures and Mesh in Athena++ well enough to write a new problem generator. The existing files in the /src/prob directory can be used as starting templates. In this section, we briefly explain the structure of problem generators.
