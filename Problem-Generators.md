@@ -18,6 +18,7 @@ The following interfaces (+ any functions you need) can be defined in a problem 
 * void MeshBlock::InitUserMeshBlockData(ParameterInput *pin)
 * void MeshBlock::ProblemGenerator(ParameterInput \*pin)
 * void MeshBlock::UserWorkInLoop(void)
+
 These functions are optional (although practically ProblemGenerator must be always defined). When these functions are not defined, default ones that do nothing are used.
 
 #### InitUserMeshData
@@ -69,11 +70,13 @@ In order to use this feature, first declare the number of the data field:
 * void Mesh::AllocateIntUserMeshDataField(int n)
 * void MeshBlock::AllocateRealUserMeshBlockDataField(int n)
 * void MeshBlock::AllocateIntUserMeshBlockDataField(int n)
+
 Then, allocate the data arrays such as
 * AthenaArray<int> Mesh::iusermeshdata[i]
 * AthenaArray<Real> Mesh::rusermeshdata[i]
 * AthenaArray<int> MeshBlock::iusermeshblockdata[i]
 * AthenaArray<Real> MeshBlock::rusermeshblockdata[i]
+
 These functions should be called in Mesh::InitUserMeshData or MeshBlock::InitUserMeshBlockData.
 For example, in order to allocate two real arrays in Mesh, 
 
