@@ -21,7 +21,7 @@ The following interfaces (+ any functions you need) can be defined in a problem 
 
 These functions are optional (although practically ProblemGenerator must be always defined). When these functions are not defined, default ones that do nothing are used.
 
-#### InitUserMeshData
+#### Mesh::InitUserMeshData
 This function is called at the beginning of a simulation (both the first run and restarting) for allocating and initializing global variables shared with all the MeshBlocks, and for enrolling user-defined functions. The following functions can be enrolled here:
 * Boundary conditions (see [[Boundary Conditions]])
 * Mesh generator (mesh spacing) (see [[Coordinate Systems]])
@@ -30,17 +30,20 @@ This function is called at the beginning of a simulation (both the first run and
 
 Also, the user-defined data field in the Mesh class can be declared and allocated in this function. This features enables users to store any data that are automatically saved and loaded when the code is restarted. See below for details.
 
-#### UserWorkAfterLoop
+#### Mesh::UserWorkAfterLoop
 This function is called at the end of the simulation for cleaning up the resources allocated in InitUserMeshData.
 
 Users do not need to delete the user-defined data arrays allocated in InitUserMeshData using Allocate(Real/Int)UserMeshBlockDataField as they are automatically deleted.
 
-#### ProblemGenerator
+#### MeshBlock::InitUserMeshBlockData
+This is similar to Mesh::InitUserMeshData, and is called at the beginning of a simulation (both the first run and restarting) for allocating and initializing local variables belonging to each MeshBlock. This is mainly intended for  User MeshBlock Data. This function is not for initializing the simulation setup, which should be done in MeshBlock::ProblemGenerator.
+
+#### MeshBlock::ProblemGenerator
 This function sets the initial condition for the problem. For hydrodynamics, the cell-centered *conservative* variables (phydro-\>u) must be set here. The face-centered magnetic fields (pfield-\>bx1f, bx2f, and bx3f) also must be set for MHD.
 
 For details, see the Programmer Guide and sample files in the src/pgen directory.
 
-#### UserWorkInLoop
+#### MeshBlock::UserWorkInLoop
 This function is called at the end of every timestep (note: it is not called at the half timestep). A user can do analysis in this function. This is intended only for analysis, and not for manipulating the data. In such a case, one should use a user-defined source term function and/or the boundary conditions.
 
 ### Reading Parameters from the Input File
@@ -78,10 +81,43 @@ Then, allocate the data arrays such as
 * AthenaArray<Real> MeshBlock::rusermeshblockdata[i]
 
 These functions should be called in Mesh::InitUserMeshData or MeshBlock::InitUserMeshBlockData.
-For example, in order to allocate two real arrays in Mesh, 
+For example, in order to allocate two Real arrays, one is just one variable and the other is a 16x16 2D array, in Mesh, write the following code:
 ````
-aaa
+void Mesh::InitUserMeshData(ParameterInput *pin)
+{
+  AllocateRealUserMeshDataField(2);
+  rusermeshdata[0].NewAthenaArray(1);
+  rusermeshdata[1].NewAthenaArray(16,16);
+  for(int j=0; j<16; j++) {
+    for(int i=0; i<16; i++) {
+      // initialization
+      rusermeshdata[1](j,i)=0.0; 
+    }
+  }
+  return;
+}
 ````
+Then these data can be used from other functions that can see the Mesh class. These data are automatically saved and loaded when the simulation is restarted. However, note that only the data on the master node (rank=0) is written in the restarting file, and it is users' responsibility to maintain consistency between nodes.
+
+
+Similarly, in order to allocate a 3D integer array in MeshBlocks, write like:
+````
+void MeshBlock::InitUserMeshBlockData(ParameterInput *pin)
+{
+  AllocateIntUserMeshBlockDataField(1);
+  iusermeshblockdata[0].NewAthenaArray(16,16,16);
+  for(int k=0; k<16; k++)
+    for(int j=0; j<16; j++) {
+      for(int i=0; i<16; i++) {
+        // initialization
+        iusermeshdata[1](k,j,i)=0; 
+      }
+    }
+  }
+  return;
+}
+````
+
 
 Note that the data fields allocated using this feature are automatically cleaned up at the end of the simulation, so users do not need to delete them.
 
