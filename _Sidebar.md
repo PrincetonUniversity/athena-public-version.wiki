@@ -17,6 +17,7 @@
 * [[Coordinate Systems]]
 * [[Running the Code]]
 * [[Outputs]]
+  * [[HDF5 Format]]
 * [[Analysis Tools]]
 * [[Reading data into Python]]
 * [[Using MPI and OpenMP]]
