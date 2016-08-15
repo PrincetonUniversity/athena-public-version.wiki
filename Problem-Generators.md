@@ -77,10 +77,10 @@ In order to use this feature, first declare the number of the data field:
 * void MeshBlock::AllocateIntUserMeshBlockDataField(int n)
 
 Then, allocate the data arrays such as
-* AthenaArray<int> Mesh::iusermeshdata[i]
-* AthenaArray<Real> Mesh::rusermeshdata[i]
-* AthenaArray<int> MeshBlock::iusermeshblockdata[i]
-* AthenaArray<Real> MeshBlock::rusermeshblockdata[i]
+* AthenaArray<int> Mesh::iuser_mesh_data[i]
+* AthenaArray<Real> Mesh::ruser_mesh_data[i]
+* AthenaArray<int> MeshBlock::iuser_meshblock_data[i]
+* AthenaArray<Real> MeshBlock::ruser_meshblock_data[i]
 
 These functions should be called in Mesh::InitUserMeshData or MeshBlock::InitUserMeshBlockData.
 For example, in order to allocate two Real arrays, one is just one variable and the other is a 16x16 2D array, in Mesh, write the following code:
@@ -88,12 +88,12 @@ For example, in order to allocate two Real arrays, one is just one variable and 
 void Mesh::InitUserMeshData(ParameterInput *pin)
 {
   AllocateRealUserMeshDataField(2);
-  rusermeshdata[0].NewAthenaArray(1);
-  rusermeshdata[1].NewAthenaArray(16,16);
+  ruser_mesh_data[0].NewAthenaArray(1);
+  ruser_mesh_data[1].NewAthenaArray(16,16);
   for(int j=0; j<16; j++) {
     for(int i=0; i<16; i++) {
       // initialization
-      rusermeshdata[1](j,i)=0.0; 
+      ruser_mesh_data[1](j,i)=0.0; 
     }
   }
   return;
@@ -107,12 +107,12 @@ Similarly, in order to allocate a 3D integer array in MeshBlocks, write like:
 void MeshBlock::InitUserMeshBlockData(ParameterInput *pin)
 {
   AllocateIntUserMeshBlockDataField(1);
-  iusermeshblockdata[0].NewAthenaArray(16,16,16);
+  iuser_meshblock_data[0].NewAthenaArray(16,16,16);
   for(int k=0; k<16; k++)
     for(int j=0; j<16; j++) {
       for(int i=0; i<16; i++) {
         // initialization
-        iusermeshdata[0](k,j,i)=0; 
+        iuser_meshblock_data[0](k,j,i)=0; 
       }
     }
   }
