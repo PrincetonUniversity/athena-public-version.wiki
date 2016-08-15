@@ -23,6 +23,7 @@ Either a single variable or a set of variables can be specified in the variable 
 * v : gas velocities
 * m : gas momenta
 * b : (cell-centered) magnetic fields
+* uov (user_out_var) : user output variables
 
 ### Output Formats
 Currently the following output formats are supported.
@@ -64,12 +65,17 @@ For serial output formats (Formatted table and VTK), one file is created for eac
 
 where problem_id is the Problem ID specified in the input file, [block_id] is the global ID of MeshBlock, [output_id] is the output ID, ????? is the output step, and [type] is the file extention for the specified output format. 
 
-For parallel output formats (HDF5 and Restarting), only one file is created per every output timestep, no matter how many MeshBlocks exist. This is convenient for massively parallel simulations. Output filenames follow the convention 
+For parallel output formats (HDF5), only one file is created per every output timestep, no matter how many MeshBlocks exist. This is convenient for massively parallel simulations. Output filenames follow the convention 
 
     [problem_id].[output_id].?????.[type]
 
+And the restarting output uses the following file names:
+
+    [problem_id].?????.rst
+
 Please note that these file names are different from those in the old Athena code. In particular, now MeshBlock ID is used instead of process ID in Athena.
 
+### User Output Variables
 
 ### Visualization Software
 See [[Analysis Tools]].
