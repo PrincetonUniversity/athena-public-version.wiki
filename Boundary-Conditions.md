@@ -41,4 +41,4 @@ And then enroll it:
 
       EnrollUserBoundaryFunction(INNER_X1, MyBoundary_ix1);
 
-For details, see the Programmer Guide. Note that the time and dt parameters are intended for calculating time-dependent boundary conditions.
+For details, see src/bvals/outflow.cpp (or reflect.cpp), and the Programmer Guide. Note that the time and dt parameters are intended for calculating time-dependent boundary conditions.
