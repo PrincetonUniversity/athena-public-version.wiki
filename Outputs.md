@@ -6,11 +6,13 @@ Data output in the Athena code is controlled by the \<output[n]\> blocks in the 
     variable   = prim      # variables to be output
     id         = primitive # file identifier
     dt         = 0.01      # time interval between outputs
+    x3_slice   = 0.0       # slicing at z=0.0
 
 * file_type (mandatory) : output format (see below)
 * variable (mandatory, except for .rst): output variable (see below)
 * id (optional) : output ID used in file names (default = out[n])
 * dt (mandatory) : time interval between outputs
+* x[1,2,3]_slice (optional) : sliced output at specified position
 
 #### Output Variables
 Either a single variable or a set of variables can be specified in the variable field.
@@ -23,7 +25,7 @@ Either a single variable or a set of variables can be specified in the variable 
 * v : gas velocities
 * m : gas momenta
 * b : (cell-centered) magnetic fields
-* uov (user_out_var) : user output variables
+* uov (user_out_var) : user output variables (see below)
 
 ### Output Formats
 Currently the following output formats are supported.
@@ -76,6 +78,31 @@ And the restarting output uses the following file names:
 Please note that these file names are different from those in the old Athena code. In particular, now MeshBlock ID is used instead of process ID in Athena.
 
 ### User Output Variables
+User Output Variables (user_out_var in the code) are user-defined variables associated with each cell. To enable these variables, specify the number of fields you want in the input file:
+
+    <mesh>
+    nuser_out_var  = 2
+
+and specify the output block:
+
+    <output2>
+    file_type   = hdf5
+    dt          = 0.1
+    variable    = uov  (or user_out_var)
+
+In the code, user_out_var is a 4-dimensional AthenaArray in the MeshBlock class. Store the data you want to output in the MeshBlock::UserWorkInLoop function in your problem generator file. For example, in order to save the gas temperature, it should be like:
+
+    void MeshBlock::UserWorkInLoop()
+      for(int k=ks; k<=ke; k++) {
+        for(int j=js; j<=je; j++) {
+          for(int i=is; i<=ie; i++) {
+            user_out_var(0,k,j,i) = phydro->w(IPR,k,j,i)/phydro->w(IDN,k,j,i);
+          }
+        }
+      }
+    }
+
+Note that if you want to output the data in the boundary ghost cells, the loop limits should be from ie-NGHOST to ie+NGHOST, etc..
 
 ### Visualization Software
 See [[Analysis Tools]].
