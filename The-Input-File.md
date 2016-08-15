@@ -27,6 +27,8 @@ White space after the parameter name, after the `=', and before the # character 
   * file_type (mandatory) : file type (vtk, hdf5, rst, etc. see [[Outputs]])
   * dt (mandatory) : output interval in computing time
   * variable (depends) : variable(s) to be output (see [[Outputs]]) 
+  * x?_slice (optional) :  sliced output at the specified position (?=1,2, or 3)
+  * ghost_zones (optional) : include boundary ghost cells in output (default = false)
 * \<time\> (mandatory) : the CFL number and limit of the simulation
   * cfl_number (mandatory) : the Courant, Friedrichs, & Lewy (CFL) Number
   * nlim (mandatory) : time step limit (-1 = infinity)
@@ -37,9 +39,10 @@ White space after the parameter name, after the `=', and before the # character 
   * x1rat, etc. (optional) : size ratio between neighboring cells in the x1 direction (see [[Coordinate Systems]])
   * ix1_bc,ox1_bc, etc. (mandatory) : boundary conditions (see [[Boundary Conditions]])
   * num_threads (optional) : maximum number of OpenMP threads (default = 1)
-  * refinement (optional) : enabling adaptive mesh refinement (default = static, see [[Adaptive Mesh Refinement]])
+  * refinement (optional) : enabling adaptive mesh refinement (default = none, see [[Adaptive Mesh Refinement]])
   * numlevel (optional) : the number of AMR refinement levels (default = 1, see [[Adaptive Mesh Refinement]])
   * derefine_count (optional) : the number of timesteps required before derefinement (default = 1, see [[Adaptive Mesh Refinement]])
+  * nuser_out_var (optional) : the number of user output variables (see [[Outputs]])
 * \<meshblock\> (optional) : domain decomposition unit (see [[Using MPI and OpenMP]])
   * nx1,nx2,nx3 (mandatory) : the number of the cells in x1,x2,x3 per MeshBlock (decomposition unit)
 * \<refinement[n]\> (optional) : (static) refinement regions ([n] is a number, see [[Static Mesh Refinement]])
@@ -49,7 +52,7 @@ White space after the parameter name, after the `=', and before the # character 
   * iso_sound_speed (mandatory for isothermal) : sounds speed in the isothermal EOS
   * gamma (mandatory for adiabatic) : adiabatic index
 * \<problem\> (optional) : problem specific parameters
-  * GM (optional) : enables point source gravity; gravitational constant x mass of the point source
+  * GM (optional) : enables point source gravity; gravitational constant x mass of the point source - this works only in 3D spherical polar coordinates or 2D cylindrical coordinates
 
 #### Changes from old Athena
 Although the structure of the input file is almost the same, the names of the blocks and parameters are different. The input files used with Athena must be rewritten accordingly. 
