@@ -42,7 +42,7 @@ As discussed in [[Using MPI and OpenMP]], the size of MeshBlocks should be deter
 
 In the initialization process, the code check the refinment criteria on all the MeshBlocks. If refinement is needed, it creates finer MeshBlocks and call Problem Generator. It repeats this process until the refinement criteria are satisfied. This process ensures that the initial condition is resolved well enough, but it is difficult to predict how many MeshBlocks are created in advance. The code will give a warning when many MeshBlocks are refined during the initialization. Unfortunately, the [[-m option|Using MPI and OpenMP#mpi-paralellization]] does not work here because this mode does not run the problem generator and therefore refinement is not performed.
 
-In order to assign an adequate number of processes for an AMR simulation, "two step initialization" is needed. First, run the simulation just one zero step with [[restarting output|Outputs#restart-file]], just for creating the initial condition. This can be done as a serial run, but if it requires a large memory or you want to save time, more processes can be used.
+In order to assign an adequate number of processes for an AMR simulation, "two step initialization" is needed. First, run the simulation just one step with [[restarting output|Outputs#restart-file]], just for creating the initial condition. This can be done as a serial run, but if it requires a large memory or you want to save time, more processes can be used.
 
     > mpiexec -n 16 athena -i athinput.amrexample time/nlim=0
 
