@@ -19,7 +19,6 @@ The following options are available (as of March, 2016). [...] means a parameter
 + -mpi : enable MPI parallelization
 + -omp : enable OpenMP parallelization
 + -hdf5 : enable HDF5 Output 
-+ --ifov IFOV : number of internal hydro output variables (see ***)
 
 Some combinations are prohibited.  For example, the HLLD approximate Riemann solver cannot be used without enabling magnetic fields (-b). In most (but not necessarily all!) such cases, the script will issue a warning and quit. The order of options does not matter.  Note that certain sets of options are required for some problem generators (e.g. an MHD problem requires that magnetic fields be enabled), but the script does not check this automatically.
 
