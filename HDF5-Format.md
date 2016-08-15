@@ -67,15 +67,15 @@ The following names of datasets and variables may be output depending on what is
 <table>
   <tr> <th>Output<br>Variable</th> <th>Dataset<br>Names</th> <th>Variable<br>Names</th> </tr>
   <tr> <td rowspan="2">prim</td> <td>prim</td> <td>rho, vel1, vel2, vel3, pgas</td> </tr>
-  <tr> <td>B</td> <td>B1, B2, B3</td> </tr>
+  <tr> <td>B</td> <td>Bcc1, Bcc2, Bcc3</td> </tr>
   <tr> <td rowspan="2">cons</td> <td>cons</td> <td>dens, mom1, mom2, mom3, Etot</td> </tr>
-  <tr> <td>B</td> <td>B1, B2, B3</td> </tr>
-  <tr> <td>d</td> <td>d</td> <td>rho</td> </tr>
-  <tr> <td>p</td> <td>p</td> <td>pgas</td> </tr>
-  <tr> <td>v</td> <td>v</td> <td>vel1, vel2, vel3</td> </tr>
-  <tr> <td>D</td> <td>D</td> <td>dens</td> </tr>
-  <tr> <td>E</td> <td>E</td> <td>Etot</td> </tr>
-  <tr> <td>m</td> <td>m</td> <td>mom1, mom2, mom3</td> </tr>
-  <tr> <td>b</td> <td>B</td> <td>B1, B2, B3</td> </tr>
-  <tr> <td>ifov</td> <td>ifov</td> <td>ifov0, ifov1, ...</td> </tr>
+  <tr> <td>B</td> <td>Bcc1, Bcc2, Bcc3</td> </tr>
+  <tr> <td>d</td> <td>hydro</td> <td>rho</td> </tr>
+  <tr> <td>p</td> <td>hydro</td> <td>pgas</td> </tr>
+  <tr> <td>v</td> <td>hydro</td> <td>vel1, vel2, vel3</td> </tr>
+  <tr> <td>D</td> <td>hydro</td> <td>dens</td> </tr>
+  <tr> <td>E</td> <td>hydro</td> <td>Etot</td> </tr>
+  <tr> <td>m</td> <td>hydro</td> <td>mom1, mom2, mom3</td> </tr>
+  <tr> <td>bcc</td> <td>B</td> <td>Bcc1, Bcc2, Bcc3</td> </tr>
+  <tr> <td>uov</td> <td>uov</td> <td>uov0, uov1, ...</td> </tr>
 </table>
