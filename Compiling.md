@@ -7,7 +7,7 @@ Then simply,
 
     > make
 
-Depending on the compiler and level of optimization, the compilation may take a while. You can speed it up using parallel bmake
+Depending on the compiler and level of optimization, the compilation may take a while. You can speed it up using parallel make
 
     > make -j
 
