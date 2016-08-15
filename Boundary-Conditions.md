@@ -30,7 +30,7 @@ While Athena++ supports having a reflecting wall or even outflow conditions alon
 The last condition is not currently checked by the code. Polar boundaries work with [[static mesh refinement]], but the user must make sure the refinement scheme does not violate the same-level requirement. Currently [[adaptive mesh refinement]] does not protect against the grid evolving to an invalid refinement state.
 
 ### User-Defined Boundary Conditions
-In order to use the user-defined boundary conditions, the user-defined boundary conditions must be enrolled in Mesh::InitUserMeshProperties in the problem generator file.
+In order to use the user-defined boundary conditions, the user-defined boundary conditions must be enrolled in Mesh::InitUserMeshData in the problem generator file.
 
 First, the boundary condition function must be defined. This function has a certain prototype:
 
