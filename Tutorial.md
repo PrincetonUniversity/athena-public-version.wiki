@@ -6,5 +6,5 @@ This tutorial provides a basic introduction to running Athena++.  It is where al
 2. [[2D MHD|2D Orszag Tang Vortex]]
 3. [[Modifying the Input File]]
 4. [[Running 3D MHD with OpenMP and MPI]]
-5. Cylindrical and Spherical Polar Coordinates
-6. Adaptive Mesh Refinement
+5. [[Cylindrical and Spherical Polar Coordinates]]
+6. [[Mesh Refinement]]
