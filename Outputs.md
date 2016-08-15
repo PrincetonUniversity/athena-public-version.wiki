@@ -92,7 +92,7 @@ and specify the output block:
 
 In the code, user_out_var is a 4-dimensional AthenaArray in the MeshBlock class. Store the data you want to output in the MeshBlock::UserWorkInLoop function in your problem generator file. For example, in order to save the gas temperature, it should be like:
 
-    void MeshBlock::UserWorkInLoop()
+    void MeshBlock::UserWorkInLoop(void)
       for(int k=ks; k<=ke; k++) {
         for(int j=js; j<=je; j++) {
           for(int i=is; i<=ie; i++) {
