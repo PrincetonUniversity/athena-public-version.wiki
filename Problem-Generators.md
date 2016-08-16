@@ -41,7 +41,7 @@ Users do not need to delete the user-defined data arrays allocated in InitUserMe
 This is similar to Mesh::InitUserMeshData, and is called at the beginning of a simulation (both the first run and restarting) for allocating and initializing local variables belonging to each MeshBlock. This is mainly intended for  User MeshBlock Data. This function is not for initializing the simulation setup, which should be done in MeshBlock::ProblemGenerator.
 
 #### MeshBlock::ProblemGenerator
-This function sets the initial condition for the problem. For hydrodynamics, the cell-centered *conservative* variables (phydro-\>u) must be set here. The face-centered magnetic fields (pfield-\>bx1f, bx2f, and bx3f) also must be set for MHD.
+This function sets the initial condition for the problem. For hydrodynamics, the cell-centered *conservative* variables (phydro-\>u) must be set here. The face-centered magnetic fields (pfield-\>bx1f, bx2f, and bx3f) also must be set for MHD. Other variables such as primitive variables and cell-centered magnetic fields are automatically derived by the code. For non-trivial (i.e. non-uniform) magnetic fields, the magnetic fields must be initialized using the vector potential in order to satisfy the divB=0 constraint exactly.
 
 For details, see the Programmer Guide and sample files in the src/pgen directory.
 
