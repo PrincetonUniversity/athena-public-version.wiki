@@ -33,6 +33,18 @@ Then a function to check whether a MeshBlock should be refined or derefined must
       return 0;
     }
 
+Then this function has to be enrolled in the Mesh::InitUserMeshData function in your problem generator along with other boundary conditions:
+
+    void Mesh::InitUserMeshData(ParameterInput *pin)
+    {
+      EnrollUserBoundaryFunction(INNER_X1, DMRInnerX1);
+      EnrollUserBoundaryFunction(INNER_X2, DMRInnerX2);
+      EnrollUserBoundaryFunction(OUTER_X2, DMROuterX2);
+      if(adaptive==true)
+        EnrollUserRefinementCondition(RefinementCondition);
+    }
+
+
 This function checks the curvature (second derivative) of the density and pressure in a MeshBlock given as an argument, which is used as a simple shock detector. When at least one cell exceeds a certain threshold (0.01), it flags this block to be refined (return 1). When all the cells have curvature smaller than 0.005, then flag it to be derefined (return -1). Otherwise, do nothing (return 0). While the primitive variables (phydro->w) are used in this example, the conservative variables (phydro->u), cell-centered magnetic fields (pfield->bcc) can be used as well.
 
 When a MeshBlock is flagged to be refined, it is always refined at the end of the timestep as long as the number of levels does not reach the limit. Also, a MeshBlock can be refined even if it is not flagged to be refined; this occurs when neighboring MeshBlocks are refined and the level difference between neighboring MeshBlocks become larger than one. In such a situation, the code automatically refines MeshBlocks and construct a consistent tree of MeshBlocks. On the other hand, even if a MeshBlock is flagged to be derefined, it is not necessarily derefined. First, it must be flagged to be derefined for consective [deref_count] time steps. Then, all the eight (in 3D, four in 2D) MeshBlocks to be merged into one coarser MeshBlocks must be flagged to be derefined. And lastly, the MeshBlock after derefinement contacts only with MeshBlocks on the same level or one level different. A MeshBlock is derefined only when all of these conditions are satisfied.
