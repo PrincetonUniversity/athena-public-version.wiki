@@ -1,3 +1,0 @@
-## Static Mesh Refinement
-
-
