@@ -7,4 +7,4 @@ This tutorial provides a basic introduction to running Athena++.  It is where al
 3. [[Modifying the Input File]]
 4. [[Running 3D MHD with OpenMP and MPI]]
 5. [[Cylindrical and Spherical Polar Coordinates]]
-6. [[Mesh Refinement]]
+6. [[SMR and AMR]]
