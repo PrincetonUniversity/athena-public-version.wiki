@@ -17,7 +17,11 @@ No reconfiguration of the code is required for using Static Mesh Refinement. Sim
 
 Here, the x?min and x?max set the region covered by this resolution, and level is specify the required resolution. The root level is 0, and Level n means it is 2^n times finer than the root grid. There is no need to specify all the refinement regions. The code automatically calculate the minimal set of MeshBlocks required to cover the requested regions, so that MeshBlocks contact with other MeshBlocks on the same level or one level different. Also, it automatically takes care of periodic boundaries. Therefore, a user only needs to specify the regions where to be refined. Note that the static mesh refinment can be used with any coordinate system. 
 
-Also do not forget to set the \<meshblock\> size (see [[Using MPI and OpenMP]]), otherwise the meshblock size is the same as the whole root grid. For a better flexibility (i.e., higher adaptivity, more efficient grid generation), smaller MeshBlocks are better but it is trade-off between performance and flexibility. We recommend at least 16^3 cells per MeshBlock. 
+Here is a visual example of Static Mesh Refinement in Athena++. 
+![Blast Wave Visualization](https://github.com/PrincetonUniversity/athena/wiki/images/smr.png)
+The red region indicates where you want to refine, and each square represents a MeshBlock. The left panel shows the root grid, the center is one level refined, and the right is one more level refined. As you see, the code automatically creates additional MeshBlocks so that only one level difference is allowed between contacting MeshBlocks.
+
+Do not forget to set the \<meshblock\> size (see [[Using MPI and OpenMP]]), otherwise the meshblock size is the same as the whole root grid. For a better flexibility (i.e., higher adaptivity, more efficient grid generation), smaller MeshBlocks are better but it is trade-off between performance and flexibility. We recommend at least 16^3 cells per MeshBlock. 
 
 ### Checking the Mesh Structure
 Because the code automatically generates MeshBlocks, it is difficult for users to predict how many MeshBlocks exist, and how many processes are required for efficient parallel simulation. In order to see this information, run the code with the -m [nproc] option (nproc = 1 is fine at first).
