@@ -14,4 +14,11 @@ After building the code, run it using a sample input file inputs/hydro/athinput.
 This problem is a part of the Athena++ test suite. It produces a spherical blast wave offset from the coordinate center and measures deformation. If the code is correct, the deformation should remain small enough.
 
 ## Analysis
-Again we demonstrate how to visualize the data using VisIt. As in the previous examples, open the VTK files and select the Pseudocolor plot. Since VisIt interprets the data as Cartesian by default, we need to convert the coordinates. This can be done using the Transform operator.
+Again we demonstrate how to visualize the data using VisIt. As in the previous examples, open the VTK files and select the Pseudocolor plot of pressure. Since VisIt interprets the data as Cartesian by default, we need to convert the coordinates. This can be done using the Transform operator.
+
+Click the triangle on the left of the Pseudocolor plot to open the operator list, and double click the Transform operator. Then move to the Coordinate tab, and select Spherical Input coordinates and Cartesian Output coordinates. Click Apply, close the dialog window and hit the Draw button. You will see the data set converted in the Cartesian space, which looks like (a part of) a sphere.
+
+Next, add the Threeslice operator. By double clickng the operator from the list, you can change the position of each slicing plane. Do not forget to click the Apply button after changing the parameter. Then hit the Draw button on the main window.
+
+Finally you get the three dimensional sliced images of the blast wave. You can see the time evolution by seeking the Time bar.
+
