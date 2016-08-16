@@ -28,7 +28,7 @@ Next, add the Threeslice operator. By double clickng the operator from the list,
 
 ![Threeslice Operator Dialogue](https://github.com/PrincetonUniversity/athena/wiki/images/transform4.png)
 
-Finally you get the three dimensional sliced images of the blast wave. You can see the time evolution by seeking the Time bar.
+Finally you get the three dimensional sliced images of the blast wave. You can see the time evolution by seeking the Time bar. Also you can rotate the object by dragging or magnify it by wheel (or you can use tools on the visualization window). 
 
 ![Spherical Blast Wave Visualization](https://github.com/PrincetonUniversity/athena/wiki/images/transform5.png)
 
