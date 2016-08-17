@@ -174,7 +174,7 @@ The refinement flag is set to adaptive, and numlevel is 3, which means that the 
 
 In order to increase the flexibility, here we use MeshBlocks with 8^3 cells. Again, the size of MeshBlocks must be set considering balance between flexibility and performance, and generally speaking it is recommended to use 16^3 cells or larger for performance. Note that this is a pretty time consuming calculation, so it is better to use MPI parallelization. Alternatively, you can do this in 2D, by setting <mesh> nx2 to 1.
 
-At the beginning of the simulation, the code checks the initial condition and generates finer levels iteratively to make sure the initial grid structure satisfies the refinement condition. Often the code will show the following warning if the initialization creates a lot of MeshBlocks. It is OK to ignore this message if you expect this.
+At the beginning of the simulation, the code checks the initial condition and generates finer levels iteratively to make sure the initial grid structure satisfies the refinement condition. Often the code will show the following warning if the initialization creates a lot of MeshBlocks. It is OK to ignore this message if it is expected.
 ```
 ### Warning in Mesh::Initialize
 The number of MeshBlocks increased more than twice during initialization.
