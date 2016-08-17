@@ -80,7 +80,10 @@ Please note that even though there are 4^3 MeshBlocks in the root level and 4^3 
 If the grid structure looks as expected, you can run it and visualize the data as usual.
 
 You can visualize the mesh structure using the "Mesh" plot on VisIt. However this plot can be too crowded because it draws all the cells. The "IndexSelect" operator is useful for extracting the borders between MeshBlocks.
+
 ![IndexSelect1](https://github.com/PrincetonUniversity/athena/wiki/images/indexselect1.png)
+
 ![IndexSelect2](https://github.com/PrincetonUniversity/athena/wiki/images/indexselect2.png)
+
 ![Blast Wave with SMR](https://github.com/PrincetonUniversity/athena/wiki/images/smrblast.png)
 
