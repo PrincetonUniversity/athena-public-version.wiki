@@ -22,11 +22,11 @@ Click the triangle on the left of the Pseudocolor plot to open the operator list
 
 ![Transform Operator Dialogue](https://github.com/PrincetonUniversity/athena/wiki/images/transform2.png)
 
-Next, add the Threeslice operator. By double clickng the operator from the list, you can change the position of each slicing plane. Do not forget to click the Apply button after changing the parameter. Then hit the Draw button on the main window.
+Next, add the ThreeSlice operator. By double clickng the operator from the list, you can change the position of each slicing plane. Do not forget to click the Apply button after changing the parameter. Then hit the Draw button on the main window.
 
-![Threeslice Operator](https://github.com/PrincetonUniversity/athena/wiki/images/transform3.png)
+![ThreeSlice Operator](https://github.com/PrincetonUniversity/athena/wiki/images/transform3.png)
 
-![Threeslice Operator Dialogue](https://github.com/PrincetonUniversity/athena/wiki/images/transform4.png)
+![ThreeSlice Operator Dialogue](https://github.com/PrincetonUniversity/athena/wiki/images/transform4.png)
 
 Finally you get the three dimensional sliced images of the blast wave. You can see the time evolution by seeking the Time bar. Also you can rotate the object by dragging or magnify it by wheel (or you can use tools on the visualization window). 
 

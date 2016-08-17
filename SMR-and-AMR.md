@@ -3,23 +3,41 @@ Static Mesh Refinement means that some regions of the computational domain are c
 
 Let us go back to [[the blast wave test in Cartesian coordinate|Running 3D MHD with OpenMP and MPI]] again, and say we want to resolve the region near the center of the explosion (note: this is just an example and not physically motivated - you probably want to resolve the shock front, and see below for such applications with AMR). 
 
-First, because SMR involves complicated grid structure, the HDF5 output is recommended. To configure the code with HDF5, 
+First of all, because SMR involves complicated grid structure, the HDF5 output is strongly recommended. To configure the code with HDF5, 
 
     > python configure.py --prob blast --flux hlld -b -hdf5
 
 This configuration includes magnetic fields. To enable MPI parallelization, simply add "-m" option. Note that no additional option is required for SMR and AMR. 
 
-In the previous example, the root grid was 64^3, and the explosion happens at the center of the grid. Let us place grids near the center. First, you have to set <mesh> refinement flag to static in the input file. Then the computational domain must be decomposed into smaller MeshBlocks, because a MeshBlock is the unit of refinement. As smaller MeshBlocks are more flexible but computationally inefficient, the size of Meshblocks must be set carefully. The following example produces MeshBlocks with 16^3 cells:
+In Let us place grids near the center where the explosion occurs. First, you have to set <mesh> refinement flag to static in the input file. Then the computational domain must be decomposed into smaller MeshBlocks, because a MeshBlock is the unit of refinement. As smaller MeshBlocks are more flexible but computationally inefficient, the size of Meshblocks must be set carefully. The following example produces a root grid of 64^3 cells and MeshBlocks with 16^3 cells:
+```
+<mesh>
+nx1        = 64         # Number of zones in X1-direction
+x1min      = -1.0       # minimum value of X1
+x1max      =  1.0       # maximum value of X1
+ix1_bc     = periodic   # inner-X1 boundary flag
+ox1_bc     = periodic   # outer-X1 boundary flag
 
-    <mesh>
-    ...
-    refinement = static
-    
-    <meshblock>
-    nx1    =  16
-    nx2    =  16
-    nx3    =  16
+nx2        = 64         # Number of zones in X2-direction
+x2min      = -1.0       # minimum value of X2
+x2max      =  1.0       # maximum value of X2
+ix2_bc     = periodic   # inner-X2 boundary flag
+ox2_bc     = periodic   # outer-X2 boundary flag
 
+nx3        = 64         # Number of zones in X3-direction
+x3min      = -1.0       # minimum value of X3
+x3max      =  1.0       # maximum value of X3
+ix3_bc     = periodic   # inner-X3 boundary flag
+ox3_bc     = periodic   # outer-X3 boundary flag
+
+num_threads = 1         # Number of OpenMP threads per process
+refinement = static 
+   
+<meshblock>
+nx1    =  16
+nx2    =  16
+nx3    =  16
+```
 Then we have to specify regions to be refined. In order to get twice higher resolution near the center, add the following block:
 
     <refinement1>
@@ -55,9 +73,14 @@ This outputs statistics about MeshBlocks created, as well as load balance if you
     > gnuplot
     > splot "mesh_structure.dat" w l
 
-[Mesh Structure](https://github.com/PrincetonUniversity/athena/wiki/images/mesh_structure.png)
+![Mesh Structure](https://github.com/PrincetonUniversity/athena/wiki/images/mesh_structure.png)
 
 Please note that even though there are 4^3 MeshBlocks in the root level and 4^3 MeshBlocks in the refined level, the total number of MeshBlocks is actually 120. This is because Athena++ does not solve overlapping MeshBlocks, and replaces one coarse MeshBlocks with 8 (in 3D, 4 in 2D) fine MeshBlocks. This often results in a strange number (not power of 2) of MeshBlocks but you do not have to worry about it - it is not wasting computational resources, but actually is saving. You just need to assign a reasonable number of processes for parallel calculations.
 
+If the grid structure looks as expected, you can run it and visualize the data as usual.
 
+You can visualize the mesh structure using the "Mesh" plot on VisIt. However this plot can be too crowded because it draws all the cells. The "IndexSelect" operator is useful for extracting the borders between MeshBlocks.
+![IndexSelect1](https://github.com/PrincetonUniversity/athena/wiki/images/indexselect.png)
+![IndexSelect2](https://github.com/PrincetonUniversity/athena/wiki/images/indexselect.png)
+![Blast Wave with SMR](https://github.com/PrincetonUniversity/athena/wiki/images/smrblast.png)
 

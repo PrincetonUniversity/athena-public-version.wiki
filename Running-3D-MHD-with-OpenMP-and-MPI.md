@@ -237,7 +237,7 @@ To change the parameters of an operator, click the triangle next to the Pseudoco
 
 4\. Velocity vectors
 
-You can overlay many plots using VisIt. Using this feature, let us add the velocity vectors to see the flow. By default VisIt applies operators to all the plots; this is convenient in some situations but for now disable this. Then add "Add -\> Vectors -\> gas_velocity".
+You can overlay many plots using VisIt. Using this feature, let us add the velocity vectors to see the flow. By default VisIt applies operators to all the plots; this is convenient in some situations but for now disable this. Then add "Add -\> Vectors -\> gas_velocity". Note that by default the ThreeSlice operator is applied to all the plots, but you can turn off "Apply operators to all plots" and apply different operators to each plot.
 
 ![VisIt Operators](https://github.com/PrincetonUniversity/athena/wiki/images/blastvis2.png)
 
