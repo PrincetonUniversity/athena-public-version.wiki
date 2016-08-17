@@ -83,6 +83,7 @@ You can visualize the mesh structure using the "Mesh" plot on VisIt. However thi
 
 ![IndexSelect1](https://github.com/PrincetonUniversity/athena/wiki/images/indexselect1.png)
 
+You can extract borders (surfaces) of MeshBlocks by setting Incr I = nx1, J = nx2, and K=nx3.
 ![IndexSelect2](https://github.com/PrincetonUniversity/athena/wiki/images/indexselect2.png)
 
 ![Blast Wave with SMR](https://github.com/PrincetonUniversity/athena/wiki/images/smrblast.png)
