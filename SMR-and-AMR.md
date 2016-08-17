@@ -88,3 +88,5 @@ You can extract borders (surfaces) of MeshBlocks by setting Incr I = nx1, J = nx
 
 ![Blast Wave with SMR](https://github.com/PrincetonUniversity/athena/wiki/images/smrblast.png)
 
+## Adaptive Mesh Refinement
+
