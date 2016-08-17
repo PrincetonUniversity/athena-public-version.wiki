@@ -9,8 +9,12 @@ First, because SMR involves complicated grid structure, the HDF5 output is recom
 
 This configuration includes magnetic fields. To enable MPI parallelization, simply add "-m" option. Note that no additional option is required for SMR and AMR. 
 
-In the previous example, the root grid was 64^3, and the explosion happens at the center of the grid. Let us place grids near the center. First, the computational domain must be decomposed into smaller MeshBlocks, because a MeshBlock is the unit of refinement. As smaller MeshBlocks are more flexible but computationally inefficient, the size of Meshblocks must be set carefully. The following example produces MeshBlocks with 16^3 cells:
+In the previous example, the root grid was 64^3, and the explosion happens at the center of the grid. Let us place grids near the center. First, you have to set <mesh> refinement flag to static in the input file. Then the computational domain must be decomposed into smaller MeshBlocks, because a MeshBlock is the unit of refinement. As smaller MeshBlocks are more flexible but computationally inefficient, the size of Meshblocks must be set carefully. The following example produces MeshBlocks with 16^3 cells:
 
+    <mesh>
+    ...
+    refinement = static
+    
     <meshblock>
     nx1    =  16
     nx2    =  16
@@ -29,8 +33,26 @@ Then we have to specify regions to be refined. In order to get twice higher reso
 
 You can add more blocks like refinement2, refinement3... It is OK even if the refinement regions overlap each other - the code generates the minimum set of the grid satisfying all the conditions. If you want to get even higher resolution, simply set a higher level.
 
-Before actually running the simulation, it is highly recommended to check the grid structure. 
+Before actually running the simulation, it is highly recommended to check the grid structure by running the code with -m option.
+```
+> ~/athena/bin/athena -i athinput.example -m 1
+Root grid = 4 x 4 x 4 MeshBlocks
+Total number of MeshBlocks = 120
+Number of physical refinement levels = 1
+Number of logical  refinement levels = 3
+  Physical level = 0 (logical level = 2): 56 MeshBlocks, cost = 56
+  Physical level = 1 (logical level = 3): 64 MeshBlocks, cost = 64
+Number of parallel ranks = 1
+  Rank = 0: 120 MeshBlocks, cost = 120
+Load Balancing:
+  Minimum cost = 1, Maximum cost = 1, Average cost = 1
 
-    > ~/athena/bin/athena -i athinput.example -m 1
+See the 'mesh_structure.dat' file for a complete list of MeshBlocks.
+Use 'python ../vis/python/plot_mesh.py' or gnuplot to visualize mesh structure.
+```
+This outputs the list of MeshBlocks created, as well as load balance if you specify the number of processes you want to use with the "-m" option. This option also generates "mesh_structure.dat", which can be read using gnuplot.
 
-This outputs the list of MeshBlocks created. This also shows load balance if you specify the number of processes you want to use with the "-m" option.
+    > gnuplot
+    > splot "mesh_structure.dat" w l
+
+
