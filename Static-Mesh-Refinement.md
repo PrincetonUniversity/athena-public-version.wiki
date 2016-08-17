@@ -7,7 +7,7 @@ In Athena++, all the levels use the same time step (shared time stepping). This 
 No reconfiguration of the code is required for using Static Mesh Refinement. Simply, set \<mesh\> refinement flag to static and write \<refinement[n]\> block(s) in the input file to specify regions covered by finer resolution.
 
     <mesh>
-    ....
+    ...
     refinement = static
     
     <refinement1>
