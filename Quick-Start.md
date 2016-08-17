@@ -1,6 +1,6 @@
 ### Download the Code
 
-You can download the latest distrubition package from [[the Athena++ website]].
+You can download the latest distrubition package from [[the Athena++ website|https://princetonuniversity.github.com/athena/]].
 
 ### Testing that the code runs
 
