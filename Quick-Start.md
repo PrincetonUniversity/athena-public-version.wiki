@@ -1,10 +1,6 @@
 ### Download the Code
 
-Within the parent directory you want to use for the code, clone the repository:
-
-    > git clone https://github.com/PrincetonUniversity/athena.git
-
-You may be asked for your GitHub account credentials if they are not stored. This will create a subdirectory named `athena/` that holds the entire repository.
+You can download the latest distrubition package from [[the Athena++ website]].
 
 ### Testing that the code runs
 
