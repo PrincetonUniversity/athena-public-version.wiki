@@ -4,8 +4,12 @@ The mesh structure in Athena++ is completely different from Athena. Athena used 
 In Athena++, all the levels use the same time step (shared time stepping). This greatly simplifies the code and makes parallelization much easier.
 
 ### Setting Up Static Mesh Refinement
-No reconfiguration of the code is required for using Static Mesh Refinement. Simply, write \<refinement[n]\> block(s) in the input file to specify regions covered by finer resolution.
+No reconfiguration of the code is required for using Static Mesh Refinement. Simply, set \<mesh\> refinement flag to static and write \<refinement[n]\> block(s) in the input file to specify regions covered by finer resolution.
 
+    <mesh>
+    ...
+    refinement = static
+    
     <refinement1>
     x1min=-0.1
     x1max= 0.1
