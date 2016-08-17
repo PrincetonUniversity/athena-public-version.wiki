@@ -50,9 +50,14 @@ Load Balancing:
 See the 'mesh_structure.dat' file for a complete list of MeshBlocks.
 Use 'python ../vis/python/plot_mesh.py' or gnuplot to visualize mesh structure.
 ```
-This outputs the list of MeshBlocks created, as well as load balance if you specify the number of processes you want to use with the "-m" option. This option also generates "mesh_structure.dat", which can be read using gnuplot.
+This outputs statistics about MeshBlocks created, as well as load balance if you specify the number of processes you want to use with the "-m" option. This option also generates "mesh_structure.dat", which can be read using gnuplot.
 
     > gnuplot
     > splot "mesh_structure.dat" w l
+
+[Mesh Structure](https://github.com/PrincetonUniversity/athena/wiki/images/mesh_structure.png)
+
+Please note that even though there are 4^3 MeshBlocks in the root level and 4^3 MeshBlocks in the refined level, the total number of MeshBlocks is actually 120. This is because Athena++ does not solve overlapping MeshBlocks, and replaces one coarse MeshBlocks with 8 (in 3D, 4 in 2D) fine MeshBlocks. This often results in a strange number (not power of 2) of MeshBlocks but you do not have to worry about it - it is not wasting computational resources, but actually is saving. You just need to assign a reasonable number of processes for parallel calculations.
+
 
 
