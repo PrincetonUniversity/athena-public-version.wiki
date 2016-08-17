@@ -7,4 +7,4 @@ This program is distributed in the hope that it will be useful, but WITHOUT ANY 
 Please note that we simply do not have the resources to provide consulting help for installing, compiling, or running the code! 
 
 ### Download the Latest Distribution
-The code is distributed through this GitHub repo.
+The code is distributed through [[the Athena++ website]].
