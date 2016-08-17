@@ -11,6 +11,7 @@ This configuration includes magnetic fields. To enable MPI parallelization, simp
 
 In Let us place grids near the center where the explosion occurs. First, you have to set <mesh> refinement flag to static in the input file. Then the computational domain must be decomposed into smaller MeshBlocks, because a MeshBlock is the unit of refinement. As smaller MeshBlocks are more flexible but computationally inefficient, the size of Meshblocks must be set carefully. The following example produces a root grid of 64^3 cells and MeshBlocks with 16^3 cells:
 ```
+...
 <mesh>
 nx1        = 64         # Number of zones in X1-direction
 x1min      = -1.0       # minimum value of X1
@@ -37,6 +38,7 @@ refinement = static
 nx1    =  16
 nx2    =  16
 nx3    =  16
+...
 ```
 Then we have to specify regions to be refined. In order to get twice higher resolution near the center, add the following block:
 
@@ -89,4 +91,99 @@ You can extract borders (surfaces) of MeshBlocks by setting Incr I = nx1, J = nx
 ![Blast Wave with SMR](https://github.com/PrincetonUniversity/athena/wiki/images/smrblast.png)
 
 ## Adaptive Mesh Refinement
+
+The last topic covered in this Tutorial is Adaptive Mesh Refinement. With this feature, the code can create and destroy finer MeshBlocks adaptively based on the user-defined refinement condition function. For details, see [[Adaptive Mesh Refinement]]. Here we demonstrate how to implement the refinement condition and run the AMR calculation.
+
+The refinement condition can be anything. For example, the density or pressure gradient (or curvature) is often used to detect discontinuities like shocks. For star formation calculation, the so-called Jeans condition is a standard technique, in which finer grids are generated so that the local Jeans length is resolved with a certain number of cells. In order to resolve the shock front in the blast wave test, let us add the following code in src/pgen/blast.cpp.
+
+```
+int RefinementCondition(MeshBlock *pmb);
+
+void Mesh::InitUserMeshData(ParameterInput *pin)
+{
+  if(adaptive==true)
+    EnrollUserRefinementCondition(RefinementCondition);
+
+  return;
+}
+
+// refinement condition: density and pressure curvature
+int RefinementCondition(MeshBlock *pmb)
+{
+  AthenaArray<Real> &w = pmb->phydro->w;
+  Real maxeps=0.0;
+  for(int k=pmb->ks; k<=pmb->ke; k++) {
+    for(int j=pmb->js; j<=pmb->je; j++) {
+      for(int i=pmb->is; i<=pmb->ie; i++) {
+        Real epsr= (std::abs(w(IDN,k,j,i+1)-2.0*w(IDN,k,j,i)+w(IDN,k,j,i-1))
+                   +std::abs(w(IDN,k,j+1,i)-2.0*w(IDN,k,j,i)+w(IDN,k,j-1,i))
+                   +std::abs(w(IDN,k+1,j,i)-2.0*w(IDN,k,j,i)+w(IDN,k-1,j,i)))/w(IDN,k,j,i);
+        Real epsp= (std::abs(w(IPR,k,j,i+1)-2.0*w(IPR,k,j,i)+w(IPR,k,j,i-1))
+                   +std::abs(w(IPR,k,j+1,i)-2.0*w(IPR,k,j,i)+w(IPR,k,j-1,i))
+                   +std::abs(w(IPR,k+1,j,i)-2.0*w(IPR,k,j,i)+w(IPR,k-1,j,i)))/w(IPR,k,j,i);
+        Real eps = std::max(epsr, epsp);
+        maxeps = std::max(maxeps, eps);
+      }
+    }
+  }
+  // refine : curvature > 0.01
+  if(maxeps > 0.01) return 1;
+  // derefinement: curvature < 0.005
+  if(maxeps < 0.005) return -1;
+  // otherwise, stay
+  return 0;
+}
+```
+This is a three-dimensional version of the criterion used in the double Mach reflection test (src/pgen/dmr.cpp). When a MeshBlock needs to be refined, this function returns 1. If this MeshBlock can be derefined, it returns -1. Otherwise it returns 0. This RefinementCondition is set using the EnrollUserRefinementCondition function. Then rebuild the code, and the input file should be modified to activate AMR as follows:
+
+```
+...
+<mesh>
+nx1        = 64         # Number of zones in X1-direction
+x1min      = -1.0       # minimum value of X1
+x1max      =  1.0       # maximum value of X1
+ix1_bc     = periodic   # inner-X1 boundary flag
+ox1_bc     = periodic   # outer-X1 boundary flag
+
+nx2        = 64         # Number of zones in X2-direction
+x2min      = -1.0       # minimum value of X2
+x2max      =  1.0       # maximum value of X2
+ix2_bc     = periodic   # inner-X2 boundary flag
+ox2_bc     = periodic   # outer-X2 boundary flag
+
+nx3        = 64         # Number of zones in X3-direction
+x3min      = -1.0       # minimum value of X3
+x3max      =  1.0       # maximum value of X3
+ix3_bc     = periodic   # inner-X3 boundary flag
+ox3_bc     = periodic   # outer-X3 boundary flag
+
+num_threads = 1         # Number of OpenMP threads per process
+refinement  = adaptive  # Adaptive Mesh Refinement
+numlevel    = 3         # Number of AMR levels
+derefine_count = 5      # Number of Steps 
+
+<meshblock>
+nx1 = 8
+nx2 = 8
+nx3 = 8
+
+# remove the <refinement1> block as it is not needed any more
+...
+```
+The refinement flag is set to adaptive, and numlevel is 3, which means that the finer levels can be generated up to three levels including the root level. In other words, the maximum resolution is 2^2 = 4 times finer than the root level. The derefine_count means that a newly created MeshBlock is not derefined for at least derefine_count time steps (5 steps in this case). This suppresses unnecessary creation and destruction of MeshBlocks.
+
+In order to increase the flexibility, here we use MeshBlocks with 8^3 cells. Again, the size of MeshBlocks must be set considering balance between flexibility and performance, and generally speaking it is recommended to use 16^3 cells or larger for performance. Note that this is a pretty time consuming calculation, so it is better to use MPI parallelization. Alternatively, you can do this in 2D, by setting <mesh> nx2 to 1.
+
+At the beginning of the simulation, the code checks the initial condition and generates finer levels iteratively to make sure the initial grid structure satisfies the refinement condition. Often the code will show the following warning if the initialization creates a lot of MeshBlocks. It is OK to ignore this message if you expect this.
+```
+### Warning in Mesh::Initialize
+The number of MeshBlocks increased more than twice during initialization.
+More computing power than you expected may be required.
+```
+While the simulation is running, AMR will create and destroy finer MeshBlocks according to the refinement condition provided.
+
+The visualization can be done in the same way as the SMR case using VisIt. However, perhaps because of the XDMF reader of VisIt, there will be some troubles when you seek the time bar. When the number of MeshBlocks increases between the time steps, VisIt simply visualize the MeshBlocks as many as in the previous time step. In this case, simply click the "ReOpen" button to reload the XDMF file. When the number of MeshBlocks decreases, VisIt will crash but do not panic. Again, click the "ReOpen" button, and then the Draw button to recover the failed plots. We are looking for better ways of visualization.
+
+![Blast Wave with AMR](https://github.com/PrincetonUniversity/athena/wiki/images/amrblast.png)
+
 
