@@ -2,17 +2,19 @@
 Data output in the Athena code is controlled by the \<output[n]\> blocks in the input file, where [n] is an integer. There is no limit on the total number of outputs. Here is an example:
 
     <output1>
-    file_type  = vtk       # VTK data dump
-    variable   = prim      # variables to be output
-    id         = primitive # file identifier
-    dt         = 0.01      # time interval between outputs
-    x3_slice   = 0.0       # slicing at z=0.0
+    file_type   = vtk       # VTK data dump
+    variable    = prim      # variables to be output
+    id          = primitive # file identifier
+    dt          = 0.01      # time interval between outputs
+    x3_slice    = 0.0       # slicing at z=0.0
+    ghost_zones = 1         # include ghost zones
 
 * file_type (mandatory) : output format (see below)
 * variable (mandatory, except for .rst): output variable (see below)
 * id (optional) : output ID used in file names (default = out[n])
 * dt (mandatory) : time interval between outputs
 * x[1,2,3]_slice (optional) : sliced output at specified position
+* ghost_zones (optional) : include ghost zones in output (default = false)
 
 #### Output Variables
 Either a single variable or a set of variables can be specified in the variable field.
