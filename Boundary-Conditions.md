@@ -41,4 +41,12 @@ And then enroll it:
 
       EnrollUserBoundaryFunction(INNER_X1, MyBoundary_ix1);
 
+Here is the list of the loop limits for the boundary cells that should be filled in each direction.
+|      | i-lower | i-upper | j-lower | j-upper | k-lower | k-upper |
+| ----:|:----:|:----:|:----:|:----:|:----:|:----:|
+| ix1  | is-2 | is-1 | js | je | ks | ke | 
+| ox1  | is-2 | is-1 | js | je | ks | ke | 
+
+In Athena++, the boundary conditions are applied on the primitive variables and the face-centered magnetic fields. The conservative variables and cell-centered magnetic fields are automatically calculated. 
+
 For details, see src/bvals/outflow.cpp (or reflect.cpp), and the Programmer Guide. Note that the time and dt parameters are intended for calculating time-dependent boundary conditions.
