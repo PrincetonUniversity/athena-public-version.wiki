@@ -42,6 +42,7 @@ And then enroll it:
       EnrollUserBoundaryFunction(INNER_X1, MyBoundary_ix1);
 
 Here is the list of the loop limits for the boundary cells that should be filled in each direction.
+
 |      | i-lower | i-upper | j-lower | j-upper | k-lower | k-upper |
 | ----:|:----:|:----:|:----:|:----:|:----:|:----:|
 | ix1  | is-2 | is-1 | js | je | ks | ke | 
