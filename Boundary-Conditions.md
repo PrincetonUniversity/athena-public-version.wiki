@@ -43,7 +43,7 @@ And then enroll it:
 
 In Athena++, the boundary conditions are applied on the primitive variables and the face-centered magnetic fields. The conservative variables and cell-centered magnetic fields are automatically calculated. 
 
-Here is the list of the loop limits for the boundary cells that should be filled in each direction.
+Here is the list of the loop limits for the boundary cells that should be filled in each direction (for the second-order scheme).
 
 | Primitives and Transverse B-fields | i-lower | i-upper | j-lower | j-upper | k-lower | k-upper |
 | ----:|:----:|:----:|:----:|:----:|:----:|:----:|
