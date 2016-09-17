@@ -41,9 +41,11 @@ And then enroll it:
 
       EnrollUserBoundaryFunction(INNER_X1, MyBoundary_ix1);
 
+In Athena++, the boundary conditions are applied on the primitive variables and the face-centered magnetic fields. The conservative variables and cell-centered magnetic fields are automatically calculated. 
+
 Here is the list of the loop limits for the boundary cells that should be filled in each direction.
 
-| Primitives and Transverse B-field | i-lower | i-upper | j-lower | j-upper | k-lower | k-upper |
+| Primitives and Transverse B-fields | i-lower | i-upper | j-lower | j-upper | k-lower | k-upper |
 | ----:|:----:|:----:|:----:|:----:|:----:|:----:|
 | ix1  | is-2 | is-1 | js   | je   | ks   | ke   | 
 | ox1  | ie+1 | ie+2 | js   | je   | ks   | ke   | 
@@ -52,6 +54,14 @@ Here is the list of the loop limits for the boundary cells that should be filled
 | ix3  | is   | ie   | js   | je   | ks-2 | ks-1 | 
 | ox3  | is   | ie   | js   | je   | ke+1 | ke+2 | 
 
-In Athena++, the boundary conditions are applied on the primitive variables and the face-centered magnetic fields. The conservative variables and cell-centered magnetic fields are automatically calculated. 
+
+| Normal B-fields | i-lower | i-upper | j-lower | j-upper | k-lower | k-upper |
+| ----:|:----:|:----:|:----:|:----:|:----:|:----:|
+| ix1  | is-2 | is-1 | js   | je   | ks   | ke   | 
+| ox1  | ie+2 | ie+3 | js   | je   | ks   | ke   | 
+| ix2  | is   | ie   | js-2 | js-1 | ks   | ke   | 
+| ox2  | is   | ie   | je+2 | je+3 | ks   | ke   | 
+| ix3  | is   | ie   | js   | je   | ks-2 | ks-1 | 
+| ox3  | is   | ie   | js   | je   | ke+2 | ke+3 | 
 
 For details, see src/bvals/outflow.cpp (or reflect.cpp), and the Programmer Guide. Note that the time and dt parameters are intended for calculating time-dependent boundary conditions.
