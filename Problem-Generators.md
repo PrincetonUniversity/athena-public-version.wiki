@@ -27,7 +27,8 @@ These functions are optional (although practically ProblemGenerator must be alwa
 This function is called at the beginning of a simulation (both the first run and restarting) for allocating and initializing global variables shared with all the MeshBlocks, and for enrolling user-defined functions. The following functions can be enrolled here:
 * Boundary conditions (see [[Boundary Conditions]])
 * Mesh generator (mesh spacing) (see [[Coordinate Systems]])
-* Source terms (see the Programmer Guide)
+* Source terms (see below)
+* Time step (see below)
 * Mesh refinement criteria (see [[Adaptive Mesh Refinement]])
 
 Also, the user-defined data field in the Mesh class can be declared and allocated in this function. This features enables users to store any data that are automatically saved and loaded when the code is restarted. See below for details.
@@ -49,7 +50,7 @@ For details, see the Programmer Guide and sample files in the src/pgen directory
 This function is called at the end of every timestep (note: it is not called at the half timestep). A user can do analysis in this function. This is intended only for analysis, and not for manipulating the data. In such a case, one should use a user-defined source term function and/or the boundary conditions.
 
 ### Reading Parameters from the Input File
-Users can read parameters from the input file in Mesh::InitUserMeshProperties(ParameterInput \*pin) and MeshBlock::ProblemGenerator(ParameterInput \*pin). For this purpose, the following functions are provided:
+Users can read parameters from the input file in Mesh::InitUserMeshData(ParameterInput \*pin) and MeshBlock::ProblemGenerator(ParameterInput \*pin). For this purpose, the following functions are provided:
 * int ParameterInput::GetInteger(std::string block, std::string name)
 * Real ParameterInput::GetReal(std::string block, std::string name)
 * std::string GetString(std::string block, std::string name)
@@ -66,6 +67,62 @@ And if you want to set a default value if no value is specified in the input fil
     Real beta = pin->GetReal("problem", "beta", 1000.0);
 
 For details, again, see the Programmer Guide and sample files in the src/pgen directory.
+
+
+### User-defined Physical Source Term
+A user-defined physical source term such as a cooling/heating function can be implemented in the problem generator file. Note that this feature is designed for time-explicit integration, and does not work well with any time-implicit or sub-cycling method. If you need these integrators, you have to implement the integrator for yourself in the UserWorkInLoop function.
+
+First, define a source term function with a certain prototype:
+
+    void MySource(MeshBlock *pmb, const Real time, const Real dt, const AthenaArray<Real> &prim,
+                  const AthenaArray<Real> &bcc, AthenaArray<Real> &cons);
+
+Then enroll it in the Mesh::InitUserMeshData function:
+
+      EnrollUserExplicitSourceFunction(MySource);
+
+Within the source function, the conservative variable should be updated (cons). This source function is called after the MHD update but before conservative to primitive conversion. Therefore, the MHD update is already reflected in the conservative variables but the primitive variables (prim) and cell-centered magnetic fields are not updated yet. The conservative variables should be updated using these primitive variables and cell-centered magnetic fields. For example, a simple cooling function can be implemented like:
+
+    void cooling(MeshBlock *pmb, const Real time, const Real dt, const AthenaArray<Real> &prim,
+                 const AthenaArray<Real> &bcc, AthenaArray<Real> &cons)
+    {
+      Real g = pmb->peos->GetGamma();
+      Real tau = 0.01;
+      for (int k=pmb->ks; k<=pmb->ke; ++k) {
+        for (int j=pmb->js; j<=pmb->je; ++j) {
+          for (int i=pmb->is; i<=pmb->ie; ++i) {
+            Real temp = (g-1.0)*prim(IEN,k,j,i)/prim(IDN,k,j,i);
+            cons(IEN,k,j,i) -= dt*prim(IDN,k,j,i)*(temp - 10.0)/tau/(g-1.0);
+          }
+        }
+      }
+      return;
+    }
+
+If your source term function requires a time-step constraint, it should be implemented and enrolled as explained below. And if the time step is too restrictive, consider writing a time-implicit integrator.
+
+### User-defined Time Step
+In order to impose additional time-step constraint, write and enroll a time step function that returns the minimum required time step within a MeshBlock. This time step is compared with the minimum time step for the MHD part, and the smaller one is used. Note that no additional safety factor (like the CFL number) is multiplied for the user-defined time step.
+
+    Real MyTimeStep(MeshBlock *pmb)
+    {
+      Real min_dt=FLT_MAX;
+      for (int k=pmb->ks; k<=pmb->ke; ++k) {
+        for (int j=pmb->js; j<=pmb->je; ++j) {
+          for (int i=pmb->is; i<=pmb->ie; ++i) {
+            Real dt;
+            dt = ... // calculate your own time step here
+            min_dt = std::min(min_dt, dt);
+          }
+        }
+      }
+      return min_dt;
+    }
+
+Then enroll it in the Mesh::InitUserMeshData function:
+
+      EnrollUserTimeStepFunction(MyTimeStep);
+
 
 ### User-defined Data Field
 While any variables can be defined in the problem generator file, they are not saved or transferred when the simulation is restarted. Athena++ provides interfaces for users to allocate variables that can be automatically saved and loaded when the simulation is restarted. The data can be arrays of any shape, and can be Real or integer. The data field can be stored in Mesh and MeshBlock. User Mesh Data can be used to store the data shared among nodes (i.e. global, common data), while User MeshBlock Data are accessible only within a MeshBlock.

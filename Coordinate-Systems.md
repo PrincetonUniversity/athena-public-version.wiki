@@ -26,7 +26,7 @@ More generally, any kind of mesh spacing can be used through the user-defined me
 
     Real MyMeshSpacingX2(Real x, RegionSize rs);
 
-And then enroll it in Mesh::InitUserMeshProperties:
+And then enroll it in Mesh::InitUserMeshData:
 
     EnrollUserMeshGenerator(x2dir, MyMeshSpacingX2);
 
