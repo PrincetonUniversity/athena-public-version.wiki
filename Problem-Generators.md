@@ -79,7 +79,7 @@ First, define a source term function with a certain prototype:
 
 Then enroll it in the Mesh::InitUserMeshData function:
 
-      EnrollUserExplicitSourceFunction(MySource);
+    EnrollUserExplicitSourceFunction(MySource);
 
 Within the source function, the conservative variable should be updated (cons). This source function is called after the MHD update but before conservative to primitive conversion. Therefore, the MHD update is already reflected in the conservative variables but the primitive variables (prim) and cell-centered magnetic fields are not updated yet. The conservative variables should be updated using these primitive variables and cell-centered magnetic fields. For example, a simple cooling function can be implemented like:
 
