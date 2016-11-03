@@ -80,19 +80,22 @@ And the restarting output uses the following file names:
 Please note that these file names are different from those in the old Athena code. In particular, now MeshBlock ID is used instead of process ID in Athena.
 
 ### User Output Variables
-User Output Variables (user_out_var in the code) are user-defined variables associated with each cell. To enable these variables, specify the number of fields you want in the input file:
+User Output Variables (user_out_var in the code) are user-defined variables associated with each cell. To enable these variables, specify the number of fields in the MeshBlock::InitUserMeshBlockData function in your problem generator file:
 
-    <mesh>
-    nuser_out_var  = 2
+    void MeshBlock::InitUserMeshBlockData(ParameterInput *pin)
+    {
+      AllocateUserOutputVariables(1);
+      return;
+    }
 
-and specify the output block:
+This function sets MeshBlock::nuser_out_var to be 1, and allocate a 4-dimensional AthenaArray\<Real\> user_out_var. Then specify an output block in your input file:
 
     <output2>
     file_type   = hdf5
     dt          = 0.1
     variable    = uov  (or user_out_var)
 
-In the code, user_out_var is a 4-dimensional AthenaArray in the MeshBlock class. Store the data you want to output in the MeshBlock::UserWorkInLoop function in your problem generator file. For example, in order to save the gas temperature, it should be like:
+Store the data you want to output in the MeshBlock::UserWorkInLoop function in your problem generator file. For example, in order to save the gas temperature, it should be like:
 
     void MeshBlock::UserWorkInLoop(void)
     {
@@ -105,7 +108,7 @@ In the code, user_out_var is a 4-dimensional AthenaArray in the MeshBlock class.
       }
     }
 
-Note that if you want to output the data in the boundary ghost cells, the loop limits should be from ie-NGHOST to ie+NGHOST, etc..
+Note that if you want to output the data in the boundary ghost cells, the loop limits should be from ie-NGHOST to ie+NGHOST, etc.. As the user_out_var array will be automatically destroyed at the end of the simulation, so you do not have to delete it.
 
 ### Visualization Software
 See [[Analysis Tools]].
