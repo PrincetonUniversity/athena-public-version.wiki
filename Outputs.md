@@ -122,38 +122,47 @@ Note that if you want to output the data in the boundary ghost cells, the loop l
 ### User-defined History Output
 Users can add any variable in the history output. First, define a function to calculate a sum of user-defined variable within a MeshBlock. The history output automatically calculate global sum using this function. The example below calculates divergence of magnetic fields (note: Athena++'s constraint transport scheme should conserve divergence B = 0 to the machine precision as long as the code and the initial condition are correct).
 
-    Real DivergenceB(MeshBlock *pmb)
-    {
-      Real divb=0;
-      int is=pmb->is, ie=pmb->ie, js=pmb->js, je=pmb->je, ks=pmb->ks, ke=pmb->ke;
-      AthenaArray<Real> face1, face2p, face2m, face3p, face3m;
-      FaceField &b = pmb->pfield->b;
-      face1.NewAthenaArray((ie-is)+2*NGHOST+2);
-      face2p.NewAthenaArray((ie-is)+2*NGHOST+1);
-      face2m.NewAthenaArray((ie-is)+2*NGHOST+1);
-      face3p.NewAthenaArray((ie-is)+2*NGHOST+1);
-      face3m.NewAthenaArray((ie-is)+2*NGHOST+1);
-      for(int k=ks; k<=ke; k++) {
-        for(int j=js; j<=je; j++) {
-          pmb->pcoord->Face1Area(k,   j,   is, ie+1, face1);
-          pmb->pcoord->Face2Area(k,   j+1, is, ie,   face2p);
-          pmb->pcoord->Face2Area(k,   j,   is, ie,   face2m);
-          pmb->pcoord->Face3Area(k+1, j,   is, ie,   face3p);
-          pmb->pcoord->Face3Area(k,   j,   is, ie,   face3m);
-          for(int i=is; i<=ie; i++) {
-            divb+=(face1(i+1)*b.x1f(k,j,i+1)-face1(i)*b.x1f(k,j,i)
-                  +face2p(i)*b.x2f(k,j+1,i)-face2m(i)*b.x2f(k,j,i)
-                  +face3p(i)*b.x3f(k+1,j,i)-face3m(i)*b.x3f(k,j,i));
-          }
-        }
+```
+Real DivergenceB(MeshBlock *pmb)
+{
+  Real divb=0;
+  int is=pmb->is, ie=pmb->ie, js=pmb->js, je=pmb->je, ks=pmb->ks, ke=pmb->ke;
+  AthenaArray<Real> face1, face2p, face2m, face3p, face3m, vol;
+  FaceField &b = pmb->pfield->b;
+
+  face1.NewAthenaArray((ie-is)+2*NGHOST+2);
+  face2p.NewAthenaArray((ie-is)+2*NGHOST+1);
+  face2m.NewAthenaArray((ie-is)+2*NGHOST+1);
+  face3p.NewAthenaArray((ie-is)+2*NGHOST+1);
+  face3m.NewAthenaArray((ie-is)+2*NGHOST+1);
+  vol.NewAthenaArray((ie-is)+2*NGHOST+1);
+
+  for(int k=ks; k<=ke; k++) {
+    for(int j=js; j<=je; j++) {
+      pmb->pcoord->CellVolume(k, j, is, ie, vol);
+      pmb->pcoord->Face1Area(k,   j,   is, ie+1, face1);
+      pmb->pcoord->Face2Area(k,   j+1, is, ie,   face2p);
+      pmb->pcoord->Face2Area(k,   j,   is, ie,   face2m);
+      pmb->pcoord->Face3Area(k+1, j,   is, ie,   face3p);
+      pmb->pcoord->Face3Area(k,   j,   is, ie,   face3m);
+      for(int i=is; i<=ie; i++) {
+        divb+=(face1(i+1)*b.x1f(k,j,i+1)-face1(i)*b.x1f(k,j,i)
+              +face2p(i)*b.x2f(k,j+1,i)-face2m(i)*b.x2f(k,j,i)
+              +face3p(i)*b.x3f(k+1,j,i)-face3m(i)*b.x3f(k,j,i))/vol(i);
       }
-      face1.DeleteAthenaArray();
-      face2p.DeleteAthenaArray();
-      face2m.DeleteAthenaArray();
-      face3p.DeleteAthenaArray();
-      face3m.DeleteAthenaArray();
-      return divb;
     }
+  }
+
+  face1.DeleteAthenaArray();
+  face2p.DeleteAthenaArray();
+  face2m.DeleteAthenaArray();
+  face3p.DeleteAthenaArray();
+  face3m.DeleteAthenaArray();
+  vol.DeleteAthenaArray();
+
+  return divb;
+}
+```
 
 Then, in the InitUserMeshData function, set the number of the additional variables you want using the AllocateUserHistoryOutput function, and enroll the function defined above.
 
