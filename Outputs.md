@@ -126,14 +126,13 @@ Users can add any variable in the history output. First, define a function to ca
     {
       Real divb=0;
       int is=pmb->is, ie=pmb->ie, js=pmb->js, je=pmb->je, ks=pmb->ks, ke=pmb->ke;
-      AthenaArray<Real> face1, face2p, face2m, face3p, face3m, vol;
+      AthenaArray<Real> face1, face2p, face2m, face3p, face3m;
       FaceField &b = pmb->pfield->b;
       face1.NewAthenaArray((ie-is)+2*NGHOST+2);
       face2p.NewAthenaArray((ie-is)+2*NGHOST+1);
       face2m.NewAthenaArray((ie-is)+2*NGHOST+1);
       face3p.NewAthenaArray((ie-is)+2*NGHOST+1);
       face3m.NewAthenaArray((ie-is)+2*NGHOST+1);
-      vol.NewAthenaArray((ie-is)+2*NGHOST+1);
       for(int k=ks; k<=ke; k++) {
         for(int j=js; j<=je; j++) {
           pmb->pcoord->Face1Area(k,   j,   is, ie+1, face1);
