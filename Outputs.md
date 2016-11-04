@@ -10,11 +10,12 @@ Data output in the Athena code is controlled by the \<output[n]\> blocks in the 
     ghost_zones = 1         # include ghost zones
 
 * file_type (mandatory) : output format (see below)
-* variable (mandatory, except for .rst): output variable (see below)
+* variable (mandatory, except for .rst and .hst): output variable (see below)
 * id (optional) : output ID used in file names (default = out[n])
 * dt (mandatory) : time interval between outputs
 * x[1,2,3]_slice (optional) : sliced output at specified position
 * ghost_zones (optional) : include ghost zones in output (default = false)
+* cartesian_vector (optional) : add vector variables converted into Cartesian coordinates (default = false)
 
 #### Output Variables
 Either a single variable or a set of variables can be specified in the variable field.
@@ -31,12 +32,16 @@ Either a single variable or a set of variables can be specified in the variable 
 
 ### Output Formats
 Currently the following output formats are supported.
-* Formatted Table (file_type = tab)
+* History File (file_type = hst)*
+* Formatted Table (tab)
 * VTK (vtk)
 * HDF5 (hdf5)*
 * Restart (rst)*
 
 \* = parallel output
+
+#### History File
+A history file is a special file which contains global sum of basic physical variables such as the mass, momenta, and energy. This file is useful for roughly monitoring the simulation as well as sanity check of the code. By default, it includes the time, time step, total mass, momenta, kinetic energies of three directions, total energy and magnetic energies of three directions. Users can add user-defined variables (see below). 
 
 #### Formatted Table
 This is a simple text output, and is useful for relatively small 1D and 2D simulations. The data can be visualized using [[gnuplot|http://www.gnuplot.info/]] or similar plotting software. Because the data size tend to become large, this format is not recommended for large 3D simulations. The file extention is .tab.
@@ -84,7 +89,7 @@ User Output Variables (user_out_var in the code) are user-defined variables asso
 
     void MeshBlock::InitUserMeshBlockData(ParameterInput *pin)
     {
-      AllocateUserOutputVariables(1);
+      AllocateUserOutputVariables(2);
       return;
     }
 
@@ -95,20 +100,72 @@ This function sets MeshBlock::nuser_out_var to be 1, and allocate a 4-dimensiona
     dt          = 0.1
     variable    = uov  (or user_out_var)
 
-Store the data you want to output in the MeshBlock::UserWorkInLoop function in your problem generator file. For example, in order to save the gas temperature, it should be like:
+Store the data you want to output in the MeshBlock::UserWorkInLoop function in your problem generator file. For example, in order to save the gas temperature and plasma beta:
 
     void MeshBlock::UserWorkInLoop(void)
     {
       for(int k=ks; k<=ke; k++) {
         for(int j=js; j<=je; j++) {
           for(int i=is; i<=ie; i++) {
+            Real pmag = 0.5*(SQR(pfield->bcc(IB1,k,j,i))
+                            +SQR(pfield->bcc(IB2,k,j,i))
+                            +SQR(pfield->bcc(IB3,k,j,i)));
             user_out_var(0,k,j,i) = phydro->w(IPR,k,j,i)/phydro->w(IDN,k,j,i);
+            user_out_var(1,k,j,i) = phydro->w(IPR,k,j,i)/pmag;
           }
         }
       }
     }
 
 Note that if you want to output the data in the boundary ghost cells, the loop limits should be from ie-NGHOST to ie+NGHOST, etc.. As the user_out_var array will be automatically destroyed at the end of the simulation, so you do not have to delete it.
+
+### User-defined History Output
+Users can add any variable in the history output. First, define a function to calculate a sum of user-defined variable within a MeshBlock. The history output automatically calculate global sum using this function. The example below calculates divergence of magnetic fields (note: Athena++'s constraint transport scheme should conserve divergence B = 0 to the machine precision as long as the code and the initial condition are correct).
+
+    Real DivergenceB(MeshBlock *pmb)
+    {
+      Real divb=0;
+      int is=pmb->is, ie=pmb->ie, js=pmb->js, je=pmb->je, ks=pmb->ks, ke=pmb->ke;
+      AthenaArray<Real> face1, face2p, face2m, face3p, face3m, vol;
+      FaceField &b = pmb->pfield->b;
+      face1.NewAthenaArray((ie-is)+2*NGHOST+2);
+      face2p.NewAthenaArray((ie-is)+2*NGHOST+1);
+      face2m.NewAthenaArray((ie-is)+2*NGHOST+1);
+      face3p.NewAthenaArray((ie-is)+2*NGHOST+1);
+      face3m.NewAthenaArray((ie-is)+2*NGHOST+1);
+      vol.NewAthenaArray((ie-is)+2*NGHOST+1);
+      for(int k=ks; k<=ke; k++) {
+        for(int j=js; j<=je; j++) {
+          pmb->pcoord->Face1Area(k,   j,   is, ie+1, face1);
+          pmb->pcoord->Face2Area(k,   j+1, is, ie,   face2p);
+          pmb->pcoord->Face2Area(k,   j,   is, ie,   face2m);
+          pmb->pcoord->Face3Area(k+1, j,   is, ie,   face3p);
+          pmb->pcoord->Face3Area(k,   j,   is, ie,   face3m);
+          for(int i=is; i<=ie; i++) {
+            divb+=(face1(i+1)*b.x1f(k,j,i+1)-face1(i)*b.x1f(k,j,i)
+                  +face2p(i)*b.x2f(k,j+1,i)-face2m(i)*b.x2f(k,j,i)
+                  +face3p(i)*b.x3f(k+1,j,i)-face3m(i)*b.x3f(k,j,i));
+          }
+        }
+      }
+      face1.DeleteAthenaArray();
+      face2p.DeleteAthenaArray();
+      face2m.DeleteAthenaArray();
+      face3p.DeleteAthenaArray();
+      face3m.DeleteAthenaArray();
+      return divb;
+    }
+
+Then, in the InitUserMeshData function, set the number of the additional variables you want using the AllocateUserHistoryOutput function, and enroll the function defined above.
+
+    void Mesh::InitUserMeshData(ParameterInput *pin)
+    {
+      AllocateUserHistoryOutput(1);
+      EnrollUserHistoryOutput(0, DivergenceB, "divB");
+      return;
+    }
+
+The first parameter of EnrollUserHistoryOutput is the index of the user-defined variable, and the third is its name. If you need more history outputs, simply put a larger number in AllocateUserHistoryOutput and enroll the output function with a larger index. The index should be from 0 to n-1 where n is the number of the allocated output variables.
 
 ### Visualization Software
 See [[Analysis Tools]].
