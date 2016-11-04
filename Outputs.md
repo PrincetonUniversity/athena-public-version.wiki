@@ -127,7 +127,7 @@ Real DivergenceB(MeshBlock *pmb)
 {
   Real divb=0;
   int is=pmb->is, ie=pmb->ie, js=pmb->js, je=pmb->je, ks=pmb->ks, ke=pmb->ke;
-  AthenaArray<Real> face1, face2p, face2m, face3p, face3m, vol;
+  AthenaArray<Real> face1, face2p, face2m, face3p, face3m;
   FaceField &b = pmb->pfield->b;
 
   face1.NewAthenaArray((ie-is)+2*NGHOST+2);
@@ -135,11 +135,9 @@ Real DivergenceB(MeshBlock *pmb)
   face2m.NewAthenaArray((ie-is)+2*NGHOST+1);
   face3p.NewAthenaArray((ie-is)+2*NGHOST+1);
   face3m.NewAthenaArray((ie-is)+2*NGHOST+1);
-  vol.NewAthenaArray((ie-is)+2*NGHOST+1);
 
   for(int k=ks; k<=ke; k++) {
     for(int j=js; j<=je; j++) {
-      pmb->pcoord->CellVolume(k, j, is, ie, vol);
       pmb->pcoord->Face1Area(k,   j,   is, ie+1, face1);
       pmb->pcoord->Face2Area(k,   j+1, is, ie,   face2p);
       pmb->pcoord->Face2Area(k,   j,   is, ie,   face2m);
@@ -148,7 +146,7 @@ Real DivergenceB(MeshBlock *pmb)
       for(int i=is; i<=ie; i++) {
         divb+=(face1(i+1)*b.x1f(k,j,i+1)-face1(i)*b.x1f(k,j,i)
               +face2p(i)*b.x2f(k,j+1,i)-face2m(i)*b.x2f(k,j,i)
-              +face3p(i)*b.x3f(k+1,j,i)-face3m(i)*b.x3f(k,j,i))/vol(i);
+              +face3p(i)*b.x3f(k+1,j,i)-face3m(i)*b.x3f(k,j,i));
       }
     }
   }
@@ -158,7 +156,6 @@ Real DivergenceB(MeshBlock *pmb)
   face2m.DeleteAthenaArray();
   face3p.DeleteAthenaArray();
   face3m.DeleteAthenaArray();
-  vol.DeleteAthenaArray();
 
   return divb;
 }
