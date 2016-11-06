@@ -1,8 +1,7 @@
-Let us move onto multi-dimensional problems. Here we take the Orszag-Tang Vortex as a standard MHD test problem. To run this problem, follow these steps.
+Let us move onto multi-dimensional problems. Here we take the Orszag-Tang vortex as a standard MHD test problem. To run this problem, follow these steps.
 
-1\. Configure and build the code
+1\. Configure and build the code from the code root directory.
 
-First, move into the code root directory.
 ```
 > python configure.py --prob orszag_tang -b --flux hlld
 Your Athena++ distribution has now been configured with the following options:
@@ -23,18 +22,17 @@ Your Athena++ distribution has now been configured with the following options:
   MPI parallelism:         OFF
   OpenMP parallelism:      OFF
   HDF5 Output:             OFF
-  Internal hydro outvars:  0
 > make clean
 > make
 ```
 
-2\. Move into a working directory and copy the sample input file
+2\. Move into a working directory and copy the sample input file.
 ```
 > cd ~/work
 > cp ~/athena/inputs/mhd/athinput.orszag_tang .
 ```
 
-3\. Run the simulation
+3\. Run the simulation.
 ```
 > ~/athena/bin/athena -i athinput.orszag-tang
 RootGrid = 1 x 1 x 1
@@ -59,12 +57,12 @@ zone-cycles/cpu_second = 5.63963187500000e+05
 ```
 When it finishes, the code should have produced a large number of VTK output files.
 
-4\. Visualize and analyze the results
+4\. Visualize and analyze the results.
 You can use your favorite visualization software that can read VTK files, but here we explain how to visualize the data using [[VisIt|https://wci.llnl.gov/simulation/computer-codes/visit/]] (2.10). For details, see also [[Analysis Tools]].
 
-4\.1\. Open the files with VisIt
+4\.1\. Open the files with VisIt.
 
-When launched, VisIt opens two windows, one for control and the other for output. First, clock the Open button on the control window. (The images below are taken on Windows 10 but VisIt also runs on Linux and Mac, and provides the same user interface.)
+When launched, VisIt opens two windows, one for control and the other for output. First, click the Open button on the control window. (The images below are taken on Windows 10 but VisIt also runs on Linux and Mac, and provides the same user interface.)
 
 ![VisIt Open Button](https://github.com/PrincetonUniversity/athena/wiki/images/otvis0.png)
 
@@ -100,3 +98,7 @@ You can change the plot attributes such as color range and color map by double-c
 ![Orszag-Tang Result 2](https://github.com/PrincetonUniversity/athena/wiki/images/otvis7.png)
 
 If you want to make fancier plots or do more detailed analysis, please read the VisIt manual and Tutorial.
+
+---
+
+[[Continue tutorial with Modifying the Input File|https://github.com/PrincetonUniversity/athena/wiki/Modifying-the-Input-File]]
