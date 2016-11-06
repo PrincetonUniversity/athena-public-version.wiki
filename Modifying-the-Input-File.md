@@ -1,13 +1,14 @@
-The previous two examples (the Shock tube tests in 1D, and Orszag-Tang vortex in 2D) used the default input files in the /athena/inputs directories. Suppose, however, one would like to change the grid resolution, or output files, or any other parameter of the runs. This is accomplished by editing the input files. 
+The previous two examples (the [[shock tube tests in 1D|1D Shock Tube]], and the [[Orszag-Tang vortex in 2D|2D Orszag Tang Vortex]]) used the default input files in the /athena/inputs directories. Suppose, however, one would like to change the grid resolution, or output files, or any other parameter of the runs. This is accomplished by editing the input files. 
 
 ### Changing the Grid Resolution
 
-The grid resolution used in [[the previous example of the 2D Orszag-Tang Vortex test|2D Orszag Tang Vortex]] is not so high. Let us double the resolution.
+The grid resolution used in the default 2D Orszag-Tang vortex test is not so high. Let us double the resolution.
 
 1\. Edit the input file
 
 Because the input file is just a plain text file, you can modify it using standard text editors. It is recommended to create a new copy of the input file for each simulation.
 
+    > cd ~/work
     > cp athinput.orszag_tang athinput.orszag_tang_high
 
 Then open it with your favorite editor.
@@ -34,7 +35,7 @@ nx2        = 400       # Number of zones in X2-direction
 ```
 You do not have to reconfigure or rebuild the code if you already have an executable binary configured for the Orszag-Tang problem. If not, reconfigure and make the code.
 
-2\. Run the simulation using the new input file
+2\. Run the simulation using the new input file.
 ```
 > ~/athena/bin/athena -i athinput.orszag_tang_high
 RootGrid = 1 x 1 x 1
@@ -56,7 +57,7 @@ tlim=1.00000000000000e+00 nlim=-1
 cpu time used  = 8.07699951171875e+02
 zone-cycles/cpu_second = 5.49511000000000e+05
 ```
-3\. Visualize the result and compare it with the previous simulation
+3\. Visualize the result and compare it with the previous simulation.
 
 ![Orszag-Tang Comparison](https://github.com/PrincetonUniversity/athena/wiki/images/otvis8.png)
 
@@ -74,7 +75,7 @@ variable   = cons      # variables to be output
 dt         = 0.01      # time increment between outputs
 ```
 
-This will work but the default file names do not tell what is the output variable. You can specify the output id to change the file names.
+This will work but the default file names do not say what the output variable is. You can specify the output id to change the file names.
 ```
 <output2>
 file_type  = vtk       # VTK data dump
@@ -93,3 +94,6 @@ dt         = 0.01      # time increment between outputs
 
 The code will output OrszagTang.block0.prim.?????.vtk and OrszagTang.block0.cons.?????.vtk files.
 
+---
+
+[[Continue tutorial with Running 3D MHD with OpenMP and MPI|Running 3D MHD with OpenMP and MPI]]
