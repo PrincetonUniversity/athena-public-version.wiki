@@ -162,4 +162,4 @@ Try inputs/hydro/athinput.einfeldt1125 and einfeldt1203 using the code configure
 
 ---
 
-[[Continue tutorial with 2D MHD|https://github.com/PrincetonUniversity/athena/wiki/2D-Orszag-Tang-Vortex]]
+[[Continue tutorial with 2D MHD|2D Orszag Tang Vortex]]
