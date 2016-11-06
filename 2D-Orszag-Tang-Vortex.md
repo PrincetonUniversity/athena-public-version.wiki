@@ -101,4 +101,4 @@ If you want to make fancier plots or do more detailed analysis, please read the 
 
 ---
 
-[[Continue tutorial with Modifying the Input File|https://github.com/PrincetonUniversity/athena/wiki/Modifying-the-Input-File]]
+[[Continue tutorial with Modifying the Input File|Modifying the Input File]]
