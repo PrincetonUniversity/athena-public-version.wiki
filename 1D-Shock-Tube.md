@@ -1,21 +1,21 @@
 ### Sod's Shock Tube Test
 
-This is a step-by-step introduction to run the 1D Sod Shock Tube test problem with Athena++. For simplicity, the GNU C++ compiler (default) is used. If you want to use other compiler, see [[Configuring]].
+This is a step-by-step introduction to run the 1D Sod Shock Tube test problem with Athena++. For simplicity, the GNU C++ compiler (default) is used. If you want to use another compiler, see [[Configuring]].
 
-0\. Move into the Athena++ code root directory
+0\. Move into the Athena++ code root directory.
 
     > cd athena
     > pwd
     /home/(yourname)/athena
 
-1\. Configure the code
+1\. Configure the code.
 ```
 > python configure.py --prob shock_tube
 Your Athena++ distribution has now been configured with the following options:
   Problem generator:       shock_tube
   Coordinate system:       cartesian
   Equation of state:       adiabatic
-  Riemann solver:          hlle
+  Riemann solver:          hllc
   Reconstruction method:   plm
   Hydro integrator:        vl2
   Magnetic fields:         OFF
@@ -29,10 +29,9 @@ Your Athena++ distribution has now been configured with the following options:
   MPI parallelism:         OFF
   OpenMP parallelism:      OFF
   HDF5 Output:             OFF
-  Internal hydro outvars:  0
 ```
 
-2\. Clean up any old files from the last compilation
+2\. Clean up any old files from the last compilation.
 
     > make clean
 
@@ -40,17 +39,17 @@ Your Athena++ distribution has now been configured with the following options:
 
     > make
 
-4\. Create a working directory somewhere and move there
+4\. Create a working directory somewhere and move there.
 
     > cd ~
     > mkdir work
     > cd work
 
-5\. Copy the sample input file to the working directory
+5\. Copy the sample input file to the working directory.
 
     > cp ~/athena/inputs/hydro/athinput.sod .
 
-6\. Run the code using the input file
+6\. Run the code using the input file.
 
 The code will print information about each time step, and finish with diagnostic information like zone-cycles/second. 
 ```
@@ -76,7 +75,7 @@ cpu time used  = 5.00000007450581e-02
 zone-cycles/cpu_second = 1.79200000000000e+06
 ```
 
-7\. The code should have produced a series of .tab files, and a history file:
+7\. The code should have produced a series of .tab files, and a history file.
 
 The .tab files are formatted tables of the dependent variables output every 0.01 in problem time (the type and frequency of outputs are set by parameters in the input file).
 
@@ -91,7 +90,7 @@ Sod.block0.out1.00004.tab  Sod.block0.out1.00011.tab  Sod.block0.out1.00018.tab 
 Sod.block0.out1.00005.tab  Sod.block0.out1.00012.tab  Sod.block0.out1.00019.tab  Sod.hst
 ``` 
 
-8\. To plot the data in one of the .tab files
+8\. Plot the data in one of the .tab files
 
 Any plotting software you like can be used. Here is an example of plotting the density (3rd column in the file) using [[gnuplot|http://www.gnuplot.info/]].
 
@@ -106,7 +105,7 @@ Try plotting other variables (other columns in the .tab file; see the header), a
 ### Brio-Wu MHD Shock Tube Test
 Another shock-tube test including magnetic fields can be done very similarly.
 
-9\. Reconfigure the code to enable magnetic fields (-b), then make it
+9\. Reconfigure the code to enable magnetic fields (-b), then make it.
 ```
 > cd ~/athena
 > python configure.py --prob shock_tube -b
@@ -114,7 +113,7 @@ Your Athena++ distribution has now been configured with the following options:
   Problem generator:       shock_tube
   Coordinate system:       cartesian
   Equation of state:       adiabatic
-  Riemann solver:          hlle
+  Riemann solver:          hlld
   Reconstruction method:   plm
   Hydro integrator:        vl2
   Magnetic fields:         ON
@@ -128,38 +127,39 @@ Your Athena++ distribution has now been configured with the following options:
   MPI parallelism:         OFF
   OpenMP parallelism:      OFF
   HDF5 Output:             OFF
-  Internal hydro outvars:  0
 > make clean
 > make
 ```
 
-10\. Copy the sample input file to the working directory
+10\. Copy the sample input file to the working directory.
 
     > cd ~/work
     > cp ~/athena/inputs/mhd/athinput.bw .
 
-11\. Run the code using the input file
+11\. Run the code using the input file.
 
     > ~/athena/bin/athena -i athinput.bw
 
-12\. Plot the results
+12\. Plot the results.
 ```
 > gnuplot
 gnuplot> plot "Brio-Wu.block0.out1.00040.tab" using 2:3 with lines
 ```
 ![Brio-Wu Test Result](https://github.com/PrincetonUniversity/athena/wiki/images/bw.png)
 
-### Try other configuration
+### Try other configurations.
 To familiarize yourself with Athena++, play with it for a while. Here are some suggestions:
 * Different Riemann Solvers
 
-You can use Roe or HLLC for hydrodynamics, Roe or HLLD for MHD. These are better than the HLLE solver. To specify a Riemann solver, configure the code with --flux [rsolver] option like
+You can use Roe, HLLE, or HLLC for hydrodynamics, or Roe, HLLE, or HLLD for MHD. HLLE is the most diffusive, though it is also faster. To specify a Riemann solver, configure the code with --flux [rsolver] option like
 
     > python configure.py --prob shock_tube --flux roe
-    > python configure.py --prob shock_tube -b --flux hlld
-
+    > python configure.py --prob shock_tube -b --flux hlle
 
 * Other parameter sets
 
 Try inputs/hydro/athinput.einfeldt1125 and einfeldt1203 using the code configured for hydrodynamics, and inputs/mhd/athinput.rj2a for MHD.
 
+---
+
+[[Continue tutorial with 2D MHD|https://github.com/PrincetonUniversity/athena/wiki/2D-Orszag-Tang-Vortex]]
