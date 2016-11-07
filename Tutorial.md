@@ -8,3 +8,4 @@ This tutorial provides a basic introduction to running Athena++.  It is where al
 4. [[Running 3D MHD with OpenMP and MPI]]
 5. [[Cylindrical and Spherical Polar Coordinates]]
 6. [[SMR and AMR]]
+7. [[Special and General Relativity|Relativity]]
