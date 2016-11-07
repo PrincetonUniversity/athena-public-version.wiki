@@ -186,3 +186,7 @@ While the simulation is running, AMR will create and destroy finer MeshBlocks ac
 The visualization can be done in the same way as the SMR case using VisIt. However, perhaps because of the XDMF reader of VisIt, there will be some troubles when you seek the time bar. When the number of MeshBlocks increases between the time steps, VisIt simply visualizes as many MeshBlocks as in the previous time step. In this case, simply click the "ReOpen" button to reload the XDMF file. When the number of MeshBlocks decreases, VisIt will crash but do not panic. Again, click the "ReOpen" button, and then the Draw button to recover the failed plots. We are looking for better ways of visualization.
 
 ![Blast Wave with AMR](https://github.com/PrincetonUniversity/athena/wiki/images/amrblast.png)
+
+---
+
+[[Continue tutorial with Special and General Relativity|Relativity]]
