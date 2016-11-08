@@ -89,3 +89,31 @@ These values are chosen to create two levels of refinement while still keeping t
     <coord>
     ...
     a = 0.9375
+
+We can now run the code:
+
+    > ~/athena/bin/athena -i athinput.fm_torus
+
+Even though there are 660 MeshBlocks, we are not taking any timesteps, and so the code can run on 1 core in a few seconds.
+
+There should now be two output files, `fm_torus.out1.00000.athdf` and `fm_torus.out1.00000.athdf.xdmf`. The data is in the former, while the latter is used by VisIt to read the former.
+
+The data can be visualized with VisIt as follows:
+
+  - Open `fm_torus.out1.00000.athdf.xdmf`
+  - Click Add → Pseudocolor → rho
+  - Click the right-triangle next to "Pseudocolor" to expand the list
+  - Click Operators → Transforms → Transform
+  - Click Operators → Slicing → ThreeSlice
+  - Double click "Transfom" in the expanded list
+    - In the "Coordinate" tab select "Spherical" for Input and "Cartesian" for Output
+    - Apply and Dismiss the Transform window
+  - Double click "Pseudocolor" in the expanded list
+    - Select "Log" for Scale
+    - Select "orangehot" for Color table
+    - Apply and Dismiss the Pseudocolor window
+  - Click "Draw"
+
+This should result in the following top-down view of the equatorial plane:
+
+In order to see a side-on view, go to "Controls → View" and set the View normal to "0 -1 0" and the Up Vector to "0 0 1". Click "Apply" and the new image should be as shown:
