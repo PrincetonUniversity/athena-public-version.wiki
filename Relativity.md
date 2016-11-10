@@ -9,7 +9,7 @@ Special relativistic dynamics can be enabled with the `-s` configure option. For
 
 Here we combine the `-s -b` flags into one to save on typing. Note that the plain "shock_tube" problem generator does not support relativity; the "gr_shock_tube" does however. We specify the default Cartesian coordinates for clarity. All coordinate systems that work for Newtonian dynamics work for SR as well. In fact, these are the only coordinates that can be used with SR. In particular, "Minkowski" coordinates are reserved for exercising the full machinery of general relativity (below) with a trivial metric. The `-s` flag changes the equation of state and Riemann solver to be compatible with relativity, but the rest of the code (time integrator, reconstruction algorithm, etc.) remains unchanged.
 
-Now we can run the code. Several SR-specific input files are included in the repository. Here we will run one of the shock tubes from Mignone, Ugliano, & Bodo 2009.
+Now we can run the code. Several SR-specific input files are included in the repository. Here we will run one of the shock tubes from [[Mignone, Ugliano, & Bodo 2009|http://adsabs.harvard.edu/abs/2009MNRAS.393.1141M]].
 
     > cd ~/work
     > ~/athena/bin/athena -i ~/athena/inputs/mhd_sr/athinput.mub_1
@@ -33,7 +33,7 @@ As with the [[Newtonian shock tube example|1D Shock Tube]], this input file will
 
 General relativity can be enabled with the `-g` configure flag. This and `-s` are mutually exclusive. Like with SR, GR requires the code to use particular methods for the equation of state and Riemann problem. In addition, it requires specification of a metric (i.e. a coordinate system). The metric must be stationary. There are several options available, including Minkowski, Schwarzschild, and Kerr-Schild.
 
-For a demonstration, we will set up a hydrodynamic equilibrium torus as per Fishbone & Moncrief 1979, seeded with a weak magnetic field. Because general-relativistic problems are very often global problems in spherical-like coordinates, mesh refinement is critical to performance if one wishes to resolve the equatorial plane. Here we will employ mesh refinement, and therefore HDF5 output. (See also the [[tutorial on mesh refinement|SMR and AMR]].)
+For a demonstration, we will set up a hydrodynamic equilibrium torus as per [[Fishbone & Moncrief 1976|http://adsabs.harvard.edu/abs/1976ApJ...207..962F]], seeded with a weak magnetic field. Because general-relativistic problems are very often global problems in spherical-like coordinates, mesh refinement is critical to performance if one wishes to resolve the equatorial plane. Here we will employ mesh refinement, and therefore HDF5 output. (See also the [[tutorial on mesh refinement|SMR and AMR]].)
 
 First we configure and compile the code. 
 
