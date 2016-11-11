@@ -6,7 +6,7 @@ The code is freely available to the community.  New features are always under de
 
 The current public version supports the following physics
 * compressible hydrodynamics and MHD in 1D, 2D, and 3D
-* special relativistic hydrodynamics and MHD
+* special and general relativistic hydrodynamics and MHD
 
 In addition, this version supports the following grid and algorithm options
 * Cartesian, cylindrical, or spherical polar coordinates
