@@ -41,7 +41,7 @@ Currently the following output formats are supported.
 \* = parallel output
 
 #### History File
-A history file is a special file which contains global sum of basic physical variables such as the mass, momenta, and energy. This file is useful for roughly monitoring the simulation as well as sanity check of the code. By default, it includes the time, time step, total mass, momenta, kinetic energies of three directions, total energy and magnetic energies of three directions. Users can add user-defined variables (see below). 
+A history file is a special file which contains global sum of basic physical variables such as the mass, momenta, and energy. The format is a simple text table. This file is useful for roughly monitoring the simulation as well as sanity check of the code. By default, it includes the time, time step, total mass, momenta, kinetic energies of three directions, total energy and magnetic energies of three directions. Users can add user-defined variables (see below). 
 
 #### Formatted Table
 This is a simple text output, and is useful for relatively small 1D and 2D simulations. The data can be visualized using [[gnuplot|http://www.gnuplot.info/]] or similar plotting software. Because the data size tend to become large, this format is not recommended for large 3D simulations. The file extention is .tab.
@@ -123,7 +123,7 @@ Note that if you want to output the data in the boundary ghost cells, the loop l
 Users can add any variable in the history output. First, define a function to calculate a sum of user-defined variable within a MeshBlock. The history output automatically calculate global sum using this function. The example below calculates divergence of magnetic fields (note: Athena++'s constraint transport scheme should conserve divergence B = 0 to the machine precision as long as the code and the initial condition are correct).
 
 ```
-Real DivergenceB(MeshBlock *pmb)
+Real DivergenceB(MeshBlock *pmb, int iout)
 {
   Real divb=0;
   int is=pmb->is, ie=pmb->ie, js=pmb->js, je=pmb->je, ks=pmb->ks, ke=pmb->ke;
@@ -171,6 +171,9 @@ Then, in the InitUserMeshData function, set the number of the additional variabl
     }
 
 The first parameter of EnrollUserHistoryOutput is the index of the user-defined variable, and the third is its name. If you need more history outputs, simply put a larger number in AllocateUserHistoryOutput and enroll the output function with a larger index. The index should be from 0 to n-1 where n is the number of the allocated output variables.
+
+A user-defined history output function receives the index of the output in the second parameter (e.g., iout = 0 means it is the first user-defined output, and iout = 1 means it is the second). Users can reuse the same output function using this parameter to control its behavior. For example, one can calculate the enclosed masses within different radii using the same function (e.g., r < 1 for iout = 0, r < 2 for iout = 1...).
+
 
 ### Visualization Software
 See [[Analysis Tools]].
