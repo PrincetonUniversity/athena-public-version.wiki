@@ -12,13 +12,16 @@ The following options are available (as of March, 2016). [...] means a parameter
 + --flux [riemann_solver] : select a Riemann solver
 + --order [reconstruction] : select a spatial reconstruction algorhithm (currently plm only)
 + --fint [integrator] : select a hydro time-integration algorithm (currently vl2 only)
-+ --cxx [compiler] : select a C++ compiler
 + -b : enable magnetic field
 + -s : enable special relativity
++ -g : enable general relativity
++ -t : enable interface frame transformations for GR
++ --cxx [compiler] : select a C++ compiler
 + -debug : enable debug flags; override other compiler options
 + -mpi : enable MPI parallelization
 + -omp : enable OpenMP parallelization
 + -hdf5 : enable HDF5 Output 
++ --hdf5_path [path] : path to HDF5 libraries
 
 Some combinations are prohibited.  For example, the HLLD approximate Riemann solver cannot be used without enabling magnetic fields (-b). In most (but not necessarily all!) such cases, the script will issue a warning and quit. The order of options does not matter.  Note that certain sets of options are required for some problem generators (e.g. an MHD problem requires that magnetic fields be enabled), but the script does not check this automatically.
 
