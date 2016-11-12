@@ -3,6 +3,7 @@ Currently the following coordinate systems are available:
 * Cartesian (default; x, y, z)
 * Cylindrical coordinates (r, phi, z)
 * Spherical polar coordinates (r, theta, phi)
+* Various general-relativistic coordinates
 
 To select a coordinate system, configure the code with the --coord [coord] option.
 
