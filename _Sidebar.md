@@ -19,7 +19,7 @@
 * [[Outputs]]
   * [[Analysis Tools]]
   * [[HDF5 Format]]
-  * [[Reading data into Python]]
+  * [[Reading Data into Python]]
 * [[Using MPI and OpenMP]]
 * [[Static Mesh Refinement]]
 * [[Adaptive Mesh Refinement]]
