@@ -14,7 +14,7 @@ Now we can run the code. Several SR-specific input files are included in the rep
     > cd ~/work
     > ~/athena/bin/athena -i ~/athena/inputs/mhd_sr/athinput.mub_1
 
-As with the [[Newtonian shock tube example|1D Shock Tube]], this input file will produce .tab files. We can use the [[Python data reader|Reading data into Python]] to read these files and plot the data:
+As with the [[Newtonian shock tube example|1D Shock Tube]], this input file will produce .tab files. We can use the [[Python data reader|Reading Data into Python]] to read these files and plot the data:
 
     > python
     python> import sys
