@@ -23,6 +23,7 @@
 * [[Using MPI and OpenMP]]
 * [[Static Mesh Refinement]]
 * [[Adaptive Mesh Refinement]]
+* [[Special Relativity]]
 
 **Programmer Guide**
 
