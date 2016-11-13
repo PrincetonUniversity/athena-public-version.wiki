@@ -123,8 +123,7 @@ Some utilities for comparing one dataset to another are provided in `scripts/uti
 
 ### Reading data into Python
 
-See the [documentation][3] on the general-purpose Python scripts for reading Athena++ data.
+See the [[documentation|Reading Data into Python]] on the general-purpose Python scripts for reading Athena++ data.
 
   [1]: http://www.astro.princeton.edu/~cjwhite/athena/regression_testing.pdf
   [2]: https://github.com/PrincetonUniversity/athena/blob/master/tst/regression/scripts/tests/example.py
-  [3]: https://github.com/PrincetonUniversity/athena/wiki/Reading-data-into-Python
