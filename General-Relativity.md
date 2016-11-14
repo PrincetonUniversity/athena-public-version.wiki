@@ -78,6 +78,10 @@ At the polar axis coordinate singularity in Schwarzschild and Kerr-Schild coordi
 
 Athena++'s mesh refinement, both [[static|Static-Mesh-Refinement]] and [[adaptive|Adaptive-Mesh-Refinement]], is designed to be fully compatible with GR. Note however that GR simulations often involve spherical coordinate systems, and [[polar boundaries require careful consideration|Boundary-Conditions#polar-boundary-conditions]].
 
+##### Timestep size
+
+The size of a timestep is set by the shortest light crossing time in the grid. It does not change even if the sound (hydrodynamics) or fast magnetosonic (MHD) speeds are considerably slower than unity (i.e. the speed of light). The <var>x</var><sup>&thinsp;1</sup>-width of cells is defined to be &int;(<var>g</var><sub>11</sub>)<sup>1/2</sup>d<var>x</var><sup>&thinsp;1</sup> along the line of constant <var>x</var><sup>&thinsp;2</sup> and <var>x</var><sup>&thinsp;3</sup> from one face to the other passing through the cell center. The <var>x</var><sup>&thinsp;2</sup>- and <var>x</var><sup>&thinsp;3</sup>-widths are defined likewise. In coordinate systems where the integral has no simple antiderivative, lower bounds are used instead. Also, in complex coordinate systems the cell center may be defined as the arithmetic mean of the face coordinates rather than the halfway point in volume.
+
 ##### Floors and ceilings on variables
 
 As with SR, the complexity of the equations of GR can prove troublesome for robustness. There are a number of ways in which a simulation can produce problematic values, often manifesting in recovering negative pressures, negative densities, or superluminal velocities in the conserved-to-primitive variable inversion.
