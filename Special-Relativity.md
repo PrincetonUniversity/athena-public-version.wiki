@@ -19,11 +19,11 @@ Here we define the following useful quantities:
 * Lorentz factor <var>&gamma;</var>&#8287;=&#8287;(1&#8722;**v**<sup>2</sup>)<sup>-1/2</sup>,
 * projected 4-field with components <var>b</var><sup>&thinsp;<var>t</var></sup>&#8287;=&#8287;<var>&gamma;&thinsp;</var>**v&#8901;B** and <var>b</var><sup>&thinsp;<var>i</var></sup>&#8287;=&#8287;<var>B</var><sup>&thinsp;<var>i</var></sup>/<var>&gamma;</var>&#8287;+&#8287;<var>b</var><sup>&thinsp;<var>t</var></sup><var>v</var><sup>&thinsp;<var>i</var></sup>,
 * magnetic pressure <var>p</var><sub>mag</sub>&#8287;=&#8287;<var>&eta;</var><sub><var>&mu;</var><var>&nu;</var></sub><var>b</var><sup>&thinsp;<var>&mu;</var></sup><var>b</var><sup>&thinsp;<var>&nu;</var></sup>/2,
-* total pressure <var>p</var><sub>tot</sub>&#8287;=&#8287;<var>p</var><sub>gas</sub> + <var>p</var><sub>mag</sub>,
+* total pressure <var>p</var><sub>tot</sub>&#8287;=&#8287;<var>p</var><sub>gas</sub>&#8287;+&#8287;<var>p</var><sub>mag</sub>,
 * adiabatic index &Gamma;,
 * comoving gas enthalpy <var>w</var><sub>gas</sub>&#8287;=&#8287;<var>&rho;</var>&#8287;+&#8287;&Gamma;/(&Gamma;&#8722;1)&#8287;&times;&#8287;<var>p</var><sub>gas</sub>,
 * comoving magnetic enthalpy <var>w</var><sub>mag</sub>&#8287;=&#8287;2<var>p</var><sub>mag</sub>,
-* comoving total enthalpy <var>w</var><sub>tot</sub>&#8287;=&#8287;<var>w</var><sub>gas</sub> + <var>w</var><sub>mag</sub>.
+* comoving total enthalpy <var>w</var><sub>tot</sub>&#8287;=&#8287;<var>w</var><sub>gas</sub>&#8287;+&#8287;<var>w</var><sub>mag</sub>.
 
 The evolution equations are then
 
