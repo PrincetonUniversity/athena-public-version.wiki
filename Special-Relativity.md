@@ -27,10 +27,10 @@ Here we define the following useful quantities:
 
 The evolution equations are then
 
-* &#8706;<sub><var>t</var></sub><var>D</var>&#8287;+ &#8287;&#8706;<sub><var>i</var></sub>&thinsp;(<var>&gamma;</var><var>&rho;</var><var>v</var><sup>&thinsp;<var>i</var></sup>)&#8287;=&#8287;0,
-* &#8706;<sub><var>t</var></sub><var>E</var>&#8287;+&#8287;&#8706;<sub><var>i</var></sub><var>M</var><sup>&thinsp;<var>i</var></sup>&#8287;=&#8287;0,
-* &#8706;<sub><var>t</var></sub><var>M</var><sup>&thinsp;<var>j</var></sup>&#8287;+&#8287;&#8706;<sub><var>i</var></sub>&thinsp;(<var>&gamma;</var><sup>&thinsp;2</sup><var>w</var><sub>tot</sub><var>v</var><sup>&thinsp;<var>i</var></sup><var>v</var><sup>&thinsp;<var>j</var></sup>&#8287;+&#8287;<var>p<var><sub>tot</sub><var>&delta;</var><sup>&thinsp;<var>i</var><var>j</var></sup>&#8287;&#8722;&#8287;<var>b</var><sup>&thinsp;<var>i</var></sup><var>b</var><sup>&thinsp;<var>j</var></sup>)&#8287;=&#8287;0, and
-* &#8706;<sub><var>t</var></sub><var>B</var><sup>&thinsp;<var>j</var></sup>&#8287;+&#8287;&#8706;<sub><var>i</var></sub>&thinsp;(<var>&gamma;</var><var>v</var><sup>&thinsp;<var>i</var></sup><var>b</var><sup>&thinsp;<var>j</var></sup>&#8287;&#8722;&#8287;<var>&gamma;</var><var>v</var><sup>&thinsp;<var>j</var></sup><var>b</var><sup>&thinsp;<var>i<var></sup>)&#8287;=&#8287;0.
+* &#8706;<sub><var>t</var></sub><var>D</var>&#8287;+&#8287;&#8706;<sub><var>j</var></sub>&thinsp;(<var>&gamma;</var><var>&rho;</var><var>v</var><sup>&thinsp;<var>j</var></sup>)&#8287;=&#8287;0,
+* &#8706;<sub><var>t</var></sub><var>E</var>&#8287;+&#8287;&#8706;<sub><var>j</var></sub><var>M</var><sup>&thinsp;<var>j</var></sup>&#8287;=&#8287;0,
+* &#8706;<sub><var>t</var></sub><var>M</var><sup>&thinsp;<var>i</var></sup>&#8287;+&#8287;&#8706;<sub><var>j</var></sub>&thinsp;(<var>&gamma;</var><sup>&thinsp;2</sup><var>w</var><sub>tot</sub><var>v</var><sup>&thinsp;<var>i</var></sup><var>v</var><sup>&thinsp;<var>j</var></sup>&#8287;+&#8287;<var>p<var><sub>tot</sub><var>&delta;</var><sup>&thinsp;<var>i</var><var>j</var></sup>&#8287;&#8722;&#8287;<var>b</var><sup>&thinsp;<var>i</var></sup><var>b</var><sup>&thinsp;<var>j</var></sup>)&#8287;=&#8287;0, and
+* &#8706;<sub><var>t</var></sub><var>B</var><sup>&thinsp;<var>i</var></sup>&#8287;+&#8287;&#8706;<sub><var>j</var></sub>&thinsp;(<var>&gamma;</var><var>v</var><sup>&thinsp;<var>j</var></sup><var>b</var><sup>&thinsp;<var>i</var></sup>&#8287;&#8722;&#8287;<var>&gamma;</var><var>v</var><sup>&thinsp;<var>i</var></sup><var>b</var><sup>&thinsp;<var>j<var></sup>)&#8287;=&#8287;0.
 
 The momentum equation might have source terms on the right-hand side in non-Cartesian coordinates.
 
