@@ -24,6 +24,7 @@
 * [[Static Mesh Refinement]]
 * [[Adaptive Mesh Refinement]]
 * [[Special Relativity]]
+* [[General Relativity]]
 
 **Programmer Guide**
 
