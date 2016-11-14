@@ -20,8 +20,8 @@ Here we define the following useful quantities:
 * projected 4-field with components <var>b</var><sup>&thinsp;<var>t</var></sup>&#8287;=&#8287;<var>&gamma;&thinsp;</var>**v&#8901;B** and <var>b</var><sup>&thinsp;<var>i</var></sup>&#8287;=&#8287;<var>B</var><sup>&thinsp;<var>i</var></sup>/<var>&gamma;</var>&#8287;+&#8287;<var>b</var><sup>&thinsp;<var>t</var></sup><var>v</var><sup>&thinsp;<var>i</var></sup>,
 * magnetic pressure <var>p</var><sub>mag</sub>&#8287;=&#8287;<var>&eta;</var><sub><var>&mu;</var><var>&nu;</var></sub><var>b</var><sup>&thinsp;<var>&mu;</var></sup><var>b</var><sup>&thinsp;<var>&nu;</var></sup>/2,
 * total pressure <var>p</var><sub>tot</sub>&#8287;=&#8287;<var>p</var><sub>gas</sub> + <var>p</var><sub>mag</sub>,
-* adiabatic index <var>&Gamma;</var>,
-* comoving gas enthalpy <var>w</var><sub>gas</sub>&#8287;=&#8287;<var>&rho;</var>&#8287;+&#8287;<var>&Gamma;</var>/(<var>&Gamma;</var>&#8722;1)&#8287;&times;&#8287;<var>p</var><sub>gas</sub>,
+* adiabatic index &Gamma;,
+* comoving gas enthalpy <var>w</var><sub>gas</sub>&#8287;=&#8287;<var>&rho;</var>&#8287;+&#8287;&Gamma;/(&Gamma;&#8722;1)&#8287;&times;&#8287;<var>p</var><sub>gas</sub>,
 * comoving magnetic enthalpy <var>w</var><sub>mag</sub>&#8287;=&#8287;2<var>p</var><sub>mag</sub>,
 * comoving total enthalpy <var>w</var><sub>tot</sub>&#8287;=&#8287;<var>w</var><sub>gas</sub> + <var>w</var><sub>mag</sub>.
 
@@ -56,7 +56,7 @@ In order to help robustness, various limits are available in the `<hydro>` secti
   <tr> <th><code>pfloor</code></th> <th>&asymp;10<sup>-35</sup></th> <th>floor on <var>p</var><sub>gas</sub></th> </tr>
   <tr> <th><code>gamma_max</code></th> <th>1000</th> <th>ceiling on <var>&gamma;</var></th> </tr>
   <tr> <th><code>rho_pmag_min</code></th> <th>0</th> <th>floor on <var>&rho;</var>/<var>p</var><sub>mag</sub></th> </tr>
-  <tr> <th><code>u_pmag_min</code></th> <th>0</th> <th>floor on <var>p</var><sub>gas</sub>/((<var>&Gamma;</var>-1)<var>p</var><sub>mag</sub>)</th> </tr>
+  <tr> <th><code>u_pmag_min</code></th> <th>0</th> <th>floor on <var>p</var><sub>gas</sub>/((&Gamma;-1)<var>p</var><sub>mag</sub>)</th> </tr>
 </table>
 
 If Lorentz factors above <var>&gamma;</var><sub>max</sub> are found, the 3-velocity components are all rescaled by the same factor in order to make <var>&gamma;</var>&#8287;=&#8287;<var>&gamma;</var><sub>max</sub>. For the latter two limits (essentially limits on plasma <var>&sigma;</var> and <var>&beta;</var>), <var>&rho;</var> and <var>p</var><sub>gas</sub> are adjusted and the magnetic field is left alone in order to preserve &nabla;&#8901;**B**&#8287;=&#8287;0.
