@@ -1,0 +1,40 @@
+### Governing equations
+
+Let <var>g</var><sub><var>&mu;</var><var>&nu;</var></sub> be the components of a stationary metric with time coordinate <var>x</var><sup>&thinsp;0</sup>, so &#8706;<sub>0</sub><var>g</var><sub><var>&mu;</var><var>&nu;</var></sub>&#8287;=&#8287;0. We can define the lapse <var>&alpha;</var>&#8287;=&#8287;(-<var>g</var><sup>&thinsp;00</sup>)<sup>-1/2</sup>. Then the unit future-pointing timelike normal to surfaces of constant <var>x</var><sup>&thinsp;0</sup> has components <var>n</var><sub><var>&mu;</var></sub>&#8287;=&#8287;-<var>&alpha;</var><var>&delta;</var><sub>0<var>&mu;</var></sub>. Projection onto the spatial part of the tangent space can be accomplished with the components <var>j</var><sub><var>&mu;</var><var>&nu;</var></sub>&#8287;=&#8287;<var>g</var><sub><var>&mu;</var><var>&nu;</var></sub>&#8287;+&#8287;<var>n</var><sub><var>&mu;</var></sub><var>n</var><sub><var>&nu;</var></sub>.
+
+When working with general relativity, the primitive variables in Athena++ are taken to be
+
+* comoving rest mass density <var>&rho;</var>,
+* gas pressure <var>p</var><sub>gas</sub>, and
+* spatial components of the projected 4-velocity <var>u&#771;</var><sup>&thinsp;<var>i</var></sup>&#8287;=&#8287;<var>j</var><sup><var>i</var></sup><sub><var>&mu;</var></sub>u<sup>&thinsp;<var>&mu;</var></sup>.
+
+In MHD there will also be the magnetic field components <var>B</var><sup>&thinsp;<var>i</var></sup>&#8287;=&#8287;(&#9733;<var>F</var>)<sup><var>i</var>0</sup>, where <var>F</var> is the electromagnetic field tensor. Note that these are not the projected variables &#8492;<sup><var>i</var></sup>&#8287;=&#8287;-<var>j</var><sup>&thinsp;<var>i</var></sup><sub><var>&mu;</var></sub><var>n</var><sub><var>&nu;</var></sub>(&#9733;<var>F</var>)<sup><var>&mu;</var><var>&nu;</var></sup>&#8287;=&#8287;<var>&alpha;</var><var>B</var><sup>&thinsp;<var>i</var></sup>.
+
+The following quantities are useful to define:
+
+* projected field components <var>b</var><sup>&thinsp;<var>&mu;</var></sup>&#8287;=&#8287;<var>u</var><sub>&nu;</sub>(&#9733;<var>F</var>)<sup><var>&nu;</var><var>&mu;</var></sup>, in particular
+  * <var>b</var><sup>&thinsp;0</sup>&#8287;=&#8287;<var>g</var><sub><var>i</var><var>&mu;</var></sub><var>B</var><sup>&thinsp;<var>i</var></sup><var>u</var><sup>&thinsp;<var>&mu;</var></sup>,
+  * <var>b</var><sup>&thinsp;<var>i</var></sup>&#8287;=&#8287;(<var>B</var><sup>&thinsp;<var>i</var></sup>&#8287;+&#8287;<var>b</var><sup>&thinsp;0</sup><var>u</var><sup>&thinsp;<var>i</var></sup>)/<var>u</var><sup>&thinsp;0</sup>;
+* magnetic pressure <var>p</var><sub>mag</sub>&#8287;=&#8287;<var>b</var><sub><var>&mu;</var></sub><var>b</var><sup>&thinsp;<var>&mu;</var></sup>/2;
+* total pressure <var>p</var><sub>tot</sub>&#8287;=&#8287;<var>p</var><sub>gas</sub>&#8287;+&#8287;<var>p</var><sub>mag</sub>;
+* adiabatic index &Gamma;;
+* gas enthalpy <var>w</var><sub>gas</sub>&#8287;=&#8287;<var>&rho;</var>&#8287;+&#8287;&Gamma;/(&Gamma;&#8722;1)&#8287;&times;&#8287;<var>p</var><sub>gas</sub>;
+* magnetic enthalpy <var>w</var><sub>mag</sub>&#8287;=&#8287;2<var>p</var><sub>mag</sub>;
+* total enthalpy <var>w</var><sub>tot</sub>&#8287;=&#8287;<var>w</var><sub>gas</sub>&#8287;+&#8287;<var>w</var><sub>mag</sub>;
+* stress-energy components <var>T</var><sup>&thinsp;<var>&mu;</var><var>&nu;</var></sup>&#8287;=&#8287;<var>w</var><sub>tot</sub><var>u</var><sup>&thinsp;<var>&mu;</var></sup><var>u</var><sup>&thinsp;<var>&nu;</var></sup>&#8287;+&#8287;<var>p</var><sub>tot</sub><var>g</var><sup>&thinsp;<var>&mu;</var><var>&nu;</var></sup>&#8287;&#8722;&#8287;<var>b</var><sup>&thinsp;<var>&mu;</var></sup><var>b</var><sup>&thinsp;<var>&nu;</var></sup>;
+* metric determinant <var>g</var>;
+* connection coefficients &Gamma;<sup><var>&sigma;</var></sup><sub><var>&mu;</var><var>&nu;</var></sub>&#8287;=&#8287;1/2&#8287;&times;&#8287;<var>g</var><sup>&thinsp;<var>&sigma;</var><var>&lambda;</var></sup>(&#8706;<sub><var>&mu;</var></sub><var>g</var><sub><var>&nu;</var><var>&lambda;</var></sub>&#8287;+&#8287;&#8706;<sub><var>&nu;</var></sub><var>g</var><sub><var>&mu;</var><var>&lambda;</var></sub>&#8287;&#8722;&#8287;&#8706;<sub><var>&lambda;</var></sub><var>g</var><sub><var>&mu;</var><var>&nu;</var></sub>).
+
+The evolution equations are
+
+* &#8706;<sub>0</sub>&thinsp;((-<var>g</var>)<sup>1/2</sup><var>&rho;</var><var>u</var><sup>&thinsp;0</sup>)&#8287;+&#8287;&#8706;<sub><var>j</var></sub>&thinsp;((-<var>g</var>)<sup>1/2</sup><var>&rho;</var><var>u</var><sup>&thinsp;<var>j</var></sup>)&#8287;=&#8287;0,
+* &#8706;<sub>0</sub>&thinsp;((-<var>g</var>)<sup>1/2</sup><var>T</var><sup>&thinsp;0</sup><sub><var>&mu;</var></sub>)&#8287;+&#8287;&#8706;<sub><var>j</var></sub>((-<var>g</var>)<sup>1/2</sup><var>T</var><sup>&thinsp;<var>j</var></sup><sub><var>&mu;</var></sub>)&#8287;=&#8287;(-<var>g</var>)<sup>1/2</sup><var>T</var><sup>&thinsp;<var>&nu;</var></sup><sub><var>&sigma;</var></sub>&Gamma;<sup><var>&sigma;</var></sup><sub><var>&mu;</var><var>&nu;</var></sub>,
+* &#8706;<sub>0</sub>&thinsp;((-<var>g</var>)<sup>1/2</sup>(&#9733;<var>F</var>)<sup><var>i</var>0</sup>)&#8287;+&#8287;&#8706;<sub><var>j</var></sub>&thinsp;((-<var>g</var>)<sup>1/2</sup>(&#9733;<var>F</var>)<sup><var>i</var><var>j</var></sup>)&#8287;=&#8287;0.
+
+Athena++ considers the conserved variables to be
+
+* conserved density <var>D</var>&#8287;=&#8287;<var>&rho;</var><var>u</var><sup>&thinsp;0</sup>,
+* energy density <var>E</var>&#8287;=&#8287;<var>T</var><sup>&thinsp;0</sup><sub>0</sub>, and
+* momentum density <var>M</var><sub><var>i</var></sub>&#8287;=&#8287;<var>T</var><sup>&thinsp;0</sup><sub><var>i</var></sub>,
+
+as well as the magnetic fields <var>B</var><sup>&thinsp;<var>i</var></sup>. In particular, the factors of (-<var>g</var>)<sup>1/2</sup> are not included in the output data, nor should they be included when setting conserved variables in problem generators.
