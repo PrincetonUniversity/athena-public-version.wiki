@@ -38,3 +38,24 @@ Athena++ considers the conserved variables to be
 * momentum density <var>M</var><sub><var>i</var></sub>&#8287;=&#8287;<var>T</var><sup>&thinsp;0</sup><sub><var>i</var></sub>,
 
 as well as the magnetic fields <var>B</var><sup>&thinsp;<var>i</var></sup>. In particular, the factors of (-<var>g</var>)<sup>1/2</sup> are not included in the output data, nor should they be included when setting conserved variables in problem generators.
+
+### Floors and ceilings on variables
+
+As with SR, the complexity of the equations of GR can prove troublesome for robustness. There are a number of ways in which a simulation can produce values, often manifesting in recovering negative pressures or densities or superluminal velocities in the conserved-to-primitive variable inversion.
+
+In order to help robustness, various limits are available in the `<hydro>` section of the input file, described below:
+
+<table>
+  <tr> <th>Name</th> <th>Default Value</th> <th>Description</th> </tr>
+  <tr> <td><code>dfloor</code></td> <td>&asymp;10<sup>-35</sup></td> <td rowspan="3"><var>&rho;</var><sub>floor</sub>&#8287;=&#8287;max(<code>dfloor</code>,&#8287;<code>rho_min</code>&#8287;&times;&#8287;(<var>x</var><sup>&thinsp;1</sup>)<sup><code>rho_pow</code></sup>)</td> </tr>
+  <tr> <td><code>rho_min</code></td> <td><code>dfloor</code></td> </tr>
+  <tr> <td><code>rho_pow</code></td> <td>0</td> </tr>
+  <tr> <td><code>pfloor</code></td> <td>&asymp;10<sup>-35</sup></td> <td rowspan="3"><var>p</var><sub>gas,floor</sub>&#8287;=&#8287;max(<code>pfloor</code>,&#8287;(&Gamma;&#8722;1)<code>u_min</code>&#8287;&times;&#8287;(<var>x</var><sup>&thinsp;1</sup>)<sup><code>u_pow</code></sup>)</td> </tr>
+  <tr> <td><code>u_min</code></td> <td><code>pfloor</code>/(&Gamma;&#8722;1)</td> </tr>
+  <tr> <td><code>u_pow</code></td> <td>0</td> </tr>
+  <tr> <td><code>gamma_max</code></td> <td>1000</td> <td>ceiling on <var>&gamma;</var></td> </tr>
+  <tr> <td><code>rho_pmag_min</code></td> <td>0</td> <td>floor on <var>&rho;</var>/<var>p</var><sub>mag</sub></td> </tr>
+  <tr> <td><code>u_pmag_min</code></td> <td>0</td> <td>floor on <var>p</var><sub>gas</sub>/((&Gamma;&#8722;1)<var>p</var><sub>mag</sub>)</td> </tr>
+</table>
+
+Here the Lorentz factor is in the normal frame: <var>&gamma;</var>&#8287;=&#8287;-<var>n</var><sub><var>&mu;</var></sub><var>u</var><sup>&thinsp;<var>&mu;</var></sup>&#8287;=&#8287;<var>&alpha;</var><var>u</var><sup>&thinsp;0</sup>&#8287;=&#8287;(1&#8287;+&#8287;<var>g</var><sub><var>i</var><var>j</var></sub><var>u&#771;</var><sup>&thinsp;<var>i</var></sup><var>u&#771;</var><sup>&thinsp;<var>j</var></sup>)<sup>1/2</sup>. If a value <var>&gamma;</var>&#8287;&gt;&#8287;<var>&gamma;</var><sub>max</sub> is found, the velocity components <var>u&#771;</var><sup>&thinsp;<var>i</var></sup> are each multiplied by ((<var>&gamma;</var><sub>max</sub><sup>2</sup>&#8722;1)/(<var>&gamma;</var><sup>&thinsp;2</sup>&#8722;1))<sup>1/2</sup> to make <var>&gamma;</var>&#8287;=&#8287;<var>&gamma;</var><sub>max</sub>. For the latter two limits (essentially limits on plasma <var>&sigma;</var> and <var>&beta;</var>), <var>&rho;</var> and <var>p</var><sub>gas</sub> are adjusted and the magnetic field is left alone in order to preserve &#8706;<sub><var>i</var></sub>&thinsp;((-<var>g</var>)<sup>1/2</sup><var>B</var><sup>&thinsp;<var>i</var></sup>)&#8287;=&#8287;0.
