@@ -56,7 +56,7 @@ In order to help robustness, various limits are available in the `<hydro>` secti
   <tr> <td><code>pfloor</code></td> <td>&asymp;10<sup>-35</sup></td> <td>floor on <var>p</var><sub>gas</sub></td> </tr>
   <tr> <td><code>gamma_max</code></td> <td>1000</td> <td>ceiling on <var>&gamma;</var></td> </tr>
   <tr> <td><code>rho_pmag_min</code></td> <td>0</td> <td>floor on <var>&rho;</var>/<var>p</var><sub>mag</sub></td> </tr>
-  <tr> <td><code>u_pmag_min</code></td> <td>0</td> <td>floor on <var>p</var><sub>gas</sub>/((&Gamma;-1)<var>p</var><sub>mag</sub>)</td> </tr>
+  <tr> <td><code>u_pmag_min</code></td> <td>0</td> <td>floor on <var>p</var><sub>gas</sub>/((&Gamma;&#8722;1)<var>p</var><sub>mag</sub>)</td> </tr>
 </table>
 
 If Lorentz factors above <var>&gamma;</var><sub>max</sub> are found, the 3-velocity components are all rescaled by the same factor in order to make <var>&gamma;</var>&#8287;=&#8287;<var>&gamma;</var><sub>max</sub>. For the latter two limits (essentially limits on plasma <var>&sigma;</var> and <var>&beta;</var>), <var>&rho;</var> and <var>p</var><sub>gas</sub> are adjusted and the magnetic field is left alone in order to preserve &nabla;&#8901;**B**&#8287;=&#8287;0.
