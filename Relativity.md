@@ -29,11 +29,13 @@ As with the [[Newtonian shock tube example|1D Shock Tube]], this input file will
 
 ![SR shock tube](https://github.com/PrincetonUniversity/athena/wiki/images/sr_shock.png)
 
+For more details, consult the full User Guide entry on [[Special Relativity]].
+
 ### General Relativity (GR)
 
 General relativity can be enabled with the `-g` configure flag. This and `-s` are mutually exclusive. Like with SR, GR requires the code to use particular methods for the equation of state and Riemann problem. In addition, it requires specification of a metric (i.e. a coordinate system). The metric must be stationary. There are several options available, including Minkowski, Schwarzschild, and Kerr-Schild.
 
-For a demonstration, we will set up a hydrodynamic equilibrium torus as per [[Fishbone & Moncrief 1976|http://adsabs.harvard.edu/abs/1976ApJ...207..962F]], seeded with a weak magnetic field. Because general-relativistic problems are very often global problems in spherical-like coordinates, mesh refinement is critical to performance if one wishes to resolve the equatorial plane. Here we will employ mesh refinement, and therefore HDF5 output. (See also the [[tutorial on mesh refinement|SMR and AMR]].)
+For a demonstration, we will set up a hydrodynamic equilibrium torus around a spinning black hole as per [[Fishbone & Moncrief 1976|http://adsabs.harvard.edu/abs/1976ApJ...207..962F]], seeded with a weak magnetic field. Because general-relativistic problems are very often global problems in spherical-like coordinates, mesh refinement is critical to performance if one wishes to resolve the equatorial plane. Here we will employ static mesh refinement, and therefore HDF5 output. (See also the [[tutorial on mesh refinement|SMR and AMR]].)
 
 First we configure and compile the code. 
 
@@ -123,3 +125,5 @@ This should result in the following top-down view of the equatorial plane:
 In order to see a side-on view, go to "Controls → View" and set the View normal to "0 -1 0" and the Up Vector to "0 0 1". Click "Apply" and the new image should be as shown:
 
 ![Side-on view of GR torus](https://github.com/PrincetonUniversity/athena/wiki/images/gr_torus_side.png)
+
+For more details, consult the full User Guide entry on [[General Relativity]].

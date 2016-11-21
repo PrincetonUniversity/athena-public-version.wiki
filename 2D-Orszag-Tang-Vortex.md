@@ -58,11 +58,12 @@ zone-cycles/cpu_second = 5.63963187500000e+05
 When it finishes, the code should have produced a large number of VTK output files.
 
 4\. Visualize and analyze the results.
+
 You can use your favorite visualization software that can read VTK files, but here we explain how to visualize the data using [[VisIt|https://wci.llnl.gov/simulation/computer-codes/visit/]] (2.10). For details, see also [[Analysis Tools]].
 
 4\.1\. Open the files with VisIt.
 
-When launched, VisIt opens two windows, one for control and the other for output. First, click the Open button on the control window. (The images below are taken on Windows 10 but VisIt also runs on Linux and Mac, and provides the same user interface.)
+When launched, VisIt opens two windows, one for control and the other for output. First, click the "Open" button in the control window. (The images below are taken on Windows 10 but VisIt also runs on Linux and Mac, and provides the same user interface.)
 
 ![VisIt Open Button](https://github.com/PrincetonUniversity/athena/wiki/images/otvis0.png)
 
@@ -70,34 +71,35 @@ VisIt automatically groups the files at different steps based on the file name. 
 
 ![VisIt File open window](https://github.com/PrincetonUniversity/athena/wiki/images/otvis1.png)
 
-4\.2\. Add a Pseudocolor plot
+4\.2\. Add a Pseudocolor plot.
 
-In VisIt, you can draw typical color map using the Pseudocolor plot. Select "Add -\> Pseudocolor -\> rho" to plot the gas density.
+In VisIt, you can draw typical color map using the Pseudocolor plot. Select "Add → Pseudocolor → rho" to plot the gas density.
 
 ![VisIt Add Pseudocolor](https://github.com/PrincetonUniversity/athena/wiki/images/otvis2.png)
 
-Then hit the Draw button on the control window. The result at the first step (i.e. the initial condition) is shown on the visualization window, but it is just all blue. Use the time slider or the buttons below to see the time evolution.
+Then hit the "Draw" button on the control window. The result at the first step (i.e. the initial condition) is shown on the visualization window, but it is just all blue. Use the time slider or the buttons below to see the time evolution.
 
 ![Orszag-Tang Result 1](https://github.com/PrincetonUniversity/athena/wiki/images/otvis3.png)
 
-4\.3\. Manipulate the plot
-You can manipulate the plot interactively with VisIt. 
+4\.3\. Manipulate the plot.
+
+You can manipulate the plot interactively with VisIt.
 
 ![VisIt Buttons](https://github.com/PrincetonUniversity/athena/wiki/images/otvis4.png)
 
 Click the gear button and drag on the window to shift (or rotate in 3D) the plot. You can enlarge a region of interest using the magnifying glass button, or you can use your mouse wheel (or pinch on the pad). The graph icon (line out mode) enables you to show a 1D profile along a line you draw.
 
-To change the variable, click the Variables button on the control window, or right-click the Pseudocolor icon and select from Variables. For example, select "press" to plot the gas pressure.
+To change the variable, click the "Variables" button on the control window, or right-click the "Pseudocolor" icon and select from "Variables". For example, select "press" to plot the gas pressure.
 
 ![VisIt Variables](https://github.com/PrincetonUniversity/athena/wiki/images/otvis5.png)
 
-You can change the plot attributes such as color range and color map by double-clicking the Pseudocolor icon. An example below is making a logarithmic plot with a fixed range from 0.06 to 0.6 using a dark-orange-white color map. Do not forget to press the "Apply" button after making a change. 
+You can change the plot attributes such as color range and color map by double-clicking the Pseudocolor icon. An example below is making a logarithmic plot with a fixed range from 0.06 to 0.6 using a dark-orange-white color map. Do not forget to press the "Apply" button after making a change.
 
 ![VisIt Plot Attributes](https://github.com/PrincetonUniversity/athena/wiki/images/otvis6.png)
 
 ![Orszag-Tang Result 2](https://github.com/PrincetonUniversity/athena/wiki/images/otvis7.png)
 
-If you want to make fancier plots or do more detailed analysis, please read the VisIt manual and Tutorial.
+If you want to make fancier plots or do more detailed analysis, please read the VisIt manual and tutorial.
 
 ---
 

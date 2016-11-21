@@ -4,20 +4,18 @@ Athena++ is a complete re-write of the Athena astrophysical magnetohydrodynamics
 
 The code is freely available to the community.  New features are always under development, and will be made public once they are thoroughly tested.
 
-The current public version supports the following physics
-* compressible hydrodynamics and MHD in 1D, 2D, and 3D
-* special and general relativistic hydrodynamics and MHD
+The current public version supports the following physics:
+* compressible hydrodynamics and MHD in 1D, 2D, and 3D;
+* special and general relativistic hydrodynamics and MHD.
 
-In addition, this version supports the following grid and algorithm options
-* Cartesian, cylindrical, or spherical polar coordinates
-* static or adaptive mesh refinement in any coordinate system
-* mixed parallelization with both OpenMP and MPI
-* a task-based execution model for improved load balancing, scalability and modularity
+In addition, this version supports the following grid and algorithm options:
+* Cartesian, cylindrical, or spherical polar coordinates;
+* static or adaptive mesh refinement in any coordinate system;
+* mixed parallelization with both OpenMP and MPI;
+* a task-based execution model for improved load balancing, scalability and modularity.
 
 ### Learn More
 
-Documentation is provided using the wiki pages
+Documentation is provided using the wiki pages.
 
-See [[the Athena++ website|http://princetonuniversity.github.io/athena/]] for additional supporting material (like test suites, performance metrics, etc.)
-
-
+See [[the Athena++ website|http://princetonuniversity.github.io/athena/]] for additional supporting material (like test suites, performance metrics, etc.).

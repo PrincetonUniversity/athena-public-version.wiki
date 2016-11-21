@@ -1,5 +1,5 @@
 ### Mandatory requirements:
-* This is a `git` repository, and therefore git is required to clone a local version.
+* This is a Git repository, and therefore Git is required to clone a local version.
 * Athena++ is written in C++ and requires a C++ compiler such as `gcc` or `icc`.
 * The code is configured with a Python script, and so requires Python 2.7 (or above).
 

@@ -1,10 +1,10 @@
-The previous two examples (the [[shock tube tests in 1D|1D Shock Tube]], and the [[Orszag-Tang vortex in 2D|2D Orszag Tang Vortex]]) used the default input files in the /athena/inputs directories. Suppose, however, one would like to change the grid resolution, or output files, or any other parameter of the runs. This is accomplished by editing the input files. 
+The previous two examples (the [[shock tube tests in 1D|1D Shock Tube]], and the [[Orszag-Tang vortex in 2D|2D Orszag Tang Vortex]]) used the default input files in the `/athena/inputs` directories. Suppose, however, one would like to change the grid resolution, or output files, or any other parameter of the runs. This is accomplished by editing the input files.
 
 ### Changing the Grid Resolution
 
-The grid resolution used in the default 2D Orszag-Tang vortex test is not so high. Let us double the resolution.
+The grid resolution used in the default 2D Orszag-Tang vortex test is not very high. Let us double the resolution.
 
-1\. Edit the input file
+1\. Edit the input file.
 
 Because the input file is just a plain text file, you can modify it using standard text editors. It is recommended to create a new copy of the input file for each simulation.
 
@@ -62,9 +62,9 @@ zone-cycles/cpu_second = 5.49511000000000e+05
 ![Orszag-Tang Comparison](https://github.com/PrincetonUniversity/athena/wiki/images/otvis8.png)
 
 ### Adding New Outputs
-Suppose you would like to output the data in the 2D Orszag-Tang vortex test not only in primitive variables but also in conservative variables. You need to add a new \<output\> block in the input file. Use the following steps. 
+Suppose you would like to output the data in the 2D Orszag-Tang vortex test not only in primitive variables but also in conservative variables. You need to add a new `<output>` block in the input file. Use the following steps.
 
-1\. Add a new \<output\> block
+1\. Add a new `<output>` block.
 
 Open the input file and add another output block for conservative variables.
 
@@ -75,7 +75,7 @@ variable   = cons      # variables to be output
 dt         = 0.01      # time increment between outputs
 ```
 
-This will work but the default file names do not say what the output variable is. You can specify the output id to change the file names.
+This will work but the default file names do not say what the output variable is. You can specify the output ID to change the file names.
 ```
 <output2>
 file_type  = vtk       # VTK data dump
@@ -90,9 +90,9 @@ id         = cons      # file ID
 dt         = 0.01      # time increment between outputs
 ```
 
-2\. Run the simulation with the new input file
+2\. Run the simulation with the new input file.
 
-The code will output OrszagTang.block0.prim.?????.vtk and OrszagTang.block0.cons.?????.vtk files.
+The code will output `OrszagTang.block0.prim.?????.vtk` and `OrszagTang.block0.cons.?????.vtk` files.
 
 ---
 

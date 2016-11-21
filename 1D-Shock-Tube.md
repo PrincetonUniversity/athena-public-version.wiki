@@ -1,6 +1,6 @@
-### Sod's Shock Tube Test
+### Sod Shock Tube Test
 
-This is a step-by-step introduction to run the 1D Sod Shock Tube test problem with Athena++. For simplicity, the GNU C++ compiler (default) is used. If you want to use another compiler, see [[Configuring]].
+This is a step-by-step introduction to run the 1D Sod shock tube test problem with Athena++. For simplicity, the GNU C++ compiler (default) is used. If you want to use another compiler, see [[Configuring]].
 
 0\. Move into the Athena++ code root directory.
 
@@ -35,7 +35,7 @@ Your Athena++ distribution has now been configured with the following options:
 
     > make clean
 
-3\. Build the code. The executable file will be created in bin/.
+3\. Build the code. The executable file will be created in `bin/`.
 
     > make
 
@@ -51,7 +51,7 @@ Your Athena++ distribution has now been configured with the following options:
 
 6\. Run the code using the input file.
 
-The code will print information about each time step, and finish with diagnostic information like zone-cycles/second. 
+The code will print information about each time step, and finish with diagnostic information like zone-cycles/second.
 ```
 > ~/athena/bin/athena -i athinput.sod
 RootGrid = 1 x 1 x 1
@@ -88,7 +88,7 @@ Sod.block0.out1.00002.tab  Sod.block0.out1.00009.tab  Sod.block0.out1.00016.tab 
 Sod.block0.out1.00003.tab  Sod.block0.out1.00010.tab  Sod.block0.out1.00017.tab  Sod.block0.out1.00024.tab
 Sod.block0.out1.00004.tab  Sod.block0.out1.00011.tab  Sod.block0.out1.00018.tab  Sod.block0.out1.00025.tab
 Sod.block0.out1.00005.tab  Sod.block0.out1.00012.tab  Sod.block0.out1.00019.tab  Sod.hst
-``` 
+```
 
 8\. Plot the data in one of the .tab files
 
@@ -147,18 +147,19 @@ gnuplot> plot "Brio-Wu.block0.out1.00040.tab" using 2:3 with lines
 ```
 ![Brio-Wu Test Result](https://github.com/PrincetonUniversity/athena/wiki/images/bw.png)
 
-### Try other configurations.
+### Try Other Configurations
 To familiarize yourself with Athena++, play with it for a while. Here are some suggestions:
-* Different Riemann Solvers
+
+##### Different Riemann solvers
 
 You can use Roe, HLLE, or HLLC for hydrodynamics, or Roe, HLLE, or HLLD for MHD. HLLE is the most diffusive, though it is also faster. To specify a Riemann solver, configure the code with --flux [rsolver] option like
 
     > python configure.py --prob shock_tube --flux roe
     > python configure.py --prob shock_tube -b --flux hlle
 
-* Other parameter sets
+##### Other parameter sets
 
-Try inputs/hydro/athinput.einfeldt1125 and einfeldt1203 using the code configured for hydrodynamics, and inputs/mhd/athinput.rj2a for MHD.
+Try `inputs/hydro/athinput.einfeldt1125` and `einfeldt1203` using the code configured for hydrodynamics, and `inputs/mhd/athinput.rj2a` for MHD.
 
 ---
 
