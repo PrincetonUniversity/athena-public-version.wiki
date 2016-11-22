@@ -84,7 +84,7 @@ The size of a timestep is set by the shortest light crossing time in the grid. I
 
 ##### Floors and ceilings on variables
 
-As with SR, the complexity of the equations of GR can prove troublesome for robustness. There are a number of ways in which a simulation can produce problematic values, often manifesting in recovering negative pressures, negative densities, or superluminal velocities in the conserved-to-primitive variable inversion.
+As with SR, the complexity of the equations of GR can prove troublesome for robustness. There are a number of ways in which a simulation can produce problematic values, often manifesting in recovering negative densities, negative pressures, or superluminal velocities in the conserved-to-primitive variable inversion.
 
 In order to help robustness, various limits are available in the `<hydro>` section of the input file, described below:
 

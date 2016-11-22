@@ -1,20 +1,20 @@
 ### Input File Format
-Athena++ requires an input file containing run-time parameters. Usually this file is given the name athinput.*problem-name*, where *problem-name* is an identifier of the problem. Sample input files are provided in inputs/.
+Athena++ requires an input file containing runtime parameters. Usually this file is given the name `athinput.<problem-name>`, where `<problem-name>` is an identifier of the problem. Sample input files are provided in `inputs/`.
 
-Within the input file, parameters are grouped into named blocks, with the name of each block appearing on a single line within angle brackets, for example 
+Within the input file, parameters are grouped into named blocks, with the name of each block appearing on a single line within angle brackets, for example
 
     <time>
     cfl_number = 0.4       # The Courant, Friedrichs, & Lewy (CFL) Number
     nlim       = -1        # cycle limit
     tlim       = 1.0       # time limit
 
-Block names must always appear in angle brackets on a separate line (blank lines above and below the block names are not required, but can be used for clarity). 
+Block names must always appear in angle brackets on a separate line (blank lines above and below the block names are not required, but can be used for clarity).
 
-Below each block name is a list of parameters, with syntax 
+Below each block name is a list of parameters, with syntax
 
     parameter = value [# comments]
 
-White space after the parameter name, after the `=', and before the # character is ignored. Everything after (and including) the # character is also ignored. Only one parameter value can appear per line. Comment lines (i.e. a line beginning with #) are allowed for documentation purposes. Both block names and parameter names are case sensitive. 
+White space after the parameter name, after the `=`, and before the `#` character is ignored. Everything after (and including) the `#` character is also ignored. Only one parameter value can appear per line. Comment lines (i.e. lines beginning with `#`) are allowed for documentation purposes. Both block names and parameter names are case sensitive.
 
 ### List of Input Blocks and Parameters
 * \<comment\> (optional) : for documentation purposes
@@ -24,9 +24,9 @@ White space after the parameter name, after the `=', and before the # character 
 * \<job\> (mandatory)
   * problem_id (mandatory) : used in the output file names
 * \<output[n]\> (optional) : output information ([n] is a number)
-  * file_type (mandatory) : file type (vtk, hdf5, rst, etc. see [[Outputs]])
+  * file_type (mandatory) : file type (vtk, hdf5, rst, etc.; see [[Outputs]])
   * dt (mandatory) : output interval in computing time
-  * variable (depends) : variable(s) to be output (see [[Outputs]]) 
+  * variable (depends) : variable(s) to be output (see [[Outputs]])
   * x?_slice (optional) :  sliced output at the specified position (?=1,2, or 3)
   * ghost_zones (optional) : include boundary ghost cells in output (default = false)
 * \<time\> (mandatory) : the CFL number and limit of the simulation
@@ -36,13 +36,12 @@ White space after the parameter name, after the `=', and before the # character 
 * \<mesh\> (mandatory) : grid configuration
   * nx1,nx2,nx3 (mandatory) : the number of cells in the x1,x2,x3 directions (nx3=1 means 2D, nx2=1 does 1D)
   * x1min,x1max, etc. (mandatory) : positions of the minimum and maximum surfaces (i.e., the box size)
-  * x1rat, etc. (optional) : size ratio between neighboring cells in the x1 direction (see [[Coordinate Systems]])
+  * x1rat, etc. (optional) : size ratio between neighboring cells in the given direction (see [[Coordinate Systems]])
   * ix1_bc,ox1_bc, etc. (mandatory) : boundary conditions (see [[Boundary Conditions]])
   * num_threads (optional) : maximum number of OpenMP threads (default = 1)
   * refinement (optional) : enabling adaptive mesh refinement (default = none, see [[Adaptive Mesh Refinement]])
   * numlevel (optional) : the number of AMR refinement levels (default = 1, see [[Adaptive Mesh Refinement]])
   * derefine_count (optional) : the number of timesteps required before derefinement (default = 1, see [[Adaptive Mesh Refinement]])
-  * nuser_out_var (optional) : the number of user output variables (see [[Outputs]])
 * \<meshblock\> (optional) : domain decomposition unit (see [[Using MPI and OpenMP]])
   * nx1,nx2,nx3 (mandatory) : the number of the cells in x1,x2,x3 per MeshBlock (decomposition unit)
 * \<refinement[n]\> (optional) : (static) refinement regions ([n] is a number, see [[Static Mesh Refinement]])
@@ -51,8 +50,15 @@ White space after the parameter name, after the `=', and before the # character 
 * \<hydro\> (mandatory) : parameters of hydrodynamics
   * iso_sound_speed (mandatory for isothermal) : sounds speed in the isothermal EOS
   * gamma (mandatory for adiabatic) : adiabatic index
-* \<problem\> (optional) : problem specific parameters
+  * dfloor, pfloor (optional) : density and pressure floors
+  * gamma_max (optional) : maximum Lorentz factor in SR and GR (default 1000)
+  * rho_min, rho_pow, u_min, u_pow (optional) : additional controls for density and internal energy floors used in GR
+  * rho_pmag_min, u_pmag_min (optional) : limits on plasma sigma and beta used in MHD in SR and GR
+* \<coord\> (depends) : parameters for GR coordinate system
+  * m (depends) : mass of black hole
+  * a (depends) : spin of black hole
+* \<problem\> (optional) : problem-specific parameters
   * GM (optional) : enables point source gravity; gravitational constant x mass of the point source - this works only in 3D spherical polar coordinates or 2D cylindrical coordinates
 
 #### Changes from old Athena
-Although the structure of the input file is almost the same, the names of the blocks and parameters are different. The input files used with Athena must be rewritten accordingly. 
+Although the structure of the input file is almost the same, the names of the blocks and parameters are different. The input files used with Athena must be rewritten accordingly.

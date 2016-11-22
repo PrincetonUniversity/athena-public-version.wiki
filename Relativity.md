@@ -37,7 +37,7 @@ General relativity can be enabled with the `-g` configure flag. This and `-s` ar
 
 For a demonstration, we will set up a hydrodynamic equilibrium torus around a spinning black hole as per [[Fishbone & Moncrief 1976|http://adsabs.harvard.edu/abs/1976ApJ...207..962F]], seeded with a weak magnetic field. Because general-relativistic problems are very often global problems in spherical-like coordinates, mesh refinement is critical to performance if one wishes to resolve the equatorial plane. Here we will employ static mesh refinement, and therefore HDF5 output. (See also the [[tutorial on mesh refinement|SMR and AMR]].)
 
-First we configure and compile the code. 
+First we configure and compile the code.
 
     > cd ~/athena
     > python configure.py -gtb --prob gr_torus --coord kerr-schild --flux hlle -hdf5
@@ -60,22 +60,24 @@ Next we modify an input file and run the code just far enough for it to output t
 
 Also adjust the Mesh parameters, enabling refinement, as well as the sizes of MeshBlocks:
 
-    <mesh>
-    nx1    = 40
-    x1min  = 1.0783882181415012
-    x1max  = 48.0
-    x1rat  = 1.0995415683341665
-    ...
-    nx2    = 32
-    ...
-    nx3    = 16
-    ...
-    refinement = static
-    
-    <meshblock>
-    nx1 = 20
-    nx2 = 4
-    nx3 = 16
+```
+<mesh>
+nx1    = 40
+x1min  = 1.0783882181415012
+x1max  = 48.0
+x1rat  = 1.0995415683341665
+...
+nx2    = 32
+...
+nx3    = 16
+...
+refinement = static
+
+<meshblock>
+nx1 = 20
+nx2 = 4
+nx3 = 16
+```
 
 MeshBlocks that are very thin in the theta-direction are often necessary in order to de-refine near the poles and keep the timestep large. We must also specify some refinement criterion. Add the following to the input file:
 

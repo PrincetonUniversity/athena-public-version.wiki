@@ -1,5 +1,5 @@
 ### \<output?\> Block in Input File
-Data output in the Athena code is controlled by the \<output[n]\> blocks in the input file, where [n] is an integer. There is no limit on the total number of outputs. Here is an example:
+Data output in Athena++ is controlled by the `<output[n]>` blocks in the input file, where [n] is an integer. There is no limit on the total number of outputs. Here is an example:
 
     <output1>
     file_type   = vtk       # VTK data dump
@@ -41,40 +41,40 @@ Currently the following output formats are supported.
 \* = parallel output
 
 #### History File
-A history file is a special file which contains global sum of basic physical variables such as the mass, momenta, and energy. The format is a simple text table. This file is useful for roughly monitoring the simulation as well as sanity check of the code. By default, it includes the time, time step, total mass, momenta, kinetic energies of three directions, total energy and magnetic energies of three directions. Users can add user-defined variables (see below). 
+A history file (`.hst`) is a special file that contains global sums of basic physical variables such as the mass, momenta, and energy. The format is a simple text table. This file is useful for roughly monitoring the simulation as well as a sanity check of the code. By default, it includes the time, time step, total mass, momenta, kinetic energies in three directions, total energy, and magnetic energies in three directions. Users can add user-defined variables (see below).
 
 #### Formatted Table
-This is a simple text output, and is useful for relatively small 1D and 2D simulations. The data can be visualized using [[gnuplot|http://www.gnuplot.info/]] or similar plotting software. Because the data size tend to become large, this format is not recommended for large 3D simulations. The file extention is .tab.
+This is a simple text output, and is useful for relatively small 1D and 2D simulations. The data can be visualized using [[gnuplot|http://www.gnuplot.info/]] or similar plotting software. Because the data size tends to become large, this format is not recommended for large 3D simulations. The file extension is `.tab`.
 
 #### VTK
-VTK (Visualization Tool Kit) is a standard data format commonly used in numerical simulations. It can be easily visualized using many visualization software, such as [[VisIt|https://visit.llnl.gov/]] and [[ParaView|http://www.paraview.org/]]. The file extention is .vtk.
+VTK (Visualization Tool Kit) is a standard data format commonly used in numerical simulations. It can be easily visualized using various visualization software, such as [[VisIt|https://visit.llnl.gov/]] and [[ParaView|http://www.paraview.org/]]. The file extension is `.vtk`.
 
 #### HDF5
 Athena++ can output files formatted according to the HDF5 (Hierarchical Data Format) standard. This format is the most suitable one for simulations with mesh refinement. It also has the advantage of working with parallel IO, meaning more than one process can write into a single file, scaling well when used with a parallel file system like GPFS.
 
-This output generates two files per output timestep: .athdf and .athdf.xdmf. The .athdf file is HDF5 and contains the data. The .athdf.xdmf (eXtensible Data Model and Format) file is an auxiliary file containing description of the data structure stored in the .athdf file. This file is used when visualizing the results using VisIt or ParaView.
+This output generates two files per output timestep: .athdf and .athdf.xdmf. The .athdf file is HDF5 and contains the data. The .athdf.xdmf (eXtensible Data Model and Format) file is an auxiliary file containing a description of the data structure stored in the .athdf file. This file is used when visualizing the results using VisIt or ParaView.
 
-In order to enable this option, the HDF5 library is needed and the code must be configured with -hdf5 option. Also note that a parallel version of the HDF5 is required for parallel simulations with MPI.
+In order to enable this option, the HDF5 library is needed and the code must be configured with the `-hdf5` option. Also note that a parallel version of the HDF5 library is required for parallel simulations with MPI.
 
 HDF5 files are self-describing, rather than adhering to a single, exact layout. One can view the structure using a tool like [[HDFVIEW|https://www.hdfgroup.org/products/java/hdfview/]] provided by the HDF Group. Athena++ has its own particular [[HDF5 format|HDF5-Format]].
 
 #### Restart File
-A restarting file (.rst) is used literally for restarting simulations. For example, on many supercomputing systems, the time per one run is limited, and you want to continue your simulations connecting simulations many times. This is a parallel format using MPI-IO, so only one file per output timestep is generated but no external library other than MPI is required. Because this file necessarily contains all the information, the variable field is ignored. When the code is launched with -t the hh:mm:ss option, a restarting file named *.final.rst that contains the data at the end of the simulation is created. Allow some time for the final output as the code makes the final output after the specified time limit is reached.
+A restarting file (`.rst`) is used literally for restarting simulations. For example, on many supercomputing systems, the time allowed for one run is limited, and you may want to continue your simulations over multiple runs. This is a parallel format using MPI-IO, so only one file per output timestep is generated but no external library other than MPI is required. Because this file necessarily contains all the information in the simulation, the `variable` field is ignored. When the code is launched with `-t hh:mm:ss` option, a restarting file named `*.final.rst` that contains the data at the end of the simulation is created. Allow some time for the final output as the code makes the final output _after_ the specified time limit is reached.
 
-To restart a simulation, simply specify a restarting file using the -r option instead of -i
+To restart a simulation, simply specify a restarting file using the `-r` option instead of `-i`
 
     > athena -r example.out1.00010.rst
 
 Note that you can change the number of MPI processes when you restart, as long as the number of MPI processes is fewer than that of MeshBlocks. This is useful for AMR simulations, when many refinement levels are created as simulations proceed.
 
 ### File Names
-For serial output formats (Formatted table and VTK), one file is created for each MeshBlock per every output timestep. Output filenames follow the convention 
+For serial output formats (Formatted table and VTK), one file is created for each MeshBlock per every output timestep. Output filenames follow the convention
 
     [problem_id].block[block_id].[output_id].?????.[type]
 
-where problem_id is the Problem ID specified in the input file, [block_id] is the global ID of MeshBlock, [output_id] is the output ID, ????? is the output step, and [type] is the file extention for the specified output format. 
+where problem_id is the Problem ID specified in the input file, [block_id] is the global ID of MeshBlock, [output_id] is the output ID, ????? is the output step, and [type] is the file extension for the specified output format.
 
-For parallel output formats (HDF5), only one file is created per every output timestep, no matter how many MeshBlocks exist. This is convenient for massively parallel simulations. Output filenames follow the convention 
+For parallel output formats (HDF5), only one file is created per every output timestep, no matter how many MeshBlocks exist. This is convenient for massively parallel simulations. Output filenames follow the convention
 
     [problem_id].[output_id].?????.[type]
 
@@ -85,7 +85,7 @@ And the restarting output uses the following file names:
 Please note that these file names are different from those in the old Athena code. In particular, now MeshBlock ID is used instead of process ID in Athena.
 
 ### User Output Variables
-User Output Variables (user_out_var in the code) are user-defined variables associated with each cell. To enable these variables, specify the number of fields in the MeshBlock::InitUserMeshBlockData function in your problem generator file:
+User Output Variables (`user_out_var` in the code) are user-defined variables associated with each cell. To enable these variables, specify the number of fields in the MeshBlock::InitUserMeshBlockData function in your problem generator file:
 
     void MeshBlock::InitUserMeshBlockData(ParameterInput *pin)
     {
@@ -93,12 +93,12 @@ User Output Variables (user_out_var in the code) are user-defined variables asso
       return;
     }
 
-This function sets MeshBlock::nuser_out_var to be 1, and allocate a 4-dimensional AthenaArray\<Real\> user_out_var. Then specify an output block in your input file:
+This function sets MeshBlock::nuser_out_var to be 1, and allocates a 4-dimensional `AthenaArray\<Real\> user_out_var`. Then specify an output block in your input file:
 
     <output2>
     file_type   = hdf5
     dt          = 0.1
-    variable    = uov  (or user_out_var)
+    variable    = uov  # (or user_out_var)
 
 Store the data you want to output in the MeshBlock::UserWorkInLoop function in your problem generator file. For example, in order to save the gas temperature and plasma beta:
 
@@ -117,10 +117,10 @@ Store the data you want to output in the MeshBlock::UserWorkInLoop function in y
       }
     }
 
-Note that if you want to output the data in the boundary ghost cells, the loop limits should be from ie-NGHOST to ie+NGHOST, etc.. As the user_out_var array will be automatically destroyed at the end of the simulation, so you do not have to delete it.
+Note that if you want to output the data in the boundary ghost cells, the loop limits should be from `ie-NGHOST` to `ie+NGHOST`, etc. The `user_out_var` array will be automatically destroyed at the end of the simulation, so you do not have to delete it.
 
-### User-defined History Output
-Users can add any variable in the history output. First, define a function to calculate a sum of user-defined variable within a MeshBlock. The history output automatically calculate global sum using this function. The example below calculates divergence of magnetic fields (note: Athena++'s constraint transport scheme should conserve divergence B = 0 to the machine precision as long as the code and the initial condition are correct).
+### User-Defined History Output
+Users can add any variable in the history output. First, define a function to calculate a sum of user-defined variables within a MeshBlock. The history output automatically calculates a global sum using this function. The example below calculates divergence of magnetic fields (note: Athena++'s constrained transport scheme should conserve &nabla;&#8901;**B** = 0 to machine precision as long as the code and the initial condition are correct).
 
 ```
 Real DivergenceB(MeshBlock *pmb, int iout)
@@ -172,8 +172,7 @@ Then, in the InitUserMeshData function, set the number of the additional variabl
 
 The first parameter of EnrollUserHistoryOutput is the index of the user-defined variable, and the third is its name. If you need more history outputs, simply put a larger number in AllocateUserHistoryOutput and enroll the output function with a larger index. The index should be from 0 to n-1 where n is the number of the allocated output variables.
 
-A user-defined history output function receives the index of the output in the second parameter (e.g., iout = 0 means it is the first user-defined output, and iout = 1 means it is the second). Users can reuse the same output function using this parameter to control its behavior. For example, one can calculate the enclosed masses within different radii using the same function (e.g., r < 1 for iout = 0, r < 2 for iout = 1...).
-
+A user-defined history output function receives the index of the output in the second parameter (e.g., iout = 0 means it is the first user-defined output, and iout = 1 means it is the second). Users can reuse the same output function using this parameter to control its behavior. For example, one can calculate the enclosed masses within different radii using the same function (e.g., r < 1 for iout = 0, r < 2 for iout = 1, ...).
 
 ### Visualization Software
 See [[Analysis Tools]].

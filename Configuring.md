@@ -1,10 +1,10 @@
 ### Configuration Script
-The configuration script (configure.py in the code root directory) is written in Python. Python 2.7 or above is required to run it (older versions may work with argparse.py but are not officially supported). The configuration script selects a the source code and generates a Makefile according to specified options. In order to see the list of available options, within the code root directory use:
+The configuration script (`configure.py` in the code root directory) is written in Python. Python 2.7 or above is required to run it (older versions may work if the `argparse` module is included, but they not officially supported). The configuration script selects the source code and generates a Makefile according to specified options. In order to see the list of available options, within the code root directory use:
 
     > python configure.py -h
 
 ### Options
-The following options are available (as of March, 2016). [...] means a parameter (required), and the available options are shown in the help message.
+The following options are available. [...] means a parameter (required), and the available options are shown in the help message.
 + -h, --help : show the help message
 + --prob [problem_generator] : select a problem generator (from src/pgen)
 + --coord [coordinates] : select a coordinate system (from src/coordinates)
@@ -20,7 +20,7 @@ The following options are available (as of March, 2016). [...] means a parameter
 + -debug : enable debug flags; override other compiler options
 + -mpi : enable MPI parallelization
 + -omp : enable OpenMP parallelization
-+ -hdf5 : enable HDF5 Output 
++ -hdf5 : enable HDF5 Output
 + --hdf5_path [path] : path to HDF5 libraries
 
 Some combinations are prohibited.  For example, the HLLD approximate Riemann solver cannot be used without enabling magnetic fields (-b). In most (but not necessarily all!) such cases, the script will issue a warning and quit. The order of options does not matter.  Note that certain sets of options are required for some problem generators (e.g. an MHD problem requires that magnetic fields be enabled), but the script does not check this automatically.
@@ -30,7 +30,7 @@ Because mesh refinement (both static and adaptive) is fully integrated into the 
 ##### Example 1:
 The linear-wave propagation test on a single core without magnetic fields using the HLLC approximate Riemann solver:
 
-    > python configure.py --prob linear_wave --flux hllc 
+    > python configure.py --prob linear_wave --flux hllc
 
 ##### Example 2:
 The Orszag-Tang test (a typical 2D MHD test problem) in parallel using MPI on IBM BlueGene/Q, for debugging:
@@ -49,5 +49,5 @@ While Athena++ supports many different algorithms, some are better than others. 
 + \+ OpenMP parallelization
 + \+ Flexible coordinate systems
 + \+ HDF5 and Parallel IO
-+ - Corner-Transport-Upwind(CTU) integrator (incompatible with relativity)
-+ - Higher-order spatial reconstruction; will be implemented soon  
++ - Corner-Transport-Upwind (CTU) integrator (incompatible with relativity)
++ - Higher-order spatial reconstruction; will be implemented soon

@@ -30,13 +30,13 @@ Currently, there are readers for HDF5, VTK, and tabular output, all tailored for
   - `'x1f'`: 1D array of `nx1+1` x1-interfaces.
   - `'x2f'`: 1D array of `nx2+1` x2-interfaces.
   - `'x3f'`: 1D array of `nx3+1` x3-interfaces.
-  - 3D array for each desired quantity, with indices ordered k, j, i. Note all data is scalar data. Dictionary keys correspond to array names as stored in the HDF5 file.
+  - 3D array for each desired quantity, with indices ordered k, j, i (x3, x2, x1). Note all data is scalar data. Dictionary keys correspond to array names as stored in the HDF5 file.
 - Notes:
-  - This function requires the `h5py` package to be installed.
+  - This function requires the `h5py` module to be installed.
   - Where coarse data needs to be prolongated to a finer output refinement level, values in coarse cells are copied to every fine cell overlapping in volume.
   - Finer data will be restricted according to the specified method:
-    - Subsampling: Each output coarse cell will copy values from a single fine cell from the data file, the chosen fine cell being closest (on the low side) to the logical center of the coarse cell. For example, if a block in the data file is 3 levels (a factor of 8) too refined, its cells with (0-indexed) indices 3, 11, 17, ... will be copied. This is generally the fastest restriction method. If the maximum amount of coarsening needed is k refinement levels, this method requires all nonsingleton MeshBlock sizes be divisible by 2^k; equivalently the most refined MeshBlock boundaries in the data file must lie on cell boundaries in the output grid.
-    - Fast restriction: Each output coarse cell will be an unweighted average of all fine cells overlapping it. This is equivalent to exact, volume-weighted restriction in the case of uniform grid spacing and Cartesian coordinates. This is generally slightly slower than subsampling, but much faster than exact, volume-weighted averaging. If the maximum amount of coarsening needed is k refinement levels, this method requires all nonsingleton MeshBlock sizes be divisible by 2^k; equivalently the most refined MeshBlock boundaries in the data file must lie on cell boundaries in the output grid.
+    - Subsampling: Each output coarse cell will copy values from a single fine cell from the data file, the chosen fine cell being closest (on the low side) to the logical center of the coarse cell. For example, if a block in the data file is 3 levels (a factor of 8) too refined, its cells with (0-indexed) indices 3, 11, 17, ... will be copied. This is generally the fastest restriction method. If the maximum amount of coarsening needed is k refinement levels, this method requires all nonsingleton MeshBlock sizes be divisible by 2<sup>k</sup>; equivalently the most refined MeshBlock boundaries in the data file must lie on cell boundaries in the output grid.
+    - Fast restriction: Each output coarse cell will be an unweighted average of all fine cells overlapping it. This is equivalent to exact, volume-weighted restriction in the case of uniform grid spacing and Cartesian coordinates. This is generally slightly slower than subsampling, but much faster than exact, volume-weighted averaging. If the maximum amount of coarsening needed is k refinement levels, this method requires all nonsingleton MeshBlock sizes be divisible by 2<sup>k</sup>; equivalently the most refined MeshBlock boundaries in the data file must lie on cell boundaries in the output grid.
     - Exact, volume-weighted restriction: Each output coarse cell will be a volume-weighted average of the fine cells overlapping it. **Caution:** this method can be extremely slow.
 - Example: Suppose one wants to read the conserved quantities from `my_output.athdf`. The following code snippet does this, describing the total energy and x-momentum in the cell with coordinates `i=10`, `j=20`, and `k=30`.
 ```Python
@@ -60,7 +60,7 @@ Note that Athena++'s HDF5 format stores even vector quantities as separate scala
   1. 1D array of `nx1+1` x-interfaces.
   2. 1D array of `nx2+1` y-interfaces.
   3. 1D array of `nx3+1` z-interfaces.
-  4. Dictionary of quantities defined on grid, given as either 3D arrays (for scalars; indices are ordered k, j, i) or 4D arrays (for vectors; last index indexes the component of the vector). Dictionary keys correspond to array names as stored in the VTK file.
+  4. Dictionary of quantities defined on grid, given as either 3D arrays (for scalars; indices are ordered k, j, i, that is x3, x2, x1) or 4D arrays (for vectors; last index indexes the component of the vector). Dictionary keys correspond to array names as stored in the VTK file.
 - Example: Suppose one wants to read the conserved quantities from `my_output.vtk`. The following code snippet does this, describing the total energy and x-momentum in the cell with coordinates `i=10`, `j=20`, and `k=30`:
 ```Python
 import sys
@@ -81,7 +81,7 @@ Note that Athena++'s VTK format stores vector quantities in 4D arrays, with the 
   - `filename`: string containing the path to the desired Athena++ tabular output file to be read.
   - `headings` (optional, default `None`): list of strings to name columns of output file, excluding first column (zone number).
   - `dimensions` (optional, default `1`): integer specifying if the file has 1D, 2D, or 3D data.
-- Outputs: If `headings` is `None`, a 4D numpy array containing the data from the file, excluding the first column, indexed with k, j, i, and the column number. Otherwise a dictionary whose keywords are the elements in `headings` and whose values are the corresponding 3D arrays read from the file, again in k, j, i order. Note the arrays will have all dimensions present, even for 1D or 2D data.
+- Outputs: If `headings` is `None`, a 4D numpy array containing the data from the file, excluding the first column, indexed with k, j, i, and the column number. Otherwise a dictionary whose keywords are the elements in `headings` and whose values are the corresponding 3D arrays read from the file, again in k, j, i (x3, x2, x1) order. Note the arrays will have all dimensions present, even for 1D or 2D data.
 - Example: Suppose one wants to read the 1D primitive hydrodynamics data from `my_output.tab`. The following code snippet does this, printing the values from the third column in the file:
 ```Python
 import sys
