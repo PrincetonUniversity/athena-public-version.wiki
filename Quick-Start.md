@@ -1,6 +1,8 @@
 ### Download the Code
 
-You can download the latest distrubition package from [[the Athena++ website|https://princetonuniversity.github.com/athena/]].
+You can download the latest public version on [[the Github repository|https://github.com/PrincetonUniversity/athena-public-version/]]. You can download the code from the repository using any Git client.
+
+
 
 ### Testing that the code runs
 
