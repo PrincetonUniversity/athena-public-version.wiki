@@ -93,7 +93,7 @@ User Output Variables (`user_out_var` in the code) are user-defined variables as
       return;
     }
 
-This function sets MeshBlock::nuser_out_var to be 1, and allocates a 4-dimensional `AthenaArray\<Real\> user_out_var`. Then specify an output block in your input file:
+This function sets MeshBlock::nuser_out_var to be 2, and allocates a 4-dimensional AthenaArray\<Real\> `user_out_var`. Then specify an output block in your input file:
 
     <output2>
     file_type   = hdf5
