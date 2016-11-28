@@ -102,11 +102,11 @@ We can now run the code:
 
 Even though there are 660 MeshBlocks, we are not taking any timesteps, and so the code can run on 1 core in a few seconds.
 
-There should now be two output files, `fm_torus.out1.00000.athdf` and `fm_torus.out1.00000.athdf.xdmf`. The data is in the former, while the latter is used by VisIt to read the former.
+There should now be two output files, `fm_torus.prim.00000.athdf` and `fm_torus.prim.00000.athdf.xdmf`. The data is in the former, while the latter is used by VisIt to read the former.
 
 The data can be visualized with VisIt as follows:
 
-  - Open `fm_torus.out1.00000.athdf.xdmf`
+  - Open `fm_torus.prim.00000.athdf.xdmf`
   - Click Add → Pseudocolor → rho
   - Click the right-triangle next to "Pseudocolor" to expand the list
   - Click Operators → Transforms → Transform
