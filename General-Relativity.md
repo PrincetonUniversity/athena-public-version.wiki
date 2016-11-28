@@ -97,14 +97,14 @@ In order to help robustness, various limits are available in the `<hydro>` secti
   <tr> <td><code>u_min</code></td> <td><code>pfloor</code>/(&Gamma;&#8722;1)</td> </tr>
   <tr> <td><code>u_pow</code></td> <td>0</td> </tr>
   <tr> <td><code>gamma_max</code></td> <td>1000</td> <td>ceiling on <var>&gamma;</var></td> </tr>
-  <tr> <td><code>rho_pmag_min</code></td> <td>0</td> <td>floor on <var>&rho;</var>/<var>p</var><sub>mag</sub></td> </tr>
-  <tr> <td><code>u_pmag_min</code></td> <td>0</td> <td>floor on <var>p</var><sub>gas</sub>/((&Gamma;&#8722;1)<var>p</var><sub>mag</sub>)</td> </tr>
+  <tr> <td><code>sigma_max</code></td> <td>0</td> <td>ceiling on 2<var>p</var><sub>mag</sub>/<var>&rho;</var>; only used if positive</td> </tr>
+  <tr> <td><code>beta_min</code></td> <td>0</td> <td>floor on <var>p</var><sub>gas</sub>/<var>p</var><sub>mag</sub></td> </tr>
 </table>
 
 The power-law scalings of <var>&rho;</var><sub>floor</sub> and <var>p</var><sub>gas,floor</sub> are meant to be used in spherical-like coordinates, where <var>x</var><sup>&thinsp;1</sup> is the radial coordinate.
 
 The Lorentz factor is in the normal frame: <var>&gamma;</var>&#8287;=&#8287;-<var>n</var><sub><var>&mu;</var></sub><var>u</var><sup>&thinsp;<var>&mu;</var></sup>&#8287;=&#8287;<var>&alpha;</var><var>u</var><sup>&thinsp;0</sup>&#8287;=&#8287;(1&#8287;+&#8287;<var>g</var><sub><var>i</var><var>j</var></sub><var>u&#771;</var><sup>&thinsp;<var>i</var></sup><var>u&#771;</var><sup>&thinsp;<var>j</var></sup>)<sup>1/2</sup>. If a value <var>&gamma;</var>&#8287;&gt;&#8287;<var>&gamma;</var><sub>max</sub> is found, the velocity components <var>u&#771;</var><sup>&thinsp;<var>i</var></sup> are each multiplied by ((<var>&gamma;</var><sub>max</sub><sup>2</sup>&#8722;1)/(<var>&gamma;</var><sup>&thinsp;2</sup>&#8722;1))<sup>1/2</sup> to make <var>&gamma;</var>&#8287;=&#8287;<var>&gamma;</var><sub>max</sub>.
 
-For the latter two limits (essentially limits on plasma <var>&sigma;</var> and <var>&beta;</var>), <var>&rho;</var> and <var>p</var><sub>gas</sub> are adjusted and the magnetic field is left alone in order to preserve &#8706;<sub><var>i</var></sub>&thinsp;((-<var>g</var>)<sup>1/2</sup><var>B</var><sup>&thinsp;<var>i</var></sup>)&#8287;=&#8287;0.
+For the limits on plasma <var>&sigma;</var> and <var>&beta;</var>, <var>&rho;</var> and <var>p</var><sub>gas</sub> are adjusted and the magnetic field is left alone in order to preserve &#8706;<sub><var>i</var></sub>&thinsp;((-<var>g</var>)<sup>1/2</sup><var>B</var><sup>&thinsp;<var>i</var></sup>)&#8287;=&#8287;0.
 
   [GRMHD]: http://adsabs.harvard.edu/abs/2016ApJS..225...22W
