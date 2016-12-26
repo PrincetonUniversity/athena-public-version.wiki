@@ -26,10 +26,10 @@ Currently, there are readers for HDF5, VTK, and tabular output, all tailored for
   - `fast_restrict` (optional, default `False`): Boolean indicating restriction should be accomplished via an approximate fast method. Ignored if `subsample` is `True`. If `True`, `vol_func` is ignored.
   - `vol_func` (optional, default `None`): function taking 6 numeric inputs and returning a numeric output. The inputs should be the lower and upper x1 coordinates, lower and upper x2 coordinates, and lower and upper x3 coordinates of a constant-coordinate-surface region, and the output should be the volume of the region. Used only for exact restriction; ignored if `subsample` or `fast_restrict` is `True`. If `subsample` and `fast_restrict` are `False` and `vol_func` is `None`, the appropriate volume function will be used based on the coordinates specified in the file.
   - `vol_params` (optional, default `None`): arguments to be passed into predefined volume functions, in cases where data not stored in the file is needed. Presently this only applies to Kerr-Schild coordinates, where `vol_params[0]` is expected to be the spin of the black hole (with the same units as mass). Only used if `subsample` and `fast_restrict` are `False`, `vol_func` is `None`, and the file specifies `'kerr-schild'` for its `Coordinates` attribute.
+  - `center_func_1`/`center_func_2`/`center_func_3` (optional, default `None`): functions taking 2 numeric inputs and returning a numeric output. The inputs should be the lower and upper coordinates of a cell in the appropriate direction, and the output should be the appropriate coordinate of the cell center. If `None`, the appropriate functions will be used based on the coordinates specified in the file.
 - Outputs: Dictionary with the following entries:
-  - `'x1f'`: 1D array of `nx1+1` x1-interfaces.
-  - `'x2f'`: 1D array of `nx2+1` x2-interfaces.
-  - `'x3f'`: 1D array of `nx3+1` x3-interfaces.
+  - `'x1f'`/`'x2f'`/`'x3f'`: 1D arrays of `nx1+1`/`nx2+1`/`nx3+1` x1/x2/x3-interfaces.
+  - `'x1v'`/`'x2v'`/`'x3v'`: 1D arrays of `nx1`/`nx2`/`nx3` x1/x2/x3-coordinates of cell centers.
   - 3D array for each desired quantity, with indices ordered k, j, i (x3, x2, x1). Note all data is scalar data. Dictionary keys correspond to array names as stored in the HDF5 file.
 - Notes:
   - This function requires the `h5py` module to be installed.
