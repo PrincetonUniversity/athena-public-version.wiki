@@ -54,7 +54,10 @@ Let "NBlocks" be the value of the `NumMeshBlocks` attribute. Let "nx1," "nx2," a
   - Counting is done as though entire grid is at the refinement level of the MeshBlock in question
 - `x1f`/`x2f`/`x3f`
   - (NBlocks)&times;(nx1/nx2/nx3+1) array of 32-bit floats
-  - Values of interface locations along x1/x2/x3-direction, where nx1/nx2/nx3 is the number of cells in the x1/x2/x3-direction in each MeshBlock
+  - Values of interface locations along x1/x2/x3-direction
+- `x1v`/`x2v`/`x3v`
+  - (NBlocks)&times;(nx1/nx2/nx3) array of 32-bit floats
+  - Values of cell centers along x1/x2/x3-direction
 - Cell-centered datasets
   - One for each entry in `DatasetNames`
   - Each one is an (NVars)&times;(NBlocks)&times;(nx3)&times;(nx2)&times;(nx1) array of 32-bit floats
