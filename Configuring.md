@@ -28,6 +28,9 @@ Some combinations are prohibited.  For example, the HLLD approximate Riemann sol
 
 Because mesh refinement (both static and adaptive) is fully integrated into the underlying algorithms, options are not needed to use it.
 
+Some environments have compiler commands different from the standard ones. For example, on some Cray supercomputers, the compiler command is always 'CC' no matter which compiler is selected. In this case, you can override the compiler command by configuring the code with --ccmd CC.
+
+
 ##### Example 1:
 The linear-wave propagation test on a single core without magnetic fields using the HLLC approximate Riemann solver:
 
