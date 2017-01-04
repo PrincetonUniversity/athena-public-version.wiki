@@ -17,6 +17,7 @@ The following options are available. [...] means a parameter (required), and the
 + -g : enable general relativity
 + -t : enable interface frame transformations for GR
 + --cxx [compiler] : select a C++ compiler
++ --ccmd [compiler command] : set a compiler command overriding --cxx
 + -debug : enable debug flags; override other compiler options
 + -mpi : enable MPI parallelization
 + -omp : enable OpenMP parallelization
