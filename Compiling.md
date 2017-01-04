@@ -19,9 +19,5 @@ Because Athena++ is written in standard C++11 (although we do not use most of it
 
 Athena++ uses OpenMP for shared-memory parallelization and MPI-2 for distributed-memory parallelization. Most of the latest compilers support OpenMP used in Athena++, but if you are using Clang, we recommend the latest version as the older versions did not support OpenMP. For distributed-memory parallelization, any MPI library supporting the MPI-2 standard should work, including OpenMPI, MPICH, MVAPICH, Intel, Cray, IBM, etc.
 
-
-### Modifying the Makefile
-On some machines, compilers may have different names, or may have different options. For example, on some Cray systems, 'CC' is used no matter which compiler environment is selected.  In this case, the Makefile may be edited accordingly. Note that 'Makefile' must be modified whenever the code is (re)configured, as the configuration script overwrites it.
-
 ### For best performance
-On Intel-based systems, we strongly recommend use of the Intel C++ Compiler suite (`icc`, version 15 or later) because it results in a significantly faster executable compared to other compilers. If you want to try more aggressive optimization, try adding the `-fast` option to `CXXFLAGS`.  Also, static linking (`-static`) may improve the performance of highly parallel simulations.
+On Intel-based systems, we strongly recommend use of the Intel C++ Compiler suite (`icc`, version 15 or later) because it results in a significantly faster executable compared to other compilers. If you want to try more aggressive optimization, try adding the `-fast` option to `CXXFLAGS`.  Also, static linking (`-static`) may improve the performance of highly parallel simulations. Note that 'Makefile' must be modified whenever the code is (re)configured, as the configuration script overwrites it.
