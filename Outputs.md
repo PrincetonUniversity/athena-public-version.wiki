@@ -52,7 +52,7 @@ VTK (Visualization Tool Kit) is a standard data format commonly used in numerica
 #### HDF5
 Athena++ can output files formatted according to the HDF5 (Hierarchical Data Format) standard. This format is the most suitable one for simulations with mesh refinement. It also has the advantage of working with parallel IO, meaning more than one process can write into a single file, scaling well when used with a parallel file system like GPFS.
 
-This output generates two files per output timestep: .athdf and .athdf.xdmf. The .athdf file is HDF5 and contains the data. The .athdf.xdmf (eXtensible Data Model and Format) file is an auxiliary file containing a description of the data structure stored in the .athdf file. This file is used when visualizing the results using VisIt or ParaView.
+This output generates two files per output timestep: .athdf and .athdf.xdmf. The .athdf file is HDF5 and contains the data. The .athdf.xdmf (eXtensible Data Model and Format) file is an auxiliary file containing a description of the data structure stored in the .athdf file. This file is used when visualizing the results using VisIt or ParaView. Also, [[yt|http://yt-project.org/]] supports the Athena++ HDF5 output.
 
 In order to enable this option, the HDF5 library is needed and the code must be configured with the `-hdf5` option. Also note that a parallel version of the HDF5 library is required for parallel simulations with MPI.
 
