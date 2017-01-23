@@ -5,7 +5,7 @@ The formatted table (`.tab`) format is intended for relatively small simulations
 
 VTK and HDF5 are standard formats commonly used in numerical simulations. Because VTK is non-parallel IO, it is intended for relatively small 2D and 3D simulations. You can merge the VTK files using `vis/vtk/join_vtk++.c`, but currently this code works only for simulations without mesh refinement. For massively parallel simulations and/or simulations with mesh refinement, HDF5 is strongly recommended.
 
-To visualize VTK or HDF5 files, there are some options publicly available, such as [[VisIt|https://visit.llnl.gov/]] and [[ParaView|http://www.paraview.org/]]. At this moment, [[yt|http://yt-project.org/]] probably does not work although it supports old Athena's VTK. For usage of these programs, please consult their documentation.
+To visualize VTK or HDF5 files, there are some options publicly available, such as [[VisIt|https://visit.llnl.gov/]] and [[ParaView|http://www.paraview.org/]]. [[yt|http://yt-project.org/]] also supports the Athena++ HDF5 output with some minor limitations. For usage of these programs, please consult their documentation.
 
 To read HDF5 data with VisIt or ParaView, load the corresponding `.xdmf` (eXtensible Data Model and Format) files, which tell the software how to read the `.athdf` files. All the variables are stored as scalars. For convenience, we provide typical variable expression files for VisIt in the `vis/vtk` directory. You can load these files from "Controls → Expressions".
 
