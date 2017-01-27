@@ -4,7 +4,7 @@ Like [[Static Mesh Refinement]], no configuration option is needed to enable AMR
     <mesh>
     ...
     refinement     = adaptive
-    numlevel      = 4
+    numlevel       = 4
     deref_count    = 5
 
 This means the finer levels are created up to 4 levels (= the root level + 3 finer levels).
