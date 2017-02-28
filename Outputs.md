@@ -27,7 +27,7 @@ Either a single variable or a set of variables can be specified in the variable 
 * E : total energy
 * v : gas velocities
 * m : gas momenta
-* b : (cell-centered) magnetic fields
+* bcc : (cell-centered) magnetic fields
 * uov (user_out_var) : user output variables (see below)
 
 ### Output Formats
