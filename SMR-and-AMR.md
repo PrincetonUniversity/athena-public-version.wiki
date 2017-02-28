@@ -75,7 +75,7 @@ This outputs statistics about MeshBlocks created, as well as load balance if you
     > gnuplot
     > splot "mesh_structure.dat" w l
 
-![Mesh Structure](https://github.com/PrincetonUniversity/athena/wiki/images/mesh_structure.png)
+![Mesh Structure](images/mesh_structure.png)
 
 Please note that even though there are 4<sup>3</sup> MeshBlocks in the root level and 4<sup>3</sup> MeshBlocks in the refined level, the total number of MeshBlocks is actually 120. This is because Athena++ does not solve overlapping MeshBlocks, and replaces one coarse MeshBlock with 8 (in 3D, 4 in 2D) fine MeshBlocks. This often results in a strange number (not power of 2) of MeshBlocks but you do not have to worry about it - it is not wasting computational resources, but actually is saving. You just need to assign a reasonable number of processes for parallel calculations.
 
