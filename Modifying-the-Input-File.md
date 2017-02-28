@@ -59,7 +59,7 @@ zone-cycles/cpu_second = 5.49511000000000e+05
 ```
 3\. Visualize the result and compare it with the previous simulation.
 
-![Orszag-Tang Comparison](https://github.com/PrincetonUniversity/athena/wiki/images/otvis8.png)
+![Orszag-Tang Comparison](images/otvis8.png)
 
 ### Adding New Outputs
 Suppose you would like to output the data in the 2D Orszag-Tang vortex test not only in primitive variables but also in conservative variables. You need to add a new `<output>` block in the input file. Use the following steps.

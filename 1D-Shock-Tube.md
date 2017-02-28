@@ -98,7 +98,7 @@ Any plotting software you like can be used. Here is an example of plotting the d
 > gnuplot
 gnuplot> plot "Sod.block0.out1.00025.tab" using 2:3 with lines
 ```
-![Sod Test Result](https://github.com/PrincetonUniversity/athena/wiki/images/sod.png)
+![Sod Test Result](images/sod.png)
 
 Try plotting other variables (other columns in the .tab file; see the header), and variables at other times (other .tab files). You can also try making a movie by reading all the .tab files and making plots using the data in each file. Compare the results with the analytic solution.
 
@@ -145,7 +145,7 @@ Your Athena++ distribution has now been configured with the following options:
 > gnuplot
 gnuplot> plot "Brio-Wu.block0.out1.00040.tab" using 2:3 with lines
 ```
-![Brio-Wu Test Result](https://github.com/PrincetonUniversity/athena/wiki/images/bw.png)
+![Brio-Wu Test Result](images/bw.png)
 
 ### Try Other Configurations
 To familiarize yourself with Athena++, play with it for a while. Here are some suggestions:

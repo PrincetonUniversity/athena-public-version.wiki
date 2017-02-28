@@ -24,7 +24,7 @@ level = 2
 Here `x?min` and `x?max` set the region covered by this resolution, and `level` specifies the required resolution. The root level is 0, and level n means it is 2<sup>n</sup> times finer than the root grid. There is no need to specify all the refinement regions. The code automatically calculate the minimal set of MeshBlocks required to cover the requested regions, so that MeshBlocks contact with other MeshBlocks on the same level or one level different. Also, it automatically takes care of periodic boundaries. Therefore, a user only needs to specify the regions where refinement is desired. Note that static mesh refinement can be used with any coordinate system, though spherical-like coordinates may require [[special consideration at the poles|Boundary-Conditions#polar-boundary-conditions]].
 
 Here is a visual example of Static Mesh Refinement in Athena++.
-![Blast Wave Visualization](https://github.com/PrincetonUniversity/athena/wiki/images/smr.png)
+![Blast Wave Visualization](images/smr.png)
 The red region indicates where you want to refine, and each square represents a MeshBlock. The left panel shows the root grid, the center is one level refined, and the right is one more level refined. As you see, the code automatically creates additional MeshBlocks so that only one level difference is allowed between contacting MeshBlocks.
 
 Do not forget to set the `<meshblock>` size (see [[Using MPI and OpenMP]]), otherwise the MeshBlock size is the same as the whole root grid. For better flexibility (i.e., higher adaptivity, more efficient grid generation) smaller MeshBlocks are better, but there is trade-off between performance and flexibility. We recommend at least 16<sup>3</sup> cells per MeshBlock.

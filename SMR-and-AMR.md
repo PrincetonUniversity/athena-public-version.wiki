@@ -83,13 +83,13 @@ If the grid structure looks as expected, you can run it and visualize the data a
 
 You can visualize the mesh structure using the "Mesh" plot on VisIt. However this plot can be too crowded because it draws all the cells. The "IndexSelect" operator is useful for extracting the borders between MeshBlocks.
 
-![IndexSelect1](https://github.com/PrincetonUniversity/athena/wiki/images/indexselect1.png)
+![IndexSelect1](images/indexselect1.png)
 
 You can extract borders (surfaces) of MeshBlocks by setting Incr I = nx1, J = nx2, and K = nx3.
 
-![IndexSelect2](https://github.com/PrincetonUniversity/athena/wiki/images/indexselect2.png)
+![IndexSelect2](images/indexselect2.png)
 
-![Blast Wave with SMR](https://github.com/PrincetonUniversity/athena/wiki/images/smrblast.png)
+![Blast Wave with SMR](images/smrblast.png)
 
 ### Adaptive Mesh Refinement
 
@@ -185,7 +185,7 @@ While the simulation is running, AMR will create and destroy finer MeshBlocks ac
 
 The visualization can be done in the same way as the SMR case using VisIt. However, perhaps because of the XDMF reader of VisIt, there will be some trouble when you seek with the time bar. When the number of MeshBlocks increases between the time steps, VisIt simply visualizes as many MeshBlocks as in the previous time step. In this case, simply click the "ReOpen" button to reload the XDMF file. When the number of MeshBlocks decreases, VisIt will crash but do not panic. Again, click the "ReOpen" button, and then the "Draw" button to recover the failed plots. We are looking for better ways of visualization.
 
-![Blast Wave with AMR](https://github.com/PrincetonUniversity/athena/wiki/images/amrblast.png)
+![Blast Wave with AMR](images/amrblast.png)
 
 ---
 

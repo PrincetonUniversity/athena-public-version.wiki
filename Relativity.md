@@ -27,7 +27,7 @@ As with the [[Newtonian shock tube example|1D Shock Tube]], this input file will
     python> plt.legend()
     python> plt.show()
 
-![SR shock tube](https://github.com/PrincetonUniversity/athena/wiki/images/sr_shock.png)
+![SR shock tube](images/sr_shock.png)
 
 For more details, consult the full User Guide entry on [[Special Relativity]].
 
@@ -122,10 +122,10 @@ The data can be visualized with VisIt as follows:
 
 This should result in the following top-down view of the equatorial plane:
 
-![Top-down view of GR torus](https://github.com/PrincetonUniversity/athena/wiki/images/gr_torus_top.png)
+![Top-down view of GR torus](images/gr_torus_top.png)
 
 In order to see a side-on view, go to "Controls → View" and set the View normal to "0 -1 0" and the Up Vector to "0 0 1". Click "Apply" and the new image should be as shown:
 
-![Side-on view of GR torus](https://github.com/PrincetonUniversity/athena/wiki/images/gr_torus_side.png)
+![Side-on view of GR torus](images/gr_torus_side.png)
 
 For more details, consult the full User Guide entry on [[General Relativity]].

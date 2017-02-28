@@ -16,21 +16,21 @@ This problem is a part of the Athena++ test suite. It produces a spherical blast
 ### Analysis
 Again we demonstrate how to visualize the data using VisIt. As in the previous examples, open the VTK files and select the Pseudocolor plot of pressure. Since VisIt interprets the data as Cartesian by default, we need to convert the coordinates. This can be done using the Transform operator.
 
-![Transform Operator](https://github.com/PrincetonUniversity/athena/wiki/images/transform.png)
+![Transform Operator](images/transform.png)
 
 Click the triangle on the left of the Pseudocolor plot to open the operator list, and double click the "Transform" operator. Then move to the "Coordinate" tab, and select "Spherical" Input coordinates and "Cartesian" Output coordinates. Click "Apply", close the dialog window, and click the "Draw" button. You will see the data set, which looks like (a part of) a sphere.
 
-![Transform Operator Dialogue](https://github.com/PrincetonUniversity/athena/wiki/images/transform2.png)
+![Transform Operator Dialogue](images/transform2.png)
 
 Next, add the ThreeSlice operator. By double clicking the operator from the list, you can change the position of each slicing plane. Do not forget to click the "Apply" button after changing the parameters. Then click the "Draw" button on the main window.
 
-![ThreeSlice Operator](https://github.com/PrincetonUniversity/athena/wiki/images/transform3.png)
+![ThreeSlice Operator](images/transform3.png)
 
-![ThreeSlice Operator Dialogue](https://github.com/PrincetonUniversity/athena/wiki/images/transform4.png)
+![ThreeSlice Operator Dialogue](images/transform4.png)
 
 Finally you get the three dimensional sliced images of the blast wave. You can see the time evolution by using the "Time" bar. Also you can rotate the object by dragging or magnify it with the wheel (or you can use tools in the visualization window).
 
-![Spherical Blast Wave Visualization](https://github.com/PrincetonUniversity/athena/wiki/images/transform5.png)
+![Spherical Blast Wave Visualization](images/transform5.png)
 
 ---
 

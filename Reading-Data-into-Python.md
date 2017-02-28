@@ -91,5 +91,5 @@ data = athena_read.tab('my_output.tab', ['x', 'rho', 'pgas', 'v1', 'v2', 'v3'])
 print(data['rho'][0,0,:])
 ```
 
-  [1]: https://github.com/PrincetonUniversity/athena/blob/master/vis/python/athena_read.py
-  [2]: https://github.com/PrincetonUniversity/athena/blob/master/vis/vtk/join_vtk%2B%2B.c
+  [1]: https://github.com/PrincetonUniversity/athena-public-version/blob/master/vis/python/athena_read.py
+  [2]: https://github.com/PrincetonUniversity/athena-public-version/blob/master/vis/vtk/join_vtk%2B%2B.c
