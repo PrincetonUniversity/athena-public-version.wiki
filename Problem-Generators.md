@@ -30,6 +30,7 @@ This function is called at the beginning of a simulation (both the first run and
 * Source terms (see below)
 * Time step (see below)
 * Mesh refinement criteria (see [[Adaptive Mesh Refinement]])
+* User-defined general relativity coordinates (see [[Arbitrary Coordinates]])
 
 Also, the user-defined data field in the Mesh class can be declared and allocated in this function. This feature enables users to store data that are automatically saved and loaded when the code is restarted. See below for details.
 
