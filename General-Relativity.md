@@ -50,15 +50,16 @@ Coordinate systems for GR are entirely distinct from those used in SR or Newtoni
 * `minkowski` (<var>t</var>,<var>x</var>,<var>y</var>,<var>z</var>): <var>ds</var><sup>&thinsp;2</sup>&#8287;=&#8287;-d<var>t</var><sup>&thinsp;2</sup>&#8287;+&#8287;d<var>x</var><sup>&thinsp;2</sup>&#8287;+&#8287;d<var>y</var><sup>&thinsp;2</sup>&#8287;+&#8287;d<var>z</var><sup>&thinsp;2</sup>;
 * `schwarzschild` (<var>t</var>,<var>r</var>,<var>&theta;</var>,<var>&#981;</var>): <var>ds</var><sup>&thinsp;2</sup>&#8287;=&#8287;-(1&#8722;2<var>M</var>/<var>r</var>)d<var>t</var><sup>&thinsp;2</sup>&#8287;+&#8287;(1&#8722;2<var>M</var>/<var>r</var>)<sup>-1</sup>d<var>r</var><sup>&thinsp;2</sup>&#8287;+&#8287;<var>r</var><sup>&thinsp;2</sup>d<var>&theta;</var><sup>&thinsp;2</sup>&#8287;+&#8287;<var>r</var><sup>&thinsp;2</sup>sin<sup>2</sup>(<var>&theta;</var>)d<var>&#981;</var><sup>&thinsp;2</sup>;
 * `kerr-schild` (<var>t</var>,<var>r</var>,<var>&theta;</var>,<var>&#981;</var>): <var>ds</var><sup>&thinsp;2</sup>&#8287;=&#8287;<var>g</var><sub><var>&mu;</var><var>&nu;</var></sub>d<var>x</var><sup>&thinsp;<var>&mu;</var></sup>d<var>x</var><sup>&thinsp;<var>&nu;</var></sup>, with:
-  * &Sigma;&#8287;=&#8287;<var>r</var><sup>&thinsp;2</sup>&#8287;+&#8287;<var>a</var><sup>&thinsp;2</sup>cos<sup>2</sup>(<var>&theta;</var>)
+  * &Sigma;&#8287;=&#8287;<var>r</var><sup>&thinsp;2</sup>&#8287;+&#8287;<var>a</var><sup>&thinsp;2</sup>cos<sup>2</sup>(<var>&theta;</var>),
   * <var>g</var><sub>00</sub>&#8287;=&#8287;-(1&#8722;2<var>M</var><var>r</var>/&Sigma;),
   * <var>g</var><sub>01</sub>&#8287;=&#8287;2<var>M</var><var>r</var>/&Sigma;,
   * <var>g</var><sub>03</sub>&#8287;=&#8287;-(2<var>M</var><var>a</var><var>r</var>/&Sigma;)sin<sup>2</sup>(<var>&theta;</var>),
-  * <var>g</var><sub>11</sub>&#8287;=&#8287;1&#8287;+&#8287;2<var>M</var><var>r</var>/&Sigma;
+  * <var>g</var><sub>11</sub>&#8287;=&#8287;1&#8287;+&#8287;2<var>M</var><var>r</var>/&Sigma;,
   * <var>g</var><sub>13</sub>&#8287;=&#8287;-(1&#8287;+&#8287;2<var>M</var><var>r</var>/&Sigma;)<var>a</var>&thinsp;sin<sup>2</sup>(<var>&theta;</var>),
-  * <var>g</var><sub>22</sub>&#8287;=&#8287;&Sigma;
+  * <var>g</var><sub>22</sub>&#8287;=&#8287;&Sigma;,
   * <var>g</var><sub>33</sub>&#8287;=&#8287;(<var>r</var><sup>&thinsp;2</sup>&#8287;+&#8287;<var>a</var><sup>&thinsp;2</sup>&#8287;+&#8287;(2<var>M</var><var>a</var><sup>&thinsp;2</sup><var>r</var>/&Sigma;)sin<sup>2</sup>(<var>&theta;</var>))sin<sup>2</sup>(<var>&theta;</var>),
-  * <var>g</var><sub>02</sub>&#8287;=&#8287;<var>g</var><sub>12</sub>&#8287;=&#8287;<var>g</var><sub>23</sub>&#8287;=&#8287;0.
+  * <var>g</var><sub>02</sub>&#8287;=&#8287;<var>g</var><sub>12</sub>&#8287;=&#8287;<var>g</var><sub>23</sub>&#8287;=&#8287;0;
+* `gr_user`: [[user-defined coordinates|Arbitrary Coordinates]].
 
 Kerr-Schild coordinates are a standard choice for black holes, since they are horizon penetrating.
 
