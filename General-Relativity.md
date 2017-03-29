@@ -93,15 +93,15 @@ In order to help robustness, various limits are available in the `<hydro>` secti
   <tr> <td><code>dfloor</code></td> <td>&asymp;10<sup>-35</sup></td> <td rowspan="3"><var>&rho;</var><sub>floor</sub>&#8287;=&#8287;max(<code>dfloor</code>,&#8287;<code>rho_min</code>&#8287;&times;&#8287;(<var>x</var><sup>&thinsp;1</sup>)<sup><code>rho_pow</code></sup>)</td> </tr>
   <tr> <td><code>rho_min</code></td> <td><code>dfloor</code></td> </tr>
   <tr> <td><code>rho_pow</code></td> <td>0</td> </tr>
-  <tr> <td><code>pfloor</code></td> <td>&asymp;10<sup>-35</sup></td> <td rowspan="3"><var>p</var><sub>gas,floor</sub>&#8287;=&#8287;max(<code>pfloor</code>,&#8287;(&Gamma;&#8722;1)<code>u_min</code>&#8287;&times;&#8287;(<var>x</var><sup>&thinsp;1</sup>)<sup><code>u_pow</code></sup>)</td> </tr>
-  <tr> <td><code>u_min</code></td> <td><code>pfloor</code>/(&Gamma;&#8722;1)</td> </tr>
-  <tr> <td><code>u_pow</code></td> <td>0</td> </tr>
+  <tr> <td><code>pfloor</code></td> <td>&asymp;10<sup>-35</sup></td> <td rowspan="3"><var>p</var><sub>gas,floor</sub>&#8287;=&#8287;max(<code>pfloor</code>,&#8287;<code>pgas_min</code>&#8287;&times;&#8287;(<var>x</var><sup>&thinsp;1</sup>)<sup><code>pgas_pow</code></sup>)</td> </tr>
+  <tr> <td><code>pgas_min</code></td> <td><code>pfloor</code></td> </tr>
+  <tr> <td><code>pgas_pow</code></td> <td>0</td> </tr>
   <tr> <td><code>gamma_max</code></td> <td>1000</td> <td>ceiling on <var>&gamma;</var></td> </tr>
   <tr> <td><code>sigma_max</code></td> <td>0</td> <td>ceiling on 2<var>p</var><sub>mag</sub>/<var>&rho;</var>; only used if positive</td> </tr>
-  <tr> <td><code>beta_min</code></td> <td>0</td> <td>floor on <var>p</var><sub>gas</sub>/<var>p</var><sub>mag</sub></td> </tr>
+  <tr> <td><code>beta_min</code></td> <td>0</td> <td>floor on <var>p</var><sub>gas</sub>/<var>p</var><sub>mag</sub>; only used if positive</td> </tr>
 </table>
 
-The power-law scalings of <var>&rho;</var><sub>floor</sub> and <var>p</var><sub>gas,floor</sub> are meant to be used in spherical-like coordinates, where <var>x</var><sup>&thinsp;1</sup> is the radial coordinate.
+The power-law scalings of <var>&rho;</var><sub>floor</sub> and <var>p</var><sub>gas,floor</sub> are meant to be used in spherical-like coordinates, where <var>x</var><sup>&thinsp;1</sup> is the radial coordinate. These scaling components of the floors are ignored if the exponents are 0.
 
 The Lorentz factor is in the normal frame: <var>&gamma;</var>&#8287;=&#8287;-<var>n</var><sub><var>&mu;</var></sub><var>u</var><sup>&thinsp;<var>&mu;</var></sup>&#8287;=&#8287;<var>&alpha;</var><var>u</var><sup>&thinsp;0</sup>&#8287;=&#8287;(1&#8287;+&#8287;<var>g</var><sub><var>i</var><var>j</var></sub><var>u&#771;</var><sup>&thinsp;<var>i</var></sup><var>u&#771;</var><sup>&thinsp;<var>j</var></sup>)<sup>1/2</sup>. If a value <var>&gamma;</var>&#8287;&gt;&#8287;<var>&gamma;</var><sub>max</sub> is found, the velocity components <var>u&#771;</var><sup>&thinsp;<var>i</var></sup> are each multiplied by ((<var>&gamma;</var><sub>max</sub><sup>2</sup>&#8722;1)/(<var>&gamma;</var><sup>&thinsp;2</sup>&#8722;1))<sup>1/2</sup> to make <var>&gamma;</var>&#8287;=&#8287;<var>&gamma;</var><sub>max</sub>.
 
