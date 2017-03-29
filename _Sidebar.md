@@ -25,6 +25,7 @@
 * [[Adaptive Mesh Refinement]]
 * [[Special Relativity]]
 * [[General Relativity]]
+  * [[Arbitrary Coordinates]]
 
 **Programmer Guide**
 
