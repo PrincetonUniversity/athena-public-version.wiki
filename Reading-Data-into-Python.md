@@ -15,13 +15,14 @@ import athena_read
 
 Currently, there are readers for HDF5, VTK, and tabular output, all tailored for Athena++. These read a single file at a time, so if for instance you have many VTK files you can either read them one at a time or join them into a single file using the [join script][2]. The HDF5 reader supports files produced with mesh refinement, while the others require that all data be at the same level of refinement. The function specifications are below.
 
-##### `athdf(filename, data=None, quantities=None, level=0, subsample=False, fast_restrict=False, vol_func=None, vol_params=None)`
+##### `athdf(filename, ...)`
 
 - Inputs:
   - `filename`: string containing the path to the desired Athena++ HDF5 output file to be read.
   - `data` (optional, default `None`): dictionary similar in structure to output, containing arrays of the correct size to be overwritten by the read-in data. Values will only be written corresponding to existing keys, overriding `quantities` argument. If `None`, a new dictionary is created.
-  - `quantities` (optional, default `None`): list of strings naming desired quantities to be read. The interface locations `x1f`, `x2f`, and `x3f` will be read automatically and need not be given explicitly. Overridden by keys present in `data` argument.
-  - `level` (optional, default `0`): nonnegative integer specifying refinement level relative to root grid (defined to be 0) to which data should be cast. All data must be cast to the same level. See notes for how this is accomplished.
+  - `quantities` (optional, default `None`): list of strings naming desired quantities to be read. The interface locations `x1f`, `x2f`, and `x3f` will be read automatically and need not be given explicitly. Similarly the cell centers `x1v`, `x2v`, and `x3v` will be calculated automatically. Overridden by keys present in `data` argument if given.
+  - `dtype` (optional, default `np.float32`): data type for cell data (excludes coordinate arrays). The default is designed to match the type written to the HDF5 file by Athena++. Overridden if `data` argument given.
+  - `level` (optional, default `None`): nonnegative integer specifying refinement level relative to root grid (defined to be 0) to which data should be cast. All data must be cast to the same level. See notes for how this is accomplished. If `None`, the maximum refinement level present in the file is used.
   - `subsample` (optional, default `False`): Boolean indicating restriction should be accomplished via subsampling (defined in notes). If `True`, `fast_restrict` and `vol_func` are ignored.
   - `fast_restrict` (optional, default `False`): Boolean indicating restriction should be accomplished via an approximate fast method. Ignored if `subsample` is `True`. If `True`, `vol_func` is ignored.
   - `vol_func` (optional, default `None`): function taking 6 numeric inputs and returning a numeric output. The inputs should be the lower and upper x1 coordinates, lower and upper x2 coordinates, and lower and upper x3 coordinates of a constant-coordinate-surface region, and the output should be the volume of the region. Used only for exact restriction; ignored if `subsample` or `fast_restrict` is `True`. If `subsample` and `fast_restrict` are `False` and `vol_func` is `None`, the appropriate volume function will be used based on the coordinates specified in the file.
