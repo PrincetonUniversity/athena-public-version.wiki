@@ -29,7 +29,7 @@ More generally, any kind of mesh spacing can be used through the user-defined me
 
 And then enroll it in Mesh::InitUserMeshData:
 
-    EnrollUserMeshGenerator(x2dir, MyMeshSpacingX2);
+    EnrollUserMeshGenerator(X2DIR, MyMeshSpacingX2);
 
 The MeshGenerator function must be a monotonic, 1:1 map function from [0:1] to [rs.x?min:rs.x?max], which returns a coordinate location between rs.x?min:rs.x?max for given x = i/Nx (the logical location of the cell).
 
