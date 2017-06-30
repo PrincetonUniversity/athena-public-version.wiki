@@ -4,7 +4,7 @@ Regression tests are comparisons of code output to accepted solutions. They are 
 
 This guide will describe how to use regression tests, as well as how to write new ones. See also the [condensed presentation][1].
 
-All regression testing is confined to `athena/test/regression/`; running these tests should have no effect outside this directory.
+All regression testing is confined to `athena/tst/regression/`; running these tests should have no effect outside this directory.
 
 The regression tests for Athena++ are written in Python. They should be compatible with any Python 2.7 distribution. If they break in *later* versions of Python, please file a bug report and we can try to fix any incompatibilities.
 
@@ -12,7 +12,7 @@ The regression tests for Athena++ are written in Python. They should be compatib
 
 From the top-level `athena/` directory go to the regression test directory:
 ```ShellSession
-cd test/regression
+cd tst/regression
 ```
 To run all test scripts that have been written, simply call
 ```ShellSession
@@ -34,7 +34,7 @@ python run_tests.py gr/mhd_shocks_hlld
 
 # Writing new tests
 
-This section is written from the perspective of the `athena/test/regression/` directory.
+This section is written from the perspective of the `athena/tst/regression/` directory.
 
 ## Test locations
 
@@ -86,7 +86,7 @@ The file `scripts/utils/athena.py` defines Python routines for configuring, comp
 
 - Inputs: (none)
 - Outputs: (none)
-- Example: Simply call `make()` and the code will be compiled into `obj/` and linked into `bin/`. Note these are the subdirectories of `athena/test/regression/`, not those of the same names in `athena/`.
+- Example: Simply call `make()` and the code will be compiled into `obj/` and linked into `bin/`. Note these are the subdirectories of `athena/tst/regression/`, not those of the same names in `athena/`.
 
 ##### `run(input_filename, arguments)`
 
