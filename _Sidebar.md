@@ -30,4 +30,5 @@
 **Programmer Guide**
 
 * [[Style Guide]]
+* [[Code Structure]]
 * [[Regression Testing]]
