@@ -13,7 +13,7 @@ import athena_read
 
 ### Available functions
 
-Currently, there are readers for HDF5, VTK, and tabular output, all tailored for Athena++. These read a single file at a time, so if for instance you have many VTK files you can either read them one at a time or join them into a single file using the [join script][2]. The HDF5 reader supports files produced with mesh refinement, while the others require that all data be at the same level of refinement. The function specifications are below.
+Currently, there are readers for HDF5, VTK, tabular, and history output, all tailored for Athena++. These read a single file at a time, so if for instance you have many VTK files you can either read them one at a time or join them into a single file using the [join script][2]. The HDF5 reader supports files produced with mesh refinement. The function specifications are below.
 
 ##### `athdf(filename, ...)`
 
@@ -44,12 +44,12 @@ Currently, there are readers for HDF5, VTK, and tabular output, all tailored for
 - Example: Suppose one wants to read the conserved quantities from `my_output.athdf`. The following code snippet does this, describing the total energy and x-momentum in the cell with coordinates `i=10`, `j=20`, and `k=30`.
 ```Python
 import sys
-sys.path.insert(0, '<path/to/>python')
+sys.path.insert(0, '<path/to/>athena/vis/python')
 import athena_read
 data = athena_read.athdf('my_output.athdf')
-print('x-bounds: {0} to {1}'.format(data['x1f'][10],data['x1f'][11]))
-print('y-bounds: {0} to {1}'.format(data['x2f'][20],data['x2f'][21]))
-print('z-bounds: {0} to {1}'.format(data['x3f'][30],data['x3f'][31]))
+print('x-bounds: {0} to {1}'.format(data['x1f'][10], data['x1f'][11]))
+print('y-bounds: {0} to {1}'.format(data['x2f'][20], data['x2f'][21]))
+print('z-bounds: {0} to {1}'.format(data['x3f'][30], data['x3f'][31]))
 print('total energy: {0}'.format(data['Etot'][30,20,10]))
 print('x-momentum: {0}'.format(data['mom1'][30,20,10]))
 ```
@@ -67,31 +67,48 @@ Note that Athena++'s HDF5 format stores even vector quantities as separate scala
 - Example: Suppose one wants to read the conserved quantities from `my_output.vtk`. The following code snippet does this, describing the total energy and x-momentum in the cell with coordinates `i=10`, `j=20`, and `k=30`:
 ```Python
 import sys
-sys.path.insert(0, '<path/to/>python')
+sys.path.insert(0, '<path/to/>athena/vis/python')
 import athena_read
 x,y,z,data = athena_read.vtk('my_output.vtk')
-print('x-bounds: {0} to {1}'.format(x[10],x[11]))
-print('y-bounds: {0} to {1}'.format(y[20],y[21]))
-print('z-bounds: {0} to {1}'.format(z[30],z[31]))
+print('x-bounds: {0} to {1}'.format(x[10], x[11]))
+print('y-bounds: {0} to {1}'.format(y[20], y[21]))
+print('z-bounds: {0} to {1}'.format(z[30], z[31]))
 print('total energy: {0}'.format(data['Etot'][30,20,10]))
 print('x-momentum: {0}'.format(data['mom'][30,20,10,0]))
 ```
 Note that Athena++'s VTK format stores vector quantities in 4D arrays, with the last index corresponding to the vector component.
 
-##### `tab(filename, headings=None, dimensions=1)`
+##### `tab(filename, raw=False, dimensions=None)`
 
 - Inputs:
   - `filename`: string containing the path to the desired Athena++ tabular output file to be read.
-  - `headings` (optional, default `None`): list of strings to name columns of output file, excluding first column (zone number).
-  - `dimensions` (optional, default `1`): integer specifying if the file has 1D, 2D, or 3D data.
-- Outputs: If `headings` is `None`, a 4D numpy array containing the data from the file, excluding the first column, indexed with k, j, i, and the column number. Otherwise a dictionary whose keywords are the elements in `headings` and whose values are the corresponding 3D arrays read from the file, again in k, j, i (x3, x2, x1) order. Note the arrays will have all dimensions present, even for 1D or 2D data.
+  - `raw` (optional, default `False`): flag indicating any metadata and header data should be ignored, returning an appropriately shaped array containing all floating point cell data. Must specify `dimensions` in this case.
+  - `dimensions` (optional, default `None`): integer specifying if the file has 1D, 2D, or 3D data. Only used if `raw` flag is `True`.
+- Outputs: If `raw` is `True`, a 2D/3D/4D numpy array containing the data from the file, excluding the cell index columns, indexed with column number, k (if data is 3D), j (if data is 2D or 3D), and i. Otherwise a dictionary whose keywords are the headers found in the file and whose values are the corresponding 1D/2D/3D arrays read from the file, again in k, j, i (x3, x2, x1) order. In this latter case, the dictionary will also include entries for the file `time`, `cycle`, and `variables` metadata.
 - Example: Suppose one wants to read the 1D primitive hydrodynamics data from `my_output.tab`. The following code snippet does this, printing the values from the third column in the file:
 ```Python
 import sys
-sys.path.insert(0, '<path/to/>python')
+sys.path.insert(0, '<path/to/>athena/vis/python')
 import athena_read
-data = athena_read.tab('my_output.tab', ['x', 'rho', 'pgas', 'v1', 'v2', 'v3'])
-print(data['rho'][0,0,:])
+data = athena_read.tab('my_output.tab')
+data_raw = athena_read.tab('my_output.tab', raw=True, dimensions=1)
+print(data['rho'])
+print(data_raw[1,:])
+```
+
+##### `hst(filename, raw=False)`
+
+- Inputs:
+  - `filename`: string containing the path to the desired Athena++ history output file to be read.
+  - `raw` (optional, default `False`): flag indicating all data should be returned, even if the times are not monotonically increasing (as for instance might happen after a restart). If `False`, any time a simulation time is found that is less than or equal to the previous time, all previous data with times less than or equal to this time is ignored.
+- Outputs: A dictionary whose keys are the column headings in the file and whose values are the corresponding 1D arrays of numbers.
+- Example: Suppose one wants to report the total conserved mass four history time intervals after the start of the simulation. This might be done as:
+```Python
+import sys
+sys.path.insert(0, '<path/to/>athena/vis/python')
+import athena_read
+data = athena_read.hst('my_output.hst')
+print('mass at time {0}: {1}'.format(data['time'][4], data['mass'][4]))
 ```
 
   [1]: https://github.com/PrincetonUniversity/athena-public-version/blob/master/vis/python/athena_read.py
