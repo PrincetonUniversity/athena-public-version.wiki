@@ -34,6 +34,7 @@ Currently, there are readers for HDF5, VTK, tabular, and history output, all tai
   - `'x1f'`/`'x2f'`/`'x3f'`: 1D arrays of `nx1+1`/`nx2+1`/`nx3+1` x1/x2/x3-interfaces.
   - `'x1v'`/`'x2v'`/`'x3v'`: 1D arrays of `nx1`/`nx2`/`nx3` x1/x2/x3-coordinates of cell centers.
   - 3D array for each desired quantity, with indices ordered k, j, i (x3, x2, x1). Note all data is scalar data. Dictionary keys correspond to array names as stored in the HDF5 file.
+  - Each file-level attribute. For example, the key `'Time'` will correspond to a float containing the simulation time, and the key `'VariableNames'` will correspond to an array of strings.
 - Notes:
   - This function requires the `h5py` module to be installed.
   - Where coarse data needs to be prolongated to a finer output refinement level, values in coarse cells are copied to every fine cell overlapping in volume.
