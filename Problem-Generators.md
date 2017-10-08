@@ -20,6 +20,7 @@ The following interfaces (and any functions you need) can be defined in a proble
 * void MeshBlock::InitUserMeshBlockData(ParameterInput *pin)
 * void MeshBlock::ProblemGenerator(ParameterInput \*pin)
 * void MeshBlock::UserWorkInLoop(void)
+* void MeshBlock::UserWorkBeforeOutput(Parameter Input \*pin)
 
 These functions are optional (although in practice ProblemGenerator must be always defined). When these functions are not defined, default ones that do nothing are used.
 
@@ -49,6 +50,9 @@ For details, see the Programmer Guide and sample files in the `src/pgen` directo
 
 #### MeshBlock::UserWorkInLoop
 This function is called at the end of every timestep (note: it is not called at the half timestep). A user can do analysis in this function. This is intended only for analysis, and not for manipulating the data. In such a case, one should use a user-defined source term function and/or the boundary conditions.
+
+#### MeshBlock::UserWorkBeforeOutput
+This function is called at the end of a time step only when output files (except history output) are about to be generated. This function is dedicated for calculating the user-defined output variables (see [Outputs]). 
 
 ### Reading Parameters from the Input File
 Users can read parameters from the input file in Mesh::InitUserMeshData(ParameterInput \*pin) and MeshBlock::ProblemGenerator(ParameterInput \*pin). For this purpose, the following functions are provided:
