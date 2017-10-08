@@ -100,9 +100,9 @@ This function sets MeshBlock::nuser_out_var to be 2, and allocates a 4-dimension
     dt          = 0.1
     variable    = uov  # (or user_out_var)
 
-Store the data you want to output in the MeshBlock::UserWorkInLoop function in your problem generator file. For example, in order to save the gas temperature and plasma beta:
+Store the data you want to output in the MeshBlock::UserWorkBeforeOutput function in your problem generator file (note: formerly UserWorkInLoop was used for this purpose, but now this new dedicated interface is provided because calculation of uov can be expensive). For example, in order to calulate and save the gas temperature and plasma beta:
 
-    void MeshBlock::UserWorkInLoop(void)
+    void MeshBlock::UserWorkBeforeOutput(ParameterInput *pin)
     {
       for(int k=ks; k<=ke; k++) {
         for(int j=js; j<=je; j++) {
@@ -118,6 +118,8 @@ Store the data you want to output in the MeshBlock::UserWorkInLoop function in y
     }
 
 Note that if you want to output the data in the boundary ghost cells, the loop limits should be from `ie-NGHOST` to `ie+NGHOST`, etc. The `user_out_var` array will be automatically destroyed at the end of the simulation, so you do not have to delete it.
+
+Also, this function is called before output, except the history output because the history output is intended for more frequent and quick analysis. To add user-defined variables in the history file, please see the next section.
 
 ### User-Defined History Output
 Users can add any variable in the history output. First, define a function to calculate a sum of user-defined variables within a MeshBlock. The history output automatically calculates a global sum using this function. The example below calculates divergence of magnetic fields (note: Athena++'s constrained transport scheme should conserve &nabla;&#8901;**B** = 0 to machine precision as long as the code and the initial condition are correct).
