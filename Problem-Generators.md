@@ -52,7 +52,7 @@ For details, see the Programmer Guide and sample files in the `src/pgen` directo
 This function is called at the end of every timestep (note: it is not called at the half timestep). A user can do analysis in this function. This is intended only for analysis, and not for manipulating the data. In such a case, one should use a user-defined source term function and/or the boundary conditions.
 
 #### MeshBlock::UserWorkBeforeOutput
-This function is called at the end of a time step only when output files (except history output) are about to be generated. This function is dedicated for calculating the user-defined output variables (see [Outputs]). 
+This function is called at the end of a time step only when output files (except history output) are about to be generated. This function is dedicated for calculating the user-defined output variables (see [[Outputs]]). 
 
 ### Reading Parameters from the Input File
 Users can read parameters from the input file in Mesh::InitUserMeshData(ParameterInput \*pin) and MeshBlock::ProblemGenerator(ParameterInput \*pin). For this purpose, the following functions are provided:
