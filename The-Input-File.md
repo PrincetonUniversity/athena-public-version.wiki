@@ -33,6 +33,8 @@ White space after the parameter name, after the `=`, and before the `#` characte
   * cfl_number (mandatory) : the Courant, Friedrichs, & Lewy (CFL) Number
   * nlim (mandatory) : time step limit (-1 = infinity)
   * tlim (mandatory) : time limit in computing time
+  * xorder (optional) : order of spatial reconstruction method
+  * ncycle_out (optional) : output interval (in cycles) for stdout summary info. (0 suppresses all except final cycle)
 * \<mesh\> (mandatory) : grid configuration
   * nx1,nx2,nx3 (mandatory) : the number of cells in the x1,x2,x3 directions (nx3=1 means 2D, nx2=1 does 1D)
   * x1min,x1max, etc. (mandatory) : positions of the minimum and maximum surfaces (i.e., the box size)
