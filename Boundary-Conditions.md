@@ -25,7 +25,7 @@ While Athena++ supports having a reflecting wall or even outflow conditions alon
 * The azimuthal angle must extend from 0 to 2π (6.283185307179586), and it must have both inner and outer boundaries be periodic, if any polar boundary is used.
 * There must be an even number of cells in the azimuthal direction.
 * The number of MeshBlocks in the azimuthal direction must be either 1 or an even number.
-* All MeshBlocks touching a given pole, no matter at what radius, must be at the same level of refinement.
+* All MeshBlocks surrounding a given pole at the same radius must be at the same level of refinement.
 
 The last condition is not currently checked by the code. Polar boundaries work with [[static mesh refinement]], but the user must make sure the refinement scheme does not violate the same-level requirement. Currently [[adaptive mesh refinement]] does not protect against the grid evolving to an invalid refinement state.
 
