@@ -113,5 +113,23 @@ data = athena_read.hst('my_output.hst')
 print('mass at time {0}: {1}'.format(data['time'][4], data['mass'][4]))
 ```
 
+##### `restrict_like(vals, levels, vols=None)`
+
+- Inputs:
+  - `vals`: array of cell values, assumed to be cast to maximum refinement level in file.
+  - `levels`: array of refinement levels, matching `vals` in size.
+  - `vols` (optional, default `None`): if given, an array of cell volumes matching `vals` in size. If omitted, all cell volumes are assumed identical (as in uniform Cartesian grids).
+- Outputs: Array of the same size as input in which values have been averaged over cells in the refinement scheme specified by `levels`.
+- Example: Suppose a simulation is run both with refinement and at a uniform resolution matching the highest refinement level. In order to properly evaluate differences between these results, either the refinement results should be prolongated in a nontrivial (and not built-in) way to the uniform resolution, or else the uniform data must be restricted in a volume-weighted way to the grid used with refinement. This latter option is done below:
+```Python
+import sys
+sys.path.insert(0, '<path/to/>athena/vis/python')
+import athena_read
+data_refinement = athena_read.athdf('refinement.athdf', return_levels=True)
+data_uniform = athena_read.athdf('uniform.athdf')
+rho_uniform_restricted = athena_read.restrict_like(data_uniform['rho'], data_refinement['Levels'])
+rho_error = np.mean(abs(data_refinement['rho'] - rho_uniform_restricted))
+```
+
   [1]: https://github.com/PrincetonUniversity/athena-public-version/blob/master/vis/python/athena_read.py
   [2]: https://github.com/PrincetonUniversity/athena-public-version/blob/master/vis/vtk/join_vtk%2B%2B.c
