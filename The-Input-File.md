@@ -33,12 +33,25 @@ White space after the parameter name, after the `=`, and before the `#` characte
   * `cfl_number` (**mandatory**) : the Courant, Friedrichs, & Lewy (CFL) Number
   * `nlim` (**mandatory**) : time step limit (-1 = infinity)
   * `tlim` (**mandatory**) : time limit in computing time
-  * `xorder` (optional) : order of spatial reconstruction method
-  * `ncycle_out` (optional) : output interval (in cycles) for stdout summary info. (`ncycle_out=0` suppresses all except final cycle)
+  * `integrator` (optional) : time-integration scheme. Choices:
+    * `vl2` (*default*) : second-order accurate van Leer predictor-corrector scheme
+    * `rk2` : second-order accurate Runge-Kutta/Heun's method
+  * `xorder` (optional) : method for spatial reconstruction . Choices:
+    * `2` (*default*) : Piecewise Linear Method (PLM) applied to primitive variables
+    * `2c` : PLM applied to characteristic variables
+    * `3` or `4` : Piecewise Parabolic Method (PPM) applied to primitive variables
+    * `3c` or `4c` : PPM applied to characteristic variables
+  * `ncycle_out` (optional) : output interval for stdout summary info. Choices:
+    * `1` (*default*) : write out every cycle
+    * `0` : suppresses all except final cycle summary info
+    * `n` = positive integer : write out once per `n` cycles
 * `<mesh>` (**mandatory**) : grid configuration
   * `nx1,nx2,nx3` (**mandatory**) : the number of cells in the x1, x2, x3 directions, respectively (`nx3=1` means 2D, `nx2=1` implies 1D)
   * `x1min,x1max`, etc. (**mandatory**) : positions of the minimum and maximum surfaces (i.e., the box size)
-  * `x1rat`, etc. (optional) : size ratio between neighboring cells in the given direction (see [[Coordinate Systems]])
+  * `x1rat`, etc. (optional) : size ratio between neighboring cells in the given direction (see [[Coordinate Systems]]). Choices:
+    * `1.0` (*default*) : uniform coordinate spacing
+    * `-1.0` : user-defined mesh generation function
+    * `r`= positive Real  : size ratio fixed to `r`. Solver will raise a warning if `0.9 < r < 1.1` due to a possible loss in accuracy.
   * `ix1_bc,ox1_bc`, etc. (**mandatory**) : boundary conditions (see [[Boundary Conditions]])
   * `num_threads` (optional) : maximum number of OpenMP threads (default = 1)
   * `refinement` (optional) : enabling adaptive mesh refinement (default = none, see [[Adaptive Mesh Refinement]])
