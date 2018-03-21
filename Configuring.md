@@ -4,32 +4,40 @@ The configuration script (`configure.py` in the code root directory) is written 
     > python configure.py -h
 
 ### Options
-The following options are available. [...] means a parameter (required), and the available options are shown in the help message.
-+ -h, --help : show the help message
-+ --prob [problem_generator] : select a problem generator (from src/pgen)
-+ --coord [coordinates] : select a coordinate system (from src/coordinates)
-+ --eos [eos] : select an equation-of-state (adiabatic or isothermal)
-+ --flux [riemann_solver] : select a Riemann solver
-+ --order [reconstruction] : select a spatial reconstruction algorhithm (currently plm only)
-+ --fint [integrator] : select a hydro time-integration algorithm (currently vl2 only)
-+ -b : enable magnetic field
-+ -s : enable special relativity
-+ -g : enable general relativity
-+ -t : enable interface frame transformations for GR
-+ --cxx [compiler] : select a C++ compiler
-+ --ccmd [compiler command] : set a compiler command overriding --cxx
-+ -debug : enable debug flags; override other compiler options
-+ -mpi : enable MPI parallelization
-+ -omp : enable OpenMP parallelization
-+ -hdf5 : enable HDF5 Output
-+ --hdf5_path [path] : path to HDF5 libraries
+The following option flags are available. `--option [...]` means a parameter is required, and the possible choices for each option are shown in the help message.
+* `-h, --help` : show the help message
+* `--prob [problem_generator]` : select a problem generator (from `src/pgen/` matching filename)
+* `--coord [coordinates]` : select a coordinate system (from `src/coordinates/` matching filename)
+* `--eos [eos]` : select an equation-of-state (adiabatic or isothermal)
+* `--flux [riemann_solver]` : select a Riemann solver
+* `--nghost [nghost]` : set `NGHOST` to some nonnegative integer
+* `-b` : enable magnetic field
+* `-s` : enable special relativity
+* `-g` : enable general relativity
+* `-t` : enable interface frame transformations for GR
+* `-debug` : enable debug flags; override other compiler options
+* `-float` : enable single precision (default is double precision)
+* `--cxx [compiler]` : select a C++ compiler and predefined compiler flags
+* `--ccmd [compiler command]` : set a compiler command overriding `--cxx`
+* `-mpi` : enable MPI parallelization
+* `-omp` : enable OpenMP parallelization
+* `-hdf5` : enable HDF5 Output (requires the HDF5 library)
+* `--hdf5_path [path]` : path to HDF5 libraries
+* `-fft` : enable FFT capabilities (requires the FFTW library)
+* `--fftw_path [path]` : path to FFTW libraries
+* `--grav [grav_solver]` : select a self-gravity solver
+* `--cxx [compiler]` : select a C++ compiler and predefined compiler flags
+* `--ccmd [compiler command]` : set a compiler command overriding `--cxx`
+* `--include [path]` : use `-Ipath` when compiling object files
+* `--lib [path]` : use `-Lpath` when linking binary executable
 
-Some combinations are prohibited.  For example, the HLLD approximate Riemann solver cannot be used without enabling magnetic fields (-b). In most (but not necessarily all!) such cases, the script will issue a warning and quit. The order of options does not matter.  Note that certain sets of options are required for some problem generators (e.g. an MHD problem requires that magnetic fields be enabled), but the script does not check this automatically.
+Note, the `argparse` module allows each long option and parameter to be specified via `--option=parameter` or `--option parameter`.
+
+Some combinations are prohibited.  For example, the HLLD approximate Riemann solver cannot be used without enabling magnetic fields (`-b`). In most (but not necessarily all!) such cases, the script will issue a warning and quit. The order of options does not matter.  Note that certain sets of options are required for some problem generators (e.g. an MHD problem requires that magnetic fields be enabled), but the script does not check this automatically.
 
 Because mesh refinement (both static and adaptive) is fully integrated into the underlying algorithms, options are not needed to use it.
 
-Some environments have compiler commands different from the standard ones. For example, on some Cray supercomputers, the compiler command is always 'CC' no matter which compiler is selected. In this case, you can override the compiler command by configuring the code with --ccmd CC.
-
+Some environments have compiler commands different from the standard ones. For example, on some Cray supercomputers, the compiler command is always `CC` no matter which compiler is selected. In this case, you can override the compiler command by configuring the code with `--ccmd CC`.
 
 ##### Example 1:
 The linear-wave propagation test on a single core without magnetic fields using the HLLC approximate Riemann solver:
@@ -47,11 +55,11 @@ An MHD torus problem (similar to Stone & Pringle 2001) in spherical-polar coordi
     > python configure.py --prob sphtorus --coord spherical_polar -b --flux hlld --cxx icc -mpi -omp -hdf5
 
 #### Recommended options
-While Athena++ supports many different algorithms, some are better than others.  For hydrodynamics without magnetic fields, we recommend the HLLC (hllc) or Roe's (roe) approximate Riemann solvers, because they are more accurate. For MHD, either the HLLD or Roe's solver are recommended.  The HLLD solver is almost as accurate as Roe's, but it is somewhat faster and more robust in most situations.
+While Athena++ supports many different algorithms, some are better than others.  For hydrodynamics without magnetic fields, we recommend the HLLC (`hllc`) or Roe's (`roe`) approximate Riemann solvers, because they are more accurate. For MHD, either the HLLD (`hlld`) or Roe's solver are recommended.  The HLLD solver is almost as accurate as Roe's, but it is somewhat faster and more robust in most situations.
 
 #### Major changes from Athena4.2
-+ \+ OpenMP parallelization
-+ \+ Flexible coordinate systems
-+ \+ HDF5 and Parallel IO
-+ - Corner-Transport-Upwind (CTU) integrator (incompatible with relativity)
-+ - Higher-order spatial reconstruction; will be implemented soon
+* \+ OpenMP parallelization
+* \+ Flexible coordinate systems
+* \+ HDF5 and Parallel IO
+* \- Corner-Transport-Upwind (CTU) integrator (incompatible with relativity)
+* \- Higher-order spatial reconstruction; will be implemented soon
