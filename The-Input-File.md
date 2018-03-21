@@ -17,50 +17,50 @@ Below each block name is a list of parameters, with syntax
 White space after the parameter name, after the `=`, and before the `#` character is ignored. Everything after (and including) the `#` character is also ignored. Only one parameter value can appear per line. Comment lines (i.e. lines beginning with `#`) are allowed for documentation purposes. Both block names and parameter names are case sensitive.
 
 ### List of Input Blocks and Parameters
-* \<comment\> (optional) : for documentation purposes
-  * problem (optional) : problem description
-  * reference (optional) : journal reference (if any)
-  * configure (optional) : suggested configuration parameters
-* \<job\> (mandatory)
-  * problem_id (mandatory) : used in the output file names
-* \<output[n]\> (optional) : output information ([n] is a number)
-  * file_type (mandatory) : file type (vtk, hdf5, rst, etc.; see [[Outputs]])
-  * dt (mandatory) : output interval in computing time
-  * variable (depends) : variable(s) to be output (see [[Outputs]])
-  * x?_slice (optional) :  sliced output at the specified position (?=1,2, or 3)
-  * ghost_zones (optional) : include boundary ghost cells in output (default = false)
-* \<time\> (mandatory) : the CFL number and limit of the simulation
-  * cfl_number (mandatory) : the Courant, Friedrichs, & Lewy (CFL) Number
-  * nlim (mandatory) : time step limit (-1 = infinity)
-  * tlim (mandatory) : time limit in computing time
-  * xorder (optional) : order of spatial reconstruction method
-  * ncycle_out (optional) : output interval (in cycles) for stdout summary info. (0 suppresses all except final cycle)
-* \<mesh\> (mandatory) : grid configuration
-  * nx1,nx2,nx3 (mandatory) : the number of cells in the x1,x2,x3 directions (nx3=1 means 2D, nx2=1 does 1D)
-  * x1min,x1max, etc. (mandatory) : positions of the minimum and maximum surfaces (i.e., the box size)
-  * x1rat, etc. (optional) : size ratio between neighboring cells in the given direction (see [[Coordinate Systems]])
-  * ix1_bc,ox1_bc, etc. (mandatory) : boundary conditions (see [[Boundary Conditions]])
-  * num_threads (optional) : maximum number of OpenMP threads (default = 1)
-  * refinement (optional) : enabling adaptive mesh refinement (default = none, see [[Adaptive Mesh Refinement]])
-  * numlevel (optional) : the number of AMR refinement levels (default = 1, see [[Adaptive Mesh Refinement]])
-  * derefine_count (optional) : the number of timesteps required before derefinement (default = 1, see [[Adaptive Mesh Refinement]])
-* \<meshblock\> (optional) : domain decomposition unit (see [[Using MPI and OpenMP]])
-  * nx1,nx2,nx3 (mandatory) : the number of the cells in x1,x2,x3 per MeshBlock (decomposition unit)
-* \<refinement[n]\> (optional) : (static) refinement regions ([n] is a number, see [[Static Mesh Refinement]])
-  * x1min,x1max, etc. (mandatory) : positions of the refined regions
-  * level (mandatory) : refinement level (root level = 0)
-* \<hydro\> (mandatory) : parameters of hydrodynamics
-  * iso_sound_speed (mandatory for isothermal) : sounds speed in the isothermal EOS
-  * gamma (mandatory for adiabatic) : adiabatic index
-  * dfloor, pfloor (optional) : density and pressure floors
-  * gamma_max (optional) : maximum Lorentz factor in SR and GR (default 1000)
-  * rho_min, rho_pow, u_min, u_pow (optional) : additional controls for density and internal energy floors used in GR
-  * rho_pmag_min, u_pmag_min (optional) : limits on plasma sigma and beta used in MHD in SR and GR
-* \<coord\> (depends) : parameters for GR coordinate system
-  * m (depends) : mass of black hole
-  * a (depends) : spin of black hole
-* \<problem\> (optional) : problem-specific parameters
-  * GM (optional) : enables point source gravity; gravitational constant x mass of the point source - this works only in 3D spherical polar coordinates or 2D cylindrical coordinates
+* `<comment>` (optional) : for documentation purposes
+  * `problem` (optional) : problem description
+  * `reference` (optional) : journal reference (if any)
+  * `configure` (optional) : suggested configuration parameters
+* `<job>` (mandatory)
+  * `problem_id` (mandatory) : used in the output file names
+* `<output[n]>` (optional) : output information (`[n]` is an integer)
+  * `file_type` (mandatory) : file type (vtk, hdf5, rst, etc.; see [[Outputs]])
+  * `dt` (mandatory) : output interval in computing time
+  * `variable` (depends) : variable(s) to be output (see [[Outputs]])
+  * `x?_slice` (optional) :  sliced output in orthogonal directions at the specified position (`? = 1,2, or 3`)
+  * `ghost_zones` (optional) : include boundary ghost cells in output (default = false)
+* `<time>` (mandatory) : the CFL number and limit of the simulation
+  * `cfl_number` (mandatory) : the Courant, Friedrichs, & Lewy (CFL) Number
+  * `nlim` (mandatory) : time step limit (-1 = infinity)
+  * `tlim` (mandatory) : time limit in computing time
+  * `xorder` (optional) : order of spatial reconstruction method
+  * `ncycle_out` (optional) : output interval (in cycles) for stdout summary info. (`ncycle_out=0` suppresses all except final cycle)
+* `<mesh>` (mandatory) : grid configuration
+  * `nx1,nx2,nx3` (mandatory) : the number of cells in the x1, x2, x3 directions, respectively (`nx3=1` means 2D, `nx2=1` implies 1D)
+  * `x1min,x1max`, etc. (mandatory) : positions of the minimum and maximum surfaces (i.e., the box size)
+  * `x1rat`, etc. (optional) : size ratio between neighboring cells in the given direction (see [[Coordinate Systems]])
+  * `ix1_bc,ox1_bc`, etc. (mandatory) : boundary conditions (see [[Boundary Conditions]])
+  * `num_threads` (optional) : maximum number of OpenMP threads (default = 1)
+  * `refinement` (optional) : enabling adaptive mesh refinement (default = none, see [[Adaptive Mesh Refinement]])
+  * `numlevel` (optional) : the number of AMR refinement levels (default = 1, see [[Adaptive Mesh Refinement]])
+  * `derefine_count` (optional) : the number of timesteps required before derefinement (default = 1, see [[Adaptive Mesh Refinement]])
+* `<meshblock>` (optional) : domain decomposition unit (see [[Using MPI and OpenMP]])
+  * `nx1,nx2,nx3` (mandatory) : the number of the cells per MeshBlock (decomposition unit) in x1, x2, x3, respectively
+* `<refinement[n]>` (optional) : (static) refinement regions (`[n]` is an integer, see [[Static Mesh Refinement]])
+  * `x1min,x1max,` etc. (mandatory) : positions of the refined regions
+  * `level` (mandatory) : refinement level (root level = 0)
+* `<hydro>` (mandatory) : parameters of hydrodynamics
+  * `iso_sound_speed` (mandatory for isothermal) : sounds speed in the isothermal EOS
+  * `gamma` (mandatory for adiabatic equation of state) : adiabatic index
+  * `dfloor, pfloor` (optional) : density and pressure floors
+  * `gamma_max` (optional) : maximum Lorentz factor in SR and GR (default 1000)
+  * `rho_min, rho_pow, u_min, u_pow` (optional) : additional controls for density and internal energy floors used in GR
+  * `rho_pmag_min, u_pmag_min` (optional) : limits on plasma sigma and beta used in MHD in SR and GR
+* `<coord>` (depends) : parameters for GR coordinate system
+  * `m` (depends) : mass of black hole
+  * `a` (depends) : spin of black hole
+* `<problem>` (optional) : problem-specific parameters
+  * `GM` (optional) : enables point source gravity; gravitational constant x mass of the point source - this works only in 3D spherical polar coordinates or 2D cylindrical coordinates
 
 #### Changes from old Athena
 Although the structure of the input file is almost the same, the names of the blocks and parameters are different. The input files used with Athena must be rewritten accordingly.
