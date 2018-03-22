@@ -11,14 +11,14 @@ A variety of command-line options have been implemented in Athena. The list of t
 
     > athena -h
 
-* -h : show the help message
-* -i <file> : specify an input file (default = athinput)
-* -r <file> : restart from a restarting file
-* -d <directory> : specify a run dir (default = current dir)
-* -n : test an input file and quit
-* -c : show configuration and quit
-* -m <nproc> : output mesh structure and quit (see [[Static Mesh Refinement]])
-* -t hh:mm:ss : set wall time limit for final output
+* `-h` : show the help message
+* `-i <file>` : specify an input file (default = athinput)
+* `-r <file>` : restart from a restarting file
+* `-d <directory>` : specify a run dir (default = current dir)
+* `-n` : test an input file and quit
+* `-c` : show configuration and quit
+* `-m <nproc>` : output mesh structure and quit (see [[Static Mesh Refinement]])
+* `-t hh:mm:ss` : set wall time limit for final output
 
 The `-t` option is convenient for running simulations on supercomputing systems (see also [[Restart File|Outputs#restart-file]]).  Allow some time for the final output as the code makes the final output after the specified time limit is reached. Alternatively, you can send a signal (SIGTERM or SIGINT) to stop Athena++ gently. Some job schedulers such as Moab, SLURM and NQSII allow users to set the time interval when a SIGTERM signal is sent to a job before the job is actually killed. For details, consult the documentation of your system.
 
