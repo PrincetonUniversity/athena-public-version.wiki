@@ -12,7 +12,7 @@ To select a coordinate system, configure the code with the `--coord [coord]` opt
 The names of coordinate systems are corresponding to the file names in `src/coordinates`, and are listed in the help message (use the `-h` option).
 
 ### Mesh Spacing
-By default, the cell size is simply set evenly: `dx = L / Nx`. It is sometimes convenient to use logarithmic spacing, i.e. the cell size increases (or decreases) by a constant factor r. This is especially useful in spherical-polar coordinates so that it can maintain the cell aspect ratio. To enable this, set x1rat, x2rat or x3rat in the `<mesh>` block in the input file.
+By default, the cell size is simply set evenly: `dx = L / Nx`. It is sometimes convenient to use logarithmic spacing, i.e. the cell size increases (or decreases) by a constant factor <var>r</var>. This is especially useful in spherical-polar coordinates so that it can maintain the cell aspect ratio. To enable this, set `x1rat, x2rat`, or `x3rat` in the `<mesh>` block in the input file.
 ```
     <mesh>
     ...
@@ -31,6 +31,7 @@ And then enroll it in `Mesh::InitUserMeshData`:
 ```c++
     EnrollUserMeshGenerator(X2DIR, MyMeshSpacingX2);
 ```
+Finally, the input variable `mesh/x2rat=-1.0` in [[The Input File]] or on the command line in order to run a simulation with a MeshGenerator function in that direction. 
 
 The MeshGenerator function in x1, for example, must be a monotonic, 1:1 mapping from [0:1] to `[rs.x1min:rs.x1max]`, which returns a coordinate location between `rs.x1min:rs.x1max` for given `x = i/Nx` (the logical location of the cell).
 
