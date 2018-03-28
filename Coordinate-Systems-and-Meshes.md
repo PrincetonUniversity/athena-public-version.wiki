@@ -31,7 +31,7 @@ And then enroll it in `Mesh::InitUserMeshData`:
 ```c++
     EnrollUserMeshGenerator(X2DIR, MyMeshSpacingX2);
 ```
-Finally, the input variable `mesh/x2rat=-1.0` in [[The Input File]] or on the command line in order to run a simulation with a MeshGenerator function in that direction. 
+Finally, the input variable `mesh/x2rat=-1.0` in [[The Input File]] or on the command line in order to run a simulation with a user-defined MeshGenerator function in that direction. 
 
 The MeshGenerator function in x1, for example, must be a monotonic, 1:1 mapping from [0:1] to `[rs.x1min:rs.x1max]`, which returns a coordinate location between `rs.x1min:rs.x1max` for given `x = i/Nx` (the logical location of the cell).
 
