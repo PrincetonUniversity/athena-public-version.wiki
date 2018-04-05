@@ -26,6 +26,7 @@
 * [[Special Relativity]]
 * [[General Relativity]]
   * [[Arbitrary Coordinates]]
+* [[Shearing Box]]
 
 **Programmer Guide**
 
