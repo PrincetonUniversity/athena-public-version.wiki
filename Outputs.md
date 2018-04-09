@@ -69,39 +69,39 @@ Note that you can change the number of MPI processes when you restart, as long a
 
 ### File Names
 For serial output formats (Formatted table and VTK), one file is created for each MeshBlock per every output timestep. Output filenames follow the convention
-
+```
     [problem_id].block[block_id].[output_id].?????.[type]
-
-where problem_id is the Problem ID specified in the input file, [block_id] is the global ID of MeshBlock, [output_id] is the output ID, ????? is the output step, and [type] is the file extension for the specified output format.
+```
+where problem_id is the Problem ID specified in the input file, `[block_id]` is the global ID of MeshBlock, `[output_id]` is the output ID, `?????` is the output step, and `[type]` is the file extension for the specified output format.
 
 For parallel output formats (HDF5), only one file is created per every output timestep, no matter how many MeshBlocks exist. This is convenient for massively parallel simulations. Output filenames follow the convention
-
+```
     [problem_id].[output_id].?????.[type]
-
+```
 And the restarting output uses the following file names:
-
+```
     [problem_id].?????.rst
-
+```
 Please note that these file names are different from those in the old Athena code. In particular, now MeshBlock ID is used instead of process ID in Athena.
 
 ### User Output Variables
 User Output Variables (`user_out_var` in the code) are user-defined variables associated with each cell. To enable these variables, specify the number of fields in the MeshBlock::InitUserMeshBlockData function in your problem generator file:
-
+```c++
     void MeshBlock::InitUserMeshBlockData(ParameterInput *pin)
     {
       AllocateUserOutputVariables(2);
       return;
     }
-
+```
 This function sets MeshBlock::nuser_out_var to be 2, and allocates a 4-dimensional AthenaArray\<Real\> `user_out_var`. Then specify an output block in your input file:
-
+```
     <output2>
     file_type   = hdf5
     dt          = 0.1
     variable    = uov  # (or user_out_var)
-
-Store the data you want to output in the MeshBlock::UserWorkBeforeOutput function in your problem generator file (note: formerly UserWorkInLoop was used for this purpose, but now this new dedicated interface is provided because calculation of uov can be expensive). For example, in order to calulate and save the gas temperature and plasma beta:
-
+```
+Store the data you want to output in the `MeshBlock::UserWorkBeforeOutput` function in your problem generator file (note: formerly `UserWorkInLoop` was used for this purpose, but now this new dedicated interface is provided because calculation of `uov` can be expensive). For example, in order to calculate and save the gas temperature and plasma beta:
+```c++
     void MeshBlock::UserWorkBeforeOutput(ParameterInput *pin)
     {
       for(int k=ks; k<=ke; k++) {
@@ -116,7 +116,7 @@ Store the data you want to output in the MeshBlock::UserWorkBeforeOutput functio
         }
       }
     }
-
+```
 Note that if you want to output the data in the boundary ghost cells, the loop limits should be from `ie-NGHOST` to `ie+NGHOST`, etc. The `user_out_var` array will be automatically destroyed at the end of the simulation, so you do not have to delete it.
 
 Also, this function is called before output, except the history output because the history output is intended for more frequent and quick analysis. To add user-defined variables in the history file, please see the next section.
@@ -124,7 +124,7 @@ Also, this function is called before output, except the history output because t
 ### User-Defined History Output
 Users can add any variable in the history output. First, define a function to calculate a sum of user-defined variables within a MeshBlock. The history output automatically calculates a global sum using this function. The example below calculates divergence of magnetic fields (note: Athena++'s constrained transport scheme should conserve &nabla;&#8901;**B** = 0 to machine precision as long as the code and the initial condition are correct).
 
-```
+```c++
 Real DivergenceB(MeshBlock *pmb, int iout)
 {
   Real divb=0;
@@ -163,16 +163,16 @@ Real DivergenceB(MeshBlock *pmb, int iout)
 }
 ```
 
-Then, in the InitUserMeshData function, set the number of the additional variables you want using the AllocateUserHistoryOutput function, and enroll the function defined above.
-
+Then, in the `InitUserMeshData` function, set the number of the additional variables you want using the AllocateUserHistoryOutput function, and enroll the function defined above.
+```c++
     void Mesh::InitUserMeshData(ParameterInput *pin)
     {
       AllocateUserHistoryOutput(1);
       EnrollUserHistoryOutput(0, DivergenceB, "divB");
       return;
     }
-
-The first parameter of EnrollUserHistoryOutput is the index of the user-defined variable, and the third is its name. If you need more history outputs, simply put a larger number in AllocateUserHistoryOutput and enroll the output function with a larger index. The index should be from 0 to n-1 where n is the number of the allocated output variables.
+```
+The first parameter of `EnrollUserHistoryOutput` is the index of the user-defined variable, and the third is its name. If you need more history outputs, simply put a larger number in `AllocateUserHistoryOutput` and enroll the output function with a larger index. The index should be from 0 to n-1 where n is the number of the allocated output variables.
 
 A user-defined history output function receives the index of the output in the second parameter (e.g., iout = 0 means it is the first user-defined output, and iout = 1 means it is the second). Users can reuse the same output function using this parameter to control its behavior. For example, one can calculate the enclosed masses within different radii using the same function (e.g., r < 1 for iout = 0, r < 2 for iout = 1, ...).
 
