@@ -6,7 +6,7 @@ This guide will describe how to use regression tests, as well as how to write ne
 
 All regression testing is confined to `athena/tst/regression/`; running these tests should have no effect outside this directory.
 
-The regression tests for Athena++ are written in Python. They should be compatible with any Python 2.7 distribution. If they break in *later* versions of Python, please file a bug report and we can try to fix any incompatibilities.
+The regression tests for Athena++ are written in Python. They should be compatible with any Python 2.7 or 3 distribution. If they break in *later* versions of Python, please file a bug report and we can try to fix any incompatibilities.
 
 # Usage
 
