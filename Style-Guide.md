@@ -45,3 +45,6 @@ When modifying the `.py` files in the above locations or adding new Python to th
 * Function names should be lowercase, with words separated by underscores as necessary to improve readability.
 * Always surround these binary operators with a single space on either side: assignment (=), augmented assignment (+=, -= etc.), comparisons (==, <, >, !=, <>, <=, >=, in, not in, is, is not), Booleans (and, or, not).
   * The exception to that is when `=` is used to set named parameters.
+* Blank lines:
+  * Surround top-level function and class definitions with two blank lines.
+  * Method definitions inside a class are surrounded by a single blank line.
