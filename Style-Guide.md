@@ -43,3 +43,5 @@ When modifying the `.py` files in the above locations or adding new Python to th
 * Use 4 spaces per indentation level. Use spaces, not tabs.
 * The Python standard library is conservative and requires limiting lines to 79 characters (and docstrings/comments to 72).
 * Function names should be lowercase, with words separated by underscores as necessary to improve readability.
+* Always surround these binary operators with a single space on either side: assignment (=), augmented assignment (+=, -= etc.), comparisons (==, <, >, !=, <>, <=, >=, in, not in, is, is not), Booleans (and, or, not).
+  * The exception to that is when `=` is used to set named parameters.
