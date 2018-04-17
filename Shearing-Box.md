@@ -41,7 +41,7 @@ The 3D MRI/shwave test:
     > python configure.py -b -shear --prob=hgb --flux=hlld --eos=isothermal 
 
 ### Performance
-We find only <var>~4%</var> slow down of the shearing box run compared to problems without shearing box approximation due to the cost of extra boundary calls and MPI communications, when running 3D MHD problems of <var>128<sup>3</sup></var> grid points with meshblock size of <var>64<sup>3</sup></var>, with (`hgb.cpp`) and without (`shock_tube.cpp`) shearing box boundary conditions. When compiling with intel compiler 17.0 and default optimization, and <var>8</var> processors are employed, the averaged zone-cycles/second is <var>5.8051 &plusmn; 0.0069 &times; 10<sup>6</sup></var> for the former while <var>6.0245 &plusmn; 0.0419 &times; 10<sup>6</sup></var> for the latter.
+We find only <var>~4%</var> slow down of the shearing box run compared to problems without shearing box approximation due to the cost of extra boundary calls and MPI communications, when running 3D MHD problems of <var>128<sup>3</sup></var> grid points with meshblock size of <var>64<sup>3</sup></var>, with (`hgb.cpp`) and without (`shock_tube.cpp`) shearing box boundary conditions. When compiling with intel compiler 17.0 and default optimization, and <var>8</var> processors are employed, the averaged zone-cycles/second is <var>(5.8051 &plusmn; 0.0069) &times; 10<sup>6</sup></var> for the former while <var>(6.0245 &plusmn; 0.0419) &times; 10<sup>6</sup></var> for the latter.
 
 
 ### Note
