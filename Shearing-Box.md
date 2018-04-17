@@ -6,7 +6,7 @@ The Shearing box module can be switched on with `-shear` option:
     > python configure.py -shear
 
 ### Input File
-The default shearing box setup requires the `x1` (radial) direction to be shearing periodic, i.e.<var> f(x, y, z)</var> = <var> f(x+L<sub>x</sub>, y-q<var>&Omega;</var> L<sub>x</sub> t, z)</var>, where <var>f(x, y, z)</var> is a given variable, <var>L<sub>x</sub></var> is the `x1` (radial) extent of the computational domain, <var>q</var> is the shearing rate, and <var>&Omega;</var> is the local orbital frequency. It also asks `x2`(azimuthal) direction to be exact periodic. In order to achieve that, one has to change the `<mesh>` block as follows:
+The default shearing box setup requires the `x1` (radial) direction to be shearing periodic, i.e.<var> f (x, y, z)</var> = <var> f (x + L<sub>x</sub>, y - q<var>&Omega;</var> L <sub>x</sub>t, z)</var>, where <var>f (x, y, z)</var> is a given variable, <var>L<sub>x</sub></var> is the `x1` (radial) extent of the computational domain, <var>q</var> is the shearing rate, and <var>&Omega;</var> is the local orbital frequency. It also asks `x2`(azimuthal) direction to be exact periodic. In order to achieve that, one has to change the `<mesh>` block as follows:
 
 
     <mesh>
