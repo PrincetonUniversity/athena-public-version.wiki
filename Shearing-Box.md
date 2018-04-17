@@ -1,4 +1,4 @@
-![shearingbox](images/shearingbox.png =400x)
+![shearingbox](images/shearingbox.png =200x200)
 
 ### Configuration
 The Shearing box module can be switched on with `-shear` option:
