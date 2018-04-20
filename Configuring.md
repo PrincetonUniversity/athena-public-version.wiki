@@ -23,6 +23,7 @@ The following option flags are available. `--option [...]` means a parameter is 
 * `-omp` : enable OpenMP parallelization
 * `-hdf5` : enable HDF5 Output (requires the HDF5 library)
 * `--hdf5_path [path]` : path to HDF5 libraries
+* `-h5double` : write HDF5 floating point output as `H5T_NATIVE_DOUBLE` (default is `H5T_NATIVE_REAL`)
 * `-fft` : enable FFT capabilities (requires the FFTW library)
 * `--fftw_path [path]` : path to FFTW libraries
 * `--grav [grav_solver]` : select a self-gravity solver
