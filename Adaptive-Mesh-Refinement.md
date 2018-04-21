@@ -11,8 +11,8 @@ This means the finer levels are created up to 4 levels (= the root level + 3 fin
 The `deref_count` parameter means that at least 5 timesteps are required to be flagged for derefinement before a MeshBlock is actually derefined. This suppresses destruction of newly-refined MeshBlocks immediately after refinement.
 
 ### The AMR Condition Function
-Then a function to check whether a MeshBlock should be refined or derefined must be defined and enrolled in the [[Problem Generator|Problem Generators]]. For example, in `src/pgen/dmr.cpp` (2D Double Mach Reflection),
-
+Then a function to check whether a MeshBlock should be refined or derefined must be defined and enrolled in the [[Problem Generator|Problem Generators]]. For example, in `src/pgen/dmr.cpp` (2D Double Mach Reflection):
+```c++
     int RefinementCondition(MeshBlock *pmb)
     {
       AthenaArray<Real> &w = pmb->phydro->w;
@@ -32,9 +32,10 @@ Then a function to check whether a MeshBlock should be refined or derefined must
       if(maxeps < 0.005) return -1;
       return 0;
     }
+```
 
-Then this function has to be enrolled in the Mesh::InitUserMeshData function in your problem generator along with other boundary conditions:
-
+Then this function has to be enrolled in the `Mesh::InitUserMeshData` function in your problem generator along with other boundary conditions:
+```c++
     void Mesh::InitUserMeshData(ParameterInput *pin)
     {
       EnrollUserBoundaryFunction(INNER_X1, DMRInnerX1);
@@ -43,9 +44,9 @@ Then this function has to be enrolled in the Mesh::InitUserMeshData function in 
       if(adaptive==true)
         EnrollUserRefinementCondition(RefinementCondition);
     }
+```
 
-
-This RefinementCondition function checks the curvature (second derivative) of the density and pressure in a MeshBlock given as an argument, which is used as a simple shock detector. When at least one cell exceeds a certain threshold (0.01), it flags this block to be refined (return 1). When all the cells have curvature smaller than 0.005, then flag it to be derefined (return -1). Otherwise, it does nothing (return 0). While the primitive variables (`phydro->w`) are used in this example, the conservative variables (`phydro->u`) or cell-centered magnetic fields (`pfield->bcc`) can be used as well.
+This RefinementCondition function checks the curvature (second derivative) of the density and pressure in a MeshBlock given as an argument, which is used as a simple shock detector. When at least one cell exceeds a certain threshold (0.01), it flags this block to be refined (`return 1`). When all the cells have curvature smaller than 0.005, then flag it to be derefined (`return -1`). Otherwise, it does nothing (`return 0`). While the primitive variables (`phydro->w`) are used in this example, the conservative variables (`phydro->u`) or cell-centered magnetic fields (`pfield->bcc`) can be used as well.
 
 When a MeshBlock is flagged to be refined, it is always refined at the end of the timestep as long as the number of levels does not reach the limit. Also, a MeshBlock can be refined even if it is not flagged to be refined; this occurs when neighboring MeshBlocks are refined and the level difference between neighboring MeshBlocks becomes larger than one. In such a situation, the code automatically refines MeshBlocks and constructs a consistent tree of MeshBlocks.
 
@@ -62,7 +63,7 @@ The RefinementCondition function should satisfy some requirements. Most importan
 ### Running AMR Simulations
 As discussed in [[Using MPI and OpenMP]], the size of MeshBlocks should be determined considering the balance between flexibility and performance. For AMR, it is also important for load balancing. If a process has only a few MeshBlocks, the difference of computational load can be significant. If one process has about 10 MeshBlocks, the load difference is only about 10% (assuming all the MeshBlocks have the same costs), which is probably acceptable. A user must choose the MeshBlock size carefully.
 
-In the initialization process, the code checks the refinement criteria on all the MeshBlocks. If refinement is needed, it creates finer MeshBlocks and calls the Problem Generator. It repeats this process until the refinement criteria are satisfied. This process ensures that the initial condition is resolved well enough, but it is difficult to predict how many MeshBlocks are created in advance. The code will give a warning when many MeshBlocks are refined during the initialization. Unfortunately, the [[-m option|Using MPI and OpenMP#mpi-parallelization]] does not work here because this mode does not run the problem generator and therefore refinement is not performed.
+In the initialization process, the code checks the refinement criteria on all the MeshBlocks. If refinement is needed, it creates finer MeshBlocks and calls the Problem Generator. It repeats this process until the refinement criteria are satisfied. This process ensures that the initial condition is resolved well enough, but it is difficult to predict how many MeshBlocks are created in advance. The code will give a warning when many MeshBlocks are refined during the initialization. Unfortunately, the [[`-m` option|Using MPI and OpenMP#mpi-parallelization]] does not work here because this mode does not run the problem generator and therefore refinement is not performed.
 
 In order to assign an adequate number of processes for an AMR simulation, "two step initialization" is needed. First, run the simulation just one step with a [[restarting output|Outputs#restart-file]], just for creating the initial conditions. This can be done as a serial run, but if it requires a large amount memory or you want to save time, more processes can be used.
 
