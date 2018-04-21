@@ -13,37 +13,37 @@ The `deref_count` parameter means that at least 5 timesteps are required to be f
 ### The AMR Condition Function
 Then a function to check whether a MeshBlock should be refined or derefined must be defined and enrolled in the [[Problem Generator|Problem Generators]]. For example, in `src/pgen/dmr.cpp` (2D Double Mach Reflection):
 ```c++
-    int RefinementCondition(MeshBlock *pmb)
-    {
-      AthenaArray<Real> &w = pmb->phydro->w;
-      Real maxeps=0.0;
-      int k=pmb->ks;
-      for(int j=pmb->js; j<=pmb->je; j++) {
-        for(int i=pmb->is; i<=pmb->ie; i++) {
-          Real epsr= (std::abs(w(IDN,k,j,i+1)-2.0*w(IDN,k,j,i)+w(IDN,k,j,i-1))
-                     +std::abs(w(IDN,k,j+1,i)-2.0*w(IDN,k,j,i)+w(IDN,k,j-1,i)))/w(IDN,k,j,i);
-          Real epsp= (std::abs(w(IEN,k,j,i+1)-2.0*w(IEN,k,j,i)+w(IEN,k,j,i-1))
-                     +std::abs(w(IEN,k,j+1,i)-2.0*w(IEN,k,j,i)+w(IEN,k,j-1,i)))/w(IEN,k,j,i);
-          Real eps = std::max(epsr, epsp);
-          maxeps = std::max(maxeps, eps);
-        }
-      }
-      if(maxeps > 0.01) return 1;
-      if(maxeps < 0.005) return -1;
-      return 0;
+int RefinementCondition(MeshBlock *pmb)
+{
+  AthenaArray<Real> &w = pmb->phydro->w;
+  Real maxeps=0.0;
+  int k=pmb->ks;
+  for(int j=pmb->js; j<=pmb->je; j++) {
+    for(int i=pmb->is; i<=pmb->ie; i++) {
+      Real epsr= (std::abs(w(IDN,k,j,i+1)-2.0*w(IDN,k,j,i)+w(IDN,k,j,i-1))
+                 +std::abs(w(IDN,k,j+1,i)-2.0*w(IDN,k,j,i)+w(IDN,k,j-1,i)))/w(IDN,k,j,i);
+      Real epsp= (std::abs(w(IEN,k,j,i+1)-2.0*w(IEN,k,j,i)+w(IEN,k,j,i-1))
+                 +std::abs(w(IEN,k,j+1,i)-2.0*w(IEN,k,j,i)+w(IEN,k,j-1,i)))/w(IEN,k,j,i);
+      Real eps = std::max(epsr, epsp);
+      maxeps = std::max(maxeps, eps);
     }
+  }
+  if(maxeps > 0.01) return 1;
+  if(maxeps < 0.005) return -1;
+  return 0;
+}
 ```
 
 Then this function has to be enrolled in the `Mesh::InitUserMeshData` function in your problem generator along with other boundary conditions:
 ```c++
-    void Mesh::InitUserMeshData(ParameterInput *pin)
-    {
-      EnrollUserBoundaryFunction(INNER_X1, DMRInnerX1);
-      EnrollUserBoundaryFunction(INNER_X2, DMRInnerX2);
-      EnrollUserBoundaryFunction(OUTER_X2, DMROuterX2);
-      if(adaptive==true)
-        EnrollUserRefinementCondition(RefinementCondition);
-    }
+  void Mesh::InitUserMeshData(ParameterInput *pin)
+  {
+    EnrollUserBoundaryFunction(INNER_X1, DMRInnerX1);
+    EnrollUserBoundaryFunction(INNER_X2, DMRInnerX2);
+    EnrollUserBoundaryFunction(OUTER_X2, DMROuterX2);
+    if(adaptive==true)
+      EnrollUserRefinementCondition(RefinementCondition);
+  }
 ```
 
 This RefinementCondition function checks the curvature (second derivative) of the density and pressure in a MeshBlock given as an argument, which is used as a simple shock detector. When at least one cell exceeds a certain threshold (0.01), it flags this block to be refined (`return 1`). When all the cells have curvature smaller than 0.005, then flag it to be derefined (`return -1`). Otherwise, it does nothing (`return 0`). While the primitive variables (`phydro->w`) are used in this example, the conservative variables (`phydro->u`) or cell-centered magnetic fields (`pfield->bcc`) can be used as well.
