@@ -27,8 +27,10 @@ White space after the parameter name, after the `=`, and before the `#` characte
   * `file_type` (**mandatory**) : file type (vtk, hdf5, rst, etc.; see [[Outputs]])
   * `dt` (**mandatory**) : output interval in computing time
   * `variable` (depends) : variable(s) to be output (see [[Outputs]])
+  * `id` (optional) : output ID used in file names (default = `out[n]`)
   * `x?_slice` (optional) :  sliced output in orthogonal directions at the specified position (`? = 1, 2, or 3`)
   * `ghost_zones` (optional) : include boundary ghost cells in output (default = `false`)
+  * `cartesian_vector` (optional) : add vector variables converted into Cartesian coordinates (default = `false`)
   * `next_time` (optional)  : override the time for the end first output interval `dt`
 * `<time>` (**mandatory**) : the CFL number and limit of the simulation
   * `cfl_number` (**mandatory**) : the Courant, Friedrichs, & Lewy (CFL) Number
