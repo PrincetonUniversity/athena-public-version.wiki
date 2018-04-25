@@ -1,4 +1,4 @@
-### \<output?\> Block in Input File
+### `<output?>` Block in Input File
 Data output in Athena++ is controlled by the `<output[n]>` blocks in the input file, where [n] is an integer. There is no limit on the total number of outputs. Here is an example:
 ```
     <output1>
@@ -11,12 +11,13 @@ Data output in Athena++ is controlled by the `<output[n]>` blocks in the input f
 ```
 
 * `file_type` (mandatory) : output format (see below)
-* `variable` (mandatory, except for `.rst` and `.hst`): output variable (see below)
-* `id` (optional) : output ID used in file names (default = `out[n]`)
+* `variable` (depends; mandatory, except for `.rst` and `.hst`): output variable (see below)
 * `dt` (mandatory) : time interval between outputs
+* `id` (optional) : output ID used in file names (default = `out[n]`)
 * `x[1,2,3]_slice` (optional) : sliced output at specified position
 * `ghost_zones` (optional) : include ghost zones in output (default = `false`)
 * `cartesian_vector` (optional) : add vector variables converted into Cartesian coordinates (default = `false`)
+* `next_time` (optional) : override the time for the end first output interval `dt`
 
 #### Output Variables
 Either a single variable or a set of variables can be specified in the variable field.
