@@ -27,12 +27,14 @@ White space after the parameter name, after the `=`, and before the `#` characte
   * `file_type` (**mandatory**) : file type (vtk, hdf5, rst, etc.; see [[Outputs]])
   * `dt` (**mandatory**) : output interval in computing time
   * `variable` (depends) : variable(s) to be output (see [[Outputs]])
-  * `x?_slice` (optional) :  sliced output in orthogonal directions at the specified position (`? = 1,2, or 3`)
-  * `ghost_zones` (optional) : include boundary ghost cells in output (default = false)
+  * `x?_slice` (optional) :  sliced output in orthogonal directions at the specified position (`? = 1, 2, or 3`)
+  * `ghost_zones` (optional) : include boundary ghost cells in output (default = `false`)
+  * `next_time` (optional)  : override the time for the end first output interval `dt`
 * `<time>` (**mandatory**) : the CFL number and limit of the simulation
   * `cfl_number` (**mandatory**) : the Courant, Friedrichs, & Lewy (CFL) Number
   * `nlim` (**mandatory**) : time step limit (-1 = infinity)
   * `tlim` (**mandatory**) : time limit in computing time
+  * `start_time` (optional) : time at the beginning of new or restarted simulation (default = 0)
   * `integrator` (optional) : time-integration scheme. Choices:
     * `vl2` (*default*) : second-order accurate van Leer predictor-corrector scheme
     * `rk2` : second-order accurate Runge-Kutta/Heun's method
