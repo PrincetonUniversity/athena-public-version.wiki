@@ -1,6 +1,6 @@
 ### \<output?\> Block in Input File
 Data output in Athena++ is controlled by the `<output[n]>` blocks in the input file, where [n] is an integer. There is no limit on the total number of outputs. Here is an example:
-
+```
     <output1>
     file_type   = vtk       # VTK data dump
     variable    = prim      # variables to be output
@@ -8,35 +8,36 @@ Data output in Athena++ is controlled by the `<output[n]>` blocks in the input f
     dt          = 0.01      # time interval between outputs
     x3_slice    = 0.0       # slicing at z=0.0
     ghost_zones = 1         # include ghost zones
+```
 
-* file_type (mandatory) : output format (see below)
-* variable (mandatory, except for .rst and .hst): output variable (see below)
-* id (optional) : output ID used in file names (default = out[n])
-* dt (mandatory) : time interval between outputs
-* x[1,2,3]_slice (optional) : sliced output at specified position
-* ghost_zones (optional) : include ghost zones in output (default = false)
-* cartesian_vector (optional) : add vector variables converted into Cartesian coordinates (default = false)
+* `file_type` (mandatory) : output format (see below)
+* `variable` (mandatory, except for `.rst` and `.hst`): output variable (see below)
+* `id` (optional) : output ID used in file names (default = `out[n]`)
+* `dt` (mandatory) : time interval between outputs
+* `x[1,2,3]_slice` (optional) : sliced output at specified position
+* `ghost_zones` (optional) : include ghost zones in output (default = `false`)
+* `cartesian_vector` (optional) : add vector variables converted into Cartesian coordinates (default = `false`)
 
 #### Output Variables
 Either a single variable or a set of variables can be specified in the variable field.
-* prim : primitive variables (density, velocities, pressure, and magnetic fields)
-* cons : conserved variables (density, momenta, total energy, and magnetic fields)
-* d : primitive gas density
-* D : conservative gas density (the same as d in non-relativistic simulations)
-* p : gas pressure
-* E : total energy
-* v : gas velocities
-* m : gas momenta
-* bcc : (cell-centered) magnetic fields
-* uov (user_out_var) : user output variables (see below)
+* `prim` : primitive variables (density, velocities, pressure, and magnetic fields)
+* `cons` : conserved variables (density, momenta, total energy, and magnetic fields)
+* `d` : primitive gas density
+* `D` : conservative gas density (the same as d in non-relativistic simulations)
+* `p` : gas pressure
+* `E` : total energy
+* `v` : gas velocities
+* `m` : gas momenta
+* `bcc` : (cell-centered) magnetic fields
+* `uov` (user_out_var) : user output variables (see below)
 
 ### Output Formats
 Currently the following output formats are supported.
-* History File (file_type = hst)*
-* Formatted Table (tab)
-* VTK (vtk)
-* HDF5 (hdf5)*
-* Restart (rst)*
+* History File (`file_type = hst`)*
+* Formatted Table (`tab`)
+* VTK (`vtk`)
+* HDF5 (`hdf5`)*
+* Restart (`rst`)*
 
 \* = parallel output
 
@@ -62,9 +63,9 @@ HDF5 files are self-describing, rather than adhering to a single, exact layout. 
 A restarting file (`.rst`) is used literally for restarting simulations. For example, on many supercomputing systems, the time allowed for one run is limited, and you may want to continue your simulations over multiple runs. This is a parallel format using MPI-IO, so only one file per output timestep is generated but no external library other than MPI is required. Because this file necessarily contains all the information in the simulation, the `variable` field is ignored. When the code is launched with `-t hh:mm:ss` option, a restarting file named `*.final.rst` that contains the data at the end of the simulation is created. Allow some time for the final output as the code makes the final output _after_ the specified time limit is reached.
 
 To restart a simulation, simply specify a restarting file using the `-r` option instead of `-i`
-
+```
     > athena -r example.out1.00010.rst
-
+```
 Note that you can change the number of MPI processes when you restart, as long as the number of MPI processes is fewer than that of MeshBlocks. This is useful for AMR simulations, when many refinement levels are created as simulations proceed.
 
 ### File Names
@@ -172,9 +173,9 @@ Then, in the `InitUserMeshData` function, set the number of the additional varia
       return;
     }
 ```
-The first parameter of `EnrollUserHistoryOutput` is the index of the user-defined variable, and the third is its name. If you need more history outputs, simply put a larger number in `AllocateUserHistoryOutput` and enroll the output function with a larger index. The index should be from 0 to n-1 where n is the number of the allocated output variables.
+The first parameter of `EnrollUserHistoryOutput` is the index of the user-defined variable, and the third is its name. If you need more history outputs, simply put a larger number in `AllocateUserHistoryOutput(n)` and enroll the output function with a larger index. The index should be from `0` to `n-1` where `n` is the number of the allocated output variables.
 
-A user-defined history output function receives the index of the output in the second parameter (e.g., iout = 0 means it is the first user-defined output, and iout = 1 means it is the second). Users can reuse the same output function using this parameter to control its behavior. For example, one can calculate the enclosed masses within different radii using the same function (e.g., r < 1 for iout = 0, r < 2 for iout = 1, ...).
+A user-defined history output function receives the index of the output in the second parameter (e.g., `iout = 0` means it is the first user-defined output, and `iout = 1` means it is the second). Users can reuse the same output function using this parameter to control its behavior. For example, one can calculate the enclosed masses within different radii using the same function (e.g., r < 1 for `iout = 0`, r < 2 for `iout = 1`, ...).
 
 ### Visualization Software
 See [[Analysis Tools]].
