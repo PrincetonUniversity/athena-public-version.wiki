@@ -1,3 +1,6 @@
+**(diagrams are from July 2017 version of code and are out of date)**
+
+
 The organizational structure of Athena++ is diagrammed in the following documents:
 
 - [[Object structure | images/athena_structure_objects.pdf]]: The relationships among all classes and structs in the code.
