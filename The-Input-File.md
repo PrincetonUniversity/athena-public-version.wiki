@@ -2,18 +2,18 @@
 Athena++ requires an input file containing runtime parameters. Usually this file is given the name `athinput.<problem-name>`, where `<problem-name>` is an identifier of the problem. Sample input files are provided in `inputs/`.
 
 Within the input file, parameters are grouped into named blocks, with the name of each block appearing on a single line within angle brackets, for example
-
+```
     <time>
     cfl_number = 0.4       # The Courant, Friedrichs, & Lewy (CFL) Number
     nlim       = -1        # cycle limit
     tlim       = 1.0       # time limit
-
+```
 Block names must always appear in angle brackets on a separate line (blank lines above and below the block names are not required, but can be used for clarity).
 
 Below each block name is a list of parameters, with syntax
-
+```
     parameter = value [# comments]
-
+```
 White space after the parameter name, after the `=`, and before the `#` character is ignored. Everything after (and including) the `#` character is also ignored. Only one parameter value can appear per line. Comment lines (i.e. lines beginning with `#`) are allowed for documentation purposes. Both block names and parameter names are case sensitive.
 
 ### List of Input Blocks and Parameters
@@ -34,7 +34,7 @@ White space after the parameter name, after the `=`, and before the `#` characte
   * `cfl_number` (**mandatory**) : the Courant, Friedrichs, & Lewy (CFL) Number
   * `nlim` (**mandatory**) : time step limit (-1 = infinity)
   * `tlim` (**mandatory**) : time limit in computing time
-  * `start_time` (optional) : time at the beginning of new or restarted simulation (default = 0)
+  * `start_time` (optional) : time at the beginning of new simulation (default = 0)
   * `integrator` (optional) : time-integration scheme. Choices:
     * `vl2` (*default*) : second-order accurate van Leer predictor-corrector scheme
     * `rk2` : second-order accurate Runge-Kutta/Heun's method
