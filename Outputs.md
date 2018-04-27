@@ -178,5 +178,13 @@ The first parameter of `EnrollUserHistoryOutput` is the index of the user-define
 
 A user-defined history output function receives the index of the output in the second parameter (e.g., `iout = 0` means it is the first user-defined output, and `iout = 1` means it is the second). Users can reuse the same output function using this parameter to control its behavior. For example, one can calculate the enclosed masses within different radii using the same function (e.g., r < 1 for `iout = 0`, r < 2 for `iout = 1`, ...).
 
+### Adding a New Output at Restart
+
+When restarting a simulation from a restart file, one can also update the run-time options by specifying an input file:
+```
+    > athena -r example.00010.rst -i athinput.new
+```
+An additional output file (e.g. `<output3>`) can be specified in this input file. The default for this case, is to start the file index at zero and to have the zeroth file be written to disk after the first hydro time step (i.e. one hydro step after the restart file). All subsequent files will be written when the mesh time passes an integer multiple of the output `dt`.
+
 ### Visualization Software
 See [[Analysis Tools]].
