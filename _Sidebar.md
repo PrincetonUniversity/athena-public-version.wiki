@@ -27,6 +27,7 @@
 * [[General Relativity]]
   * [[Arbitrary Coordinates]]
 * [[Shearing Box]]
+* [[Diffusion Processes]]
 
 **Programmer Guide**
 
