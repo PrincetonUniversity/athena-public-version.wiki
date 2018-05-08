@@ -10,15 +10,14 @@ The additional microphysics are enrolled in automatically through the following 
 
 
     <problem>
-    nuiso     = 0.01       # isotropic viscosity coefficient
-    nuani     = 0.0        # anisotropic viscosity coefficient
-    kiso      = 0.01       # isotropic thermal conduction coefficient
-    kani      = 0.0        # anisotropic thermal conduction coefficient
-    coef_o    = 0.01       # Ohmic resistivity coefficient
-    coef_a    = 0.0        # Ambipolar diffusion coefficient
+    nu_iso      = 0.01       # isotropic viscosity coefficient
+    nu_aniso    = 0.0        # anisotropic viscosity coefficient
+    kappa_iso   = 0.01       # isotropic thermal conduction coefficient
+    kappa_aniso = 0.0        # anisotropic thermal conduction coefficient
+    eta_ohm     = 0.01       # Ohmic resistivity coefficient
+    eta_ad      = 0.0        # Ambipolar diffusion coefficient
 
-
-Positive coefficients invoke the calculation of the corresponding physical processes. 
+Positive coefficients invoke the calculation of the corresponding physical processes. We note the anisotropic viscosity and thermal conduction are not implemented. 
 
 
 ### Algorithms
