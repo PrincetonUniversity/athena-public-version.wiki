@@ -21,5 +21,5 @@ Positive coefficients invoke the calculation of the corresponding physical proce
 
 
 ### Algorithms
-Currently all diffusion processes are calculated with the conservative form, the diffusion fluxes are directly added to the hydro and field flux in a non-operator-split way. In order to calculate the viscosity stress tensor, we make use of the covariant derivative of vectors, with the help of geometric scale factors and their derivatives. Please see [covariant derivative]() page for a summary of the general expressions and a table of the scale factors used in the code. 
+Currently all diffusion processes are calculated with the conservative form, the diffusion fluxes are directly added to the hydro and field flux in a non-operator-split way. In order to calculate the viscosity stress tensor, we make use of the covariant derivative of vectors, with the help of geometric scale factors and their derivatives. Please see [[Covariant Expressions for Vector and Tensor Operators]] page for a summary of the general expressions and a table of the scale factors used in the code. 
 
