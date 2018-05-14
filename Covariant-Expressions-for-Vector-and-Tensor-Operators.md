@@ -46,6 +46,6 @@ where <span>&Gamma;<sup>k</sup><sub>ij</sub></span> is the Christoffel symbol.
 ### Example
 For instance, the viscous stress tensor (neglecting the bulk viscosity) can be written as
 
-<span>&sigma;<sub>ij</sub> = -&rho; &nu;(v<sub>i; j</sub> + v<sub>j; i</sub> -&frac23; v<sup>k</sup><sub>;k</sub> g<sub>ij</sub> )<span>
+<span>&sigma;<sub>ij</sub> = -&mu;( v<sub>i; j</sub> + v<sub>j; i</sub> -&frac23; v<sup>k</sup><sub>;k</sub> g<sub>ij</sub> )<span>,
 
-which consists of two gradient and one divergence of velocity.
+where <span>&mu; = &rho; &nu;</span> is the dynamic viscosity. We find it consists of two gradient and one divergence of velocity which can all be calculated with above expressions. 
