@@ -41,11 +41,19 @@ where <span><b>F</b> = F<sub>i</sub> <b>&ecirc;<sub>i</sub></b> </span>, and
 ### Gradient of a vector (covariant derivative):
 <span>&nabla; <b>F</b> = [&#8706;(h<sub>i</sub>F<sub>i</sub>) / &#8706;x<sub>j</sub> - &Gamma;<sup>k</sup><sub>ij</sub> h<sub>k</sub> F<sub>k</sub>] (h<sub>i</sub> h<sub>j</sub>)<sup>-1</sup>  <b>&ecirc;<sub>i</sub></b> <b>&ecirc;<sub>j</sub></b> </span>,
 
-where <span>&Gamma;<sup>k</sup><sub>ij</sub></span> is the Christoffel symbol. 
+where <span>&Gamma;<sup>k</sup><sub>ij</sub></span> is the Christoffel symbol:
+
+<span>&Gamma;<sup>i</sup><sub>i i</sub> = (2h<sub>i</sub><sup>2</sup>)<sup>-1</sup> &#8706; h<sub>i</sub><sup>2</sup> / &#8706; x<sub>i</sub></span>
+
+<span>&Gamma;<sup>i</sup><sub>i j</sub> = &Gamma;<sup>i</sup><sub>j i</sub> = (2h<sub>i</sub><sup>2</sup>)<sup>-1</sup> &#8706; h<sub>i</sub><sup>2</sup> / &#8706; x<sub>j</sub></span>
+
+<span>&Gamma;<sup>i</sup><sub>j j</sub> = -(2h<sub>j</sub><sup>2</sup>)<sup>-1</sup> &#8706; h<sub>j</sub><sup>2</sup> / &#8706; x<sub>i</sub></span>
+
+<span>&Gamma;<sup>i</sup><sub>j k</sub> = 0</span>
 
 ### Example
 For instance, the viscous stress tensor (neglecting the bulk viscosity) can be written as
 
-<span>&sigma;<sub>ij</sub> = -&mu;( v<sub>i; j</sub> + v<sub>j; i</sub> -&frac23; v<sup>k</sup><sub>;k</sub> g<sub>ij</sub> )<span>,
+<span>&sigma;<sup>i</sup><sub>i i</sub> = -&mu;( v<sub>i; j</sub> + v<sub>j; i</sub> -&frac23; v<sup>k</sup><sub>;k</sub> g<sub>ij</sub> )<span>,
 
 where <span>&mu; = &rho; &nu;</span> is the dynamic viscosity. We find it consists of two gradient and one divergence of velocity which can all be calculated with above expressions. 
