@@ -47,7 +47,7 @@ where <span>&Gamma;<sup>k</sup><sub>ij</sub></span> is the Christoffel symbol:
 
 <span>&Gamma;<sup>i</sup><sub>i j</sub> = &Gamma;<sup>i</sup><sub>j i</sub> = (2h<sub>i</sub><sup>2</sup>)<sup>-1</sup> &#8706; h<sub>i</sub><sup>2</sup> / &#8706; x<sub>j</sub></span>
 
-<span>&Gamma;<sup>i</sup><sub>j j</sub> = -(2h<sub>j</sub><sup>2</sup>)<sup>-1</sup> &#8706; h<sub>j</sub><sup>2</sup> / &#8706; x<sub>i</sub></span>
+<span>&Gamma;<sup>i</sup><sub>j j</sub> = -(2h<sub>i</sub><sup>2</sup>)<sup>-1</sup> &#8706; h<sub>j</sub><sup>2</sup> / &#8706; x<sub>i</sub></span>
 
 <span>&Gamma;<sup>i</sup><sub>j k</sub> = 0</span>
 
