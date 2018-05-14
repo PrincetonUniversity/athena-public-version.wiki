@@ -38,7 +38,7 @@ where <span><b>F</b> = F<sub>i</sub> <b>&ecirc;<sub>i</sub></b> </span>, and
 ### Curl of a vector:
 <span>&nabla; &times; <b>F</b> = h<sub>k</sub> g<sup>-&frac12;</sup>; &varepsilon;<sub>kji</sub> &#8706;(h<sub>i</sub> F<sub>i</sub>) / &#8706;x<sub>j</sub> <b>&ecirc;<sub>i</sub></b></span>.
 
-### Gradient of a vector (convariant derivative):
+### Gradient of a vector (covariant derivative):
 <span>&nabla; <b>F</b> = [&#8706;(h<sub>i</sub>F<sub>i</sub>) / &#8706;x<sub>j</sub> - &Gamma;<sup>k</sup><sub>ij</sub> h<sub>k</sub> F<sub>k</sub>] (h<sub>i</sub> h<sub>j</sub>)<sup>-1</sup>  <b>&ecirc;<sub>i</sub></b> <b>&ecirc;<sub>j</sub></b> </span>,
 
 where <span>&Gamma;<sup>k</sup><sub>ij</sub></span> is the Christoffel symbol. 
