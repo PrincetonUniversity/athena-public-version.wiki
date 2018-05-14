@@ -25,7 +25,7 @@ where <span>h<sub>1</sub></span>,<span>h<sub>2</sub></span> and <span>h<sub>3</s
 ### Gradient of a scalar:
 <span>&nabla; &Phi; = &#8706;&Phi; / (h<sub>i</sub> &#8706;x<sub>i</sub>) <b>&ecirc;<sub>i</sub></b> </span>,
 
-with <span>i &isin; [x1,x2,x3]</span> and Einstein summation (the repeated indices are implicitly summed over) is assumed. 
+with <span>i &isin; [x1,x2,x3]</span> and assuming Einstein summation (the repeated indices are implicitly summed over). 
 
 
 ### Divergence of a vector:
