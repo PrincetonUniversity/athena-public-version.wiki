@@ -1,11 +1,5 @@
 The metric tensor for orthogonal coordinate systems reads
-<p align="center">
 ![metric_tensor](images/g_matrix.png)
-</p>
-
-<img align="center" width="100" src="/images/g_matrix.png">
-
-
 where <span>h<sub>1</sub></span>,<span>h<sub>2</sub></span> and <span>h<sub>3</sub></span> are scale factors or Lamé coefficients. Depending on the specific coordinate system, they take different forms (see Table-1 below).
 
 <div align="center">
