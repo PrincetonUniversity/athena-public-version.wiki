@@ -1,3 +1,5 @@
+This page summarizes the covariant expressions for vector and tensor operators used in athena++ (mostly viscosity and thermal conduction). Please see [Stone & Norman (1992)](http://adsabs.harvard.edu/abs/1992ApJS...80..753S) appendix A for details. 
+
 The metric tensor for orthogonal coordinate systems reads
 
 ![metric_tensor](images/g_matrix.png)
@@ -11,16 +13,39 @@ where <span>h<sub>1</sub></span>,<span>h<sub>2</sub></span> and <span>h<sub>3</s
 | :---:         |    :---:  |   :---:     |  :---:    |
 | <span>h<sub>1</sub></span>   | 1     | 1   | 1 |
 | <span>h<sub>2</sub></span>   | 1     | <span>r </span>   | <span>r </span> |
-| <span>h<sub>3</sub>=h<sub>31</sub>&middot; h<sub>32</sub></span>   | 1     | <span>1 </span>   | <span>r&middot;sin&theta; </span>  |
+| <span>h<sub>3</sub> = h<sub>31</sub> &middot;  h<sub>32</sub></span>   | 1     | <span>1 </span>   | <span>r &middot; sin&theta; </span>  |
 | <span>h<sub>31</sub></span>   | 1     | <span>1 </span>   | <span>r </span>  |
 | <span>h<sub>32</sub></span>   | 1     | <span>1 </span>   | <span>sin&theta; </span>  |
-| <span>&#8706;h<sub>2</sub>/&#8706;x<sub>1</sub></span> |  0 |  1  | 1  |
-| <span>&#8706;h<sub>31</sub>/&#8706;x<sub>1</sub></span> |  0 |  0  | 1  |
-| <span>&#8706;h<sub>32</sub>/&#8706;x<sub>2</sub></span> |  0 |  0  | <span>cos&theta;</span>  |
+| <span>&#8706;h<sub>2</sub> / &#8706;x<sub>1</sub></span> |  0 |  1  | 1  |
+| <span>&#8706;h<sub>31</sub> / &#8706;x<sub>1</sub></span> |  0 |  0  | 1  |
+| <span>&#8706;h<sub>32</sub> / &#8706;x<sub>2</sub></span> |  0 |  0  | <span>cos&theta;</span>  |
 
 </div>
 
+### Gradient of a scalar:
+<span>&nabla; &Phi; = &#8706;&Phi; / (h<sub>i</sub> &#8706;x<sub>i</sub>) <b>&ecirc;<sub>i</sub></b> </span>,
+
+with <span>i &isin; [x1,x2,x3]</span> and Einstein summation (the repeated indices are implicitly summed over) is assumed. 
 
 
+### Divergence of a vector:
+<span>&nabla; &middot; <b>F</b> = g<sup>-&frac12;</sup> &#8706;(g<sup>&frac12;</sup> F<sub>i</sub> / h<sub>i</sub>) / &#8706;x<sub>i</sub></span>,
 
-<span>&#8706;</span>
+where <span><b>F</b> = F<sub>i</sub> <b>&ecirc;<sub>i</sub></b> </span>, and 
+<span>g<sup>&frac12;</sup> = h<sub>1</sub>h<sub>2</sub>h<sub>3</sub></span>.
+
+
+### Curl of a vector:
+<span>&nabla; &times; <b>F</b> = h<sub>k</sub> g<sup>-&frac12;</sup>; &varepsilon;<sub>kji</sub> &#8706;(h<sub>i</sub> F<sub>i</sub>) / &#8706;x<sub>j</sub> <b>&ecirc;<sub>i</sub></b></span>.
+
+### Gradient of a vector (convariant derivative):
+<span>&nabla; <b>F</b> = [&#8706;(h<sub>i</sub>F<sub>i</sub>) / &#8706;x<sub>j</sub> - &Gamma;<sup>k</sup><sub>ij</sub> h<sub>k</sub> F<sub>k</sub>] (h<sub>i</sub> h<sub>j</sub>)<sup>-1</sup>  <b>&ecirc;<sub>i</sub></b> <b>&ecirc;<sub>j</sub></b> </span>,
+
+where <span>&Gamma;<sup>k</sup><sub>ij</sub></span> is the Christoffel symbol. 
+
+### Example
+For instance, the viscous stress tensor (neglecting the bulk viscosity) can be written as
+
+<span>&sigma;<sub>ij</sub> = -&rho; &nu;(v<sub>i; j</sub> + v<sub>j; i</sub> -&frac23; v<sup>k</sup><sub>;k</sub> g<sub>ij</sub> )<span>
+
+which consists of two gradient and one divergence of velocity.
