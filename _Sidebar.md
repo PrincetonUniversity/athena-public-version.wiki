@@ -34,3 +34,4 @@
 * [[Style Guide]]
 * [[Code Structure]]
 * [[Regression Testing]]
+* [[Continuous Integration]]
