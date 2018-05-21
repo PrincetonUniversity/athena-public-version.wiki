@@ -39,12 +39,21 @@ OpenMP is a standard shared-memory parallelization within a node. OpenMP paralle
 
 Also, you may need to set an environment parameter to specify the number of threads. Generally this is OMP_NUM_THREADS, but please check the documentation for your system.
 
-OpenMP parallelization is not very scalable. Usually you will get the best performance with 2 or 4 threads per process. Because these threads can share some data, especially the MeshBlock tree, it saves some memory. When you are running extremely large parallel simulations, this will be helpful.
+Unlike common implementation of OpenMP parallelization over loops, Athena++ uses more coarse-grained parallelization over MeshBlocks. Therefore, to use OpenMP parallelization, you have to assign MeshBlocks more than or equal to num_threads per MPI rank. In other words, each OpenMP thread must own at least one MeshBlock, similar to the flat MPI case. Compared to the common loop-based threading, our implementation performs better as it requires less synchronization. Moreover, this allows additional physics to be automatically parallelized as long as the code fits in the MeshBlock design.
+
+### Hybrid Parallelization
+Athena++ supports hybrid parallelization using both MPI and OpenMP. For this, a thread-safe MPI library supporting "MPI_THREAD_MULTIPLE" is required. Sometimes this feature can be enabled through an environmental variable. Please consult the documentation of the system you are using. Also, note that it is users' responsibility to keep the code such as the problem generator and user-defined functions (source, boundary, etc.) thread-safe. Access to the ParameterInput object is thread-safe.
 
 ### Note on Performance
 Generally speaking, larger MeshBlocks are better for performance, but it is a matter of balance between performance and time to get the solution. Using Haswell Xeon E5-2690v3 and Flat MPI parallelization using 24 processes / node, Athena++ can achieve about 7&times;10<sup>5</sup> cells per second per process for MHD (and almost twice for hydrodynamics) and its weak-scaling is almost perfect when 64<sup>3</sup> cells per process are used. In other words, one timestep takes less than 0.4 second in this situation. If the performance is significantly lower than these values, it means something is wrong.
 
 Generally, we recommend to use MeshBlocks with at least 32<sup>3</sup> cells, preferably 64<sup>3</sup> cells per process (thread). For [[Adaptive Mesh Refinement]], smaller MeshBlocks like 16<sup>3</sup> are useful allowing more flexibility, but if it is too small the overhead will become significant. However, these numbers depend on computers. Therefore we recommend you test the performance of your system before you start production runs.
+
+OpenMP parallelization is not very scalable in general. Generally speaking, we recommend to use flat-MPI or hybrid parallelization with a few (2-4) threads per core, except when you are using only one shared-memory node on which full OpenMP parallelization works fine. For CPUs with rich cores, such as Intel Xeon processors, flat-MPI parallelization often gives the best performance. Although modern CPUs support HyperThreading which allows you to launch more than one thread per core, usually you get no performance gain. On the other hand, for architectures with simpler cores but with fast hardware threads, including Intel Xeon Phi (Knights Landing; KNL) and IBM Blue Gene/Q (possibly newer POWER8/9 as well but we have not tested them), it is probably the best to launch a few threads per core (usually 4 for KNL and BG/Q) to keep the cores busy. Because OpenMP threads can share some data, especially the MeshBlock tree, it saves some memory. When you are running extremely large parallel simulations, this will be helpful. In short, hybrid parallelization is recommended only when one or more of the following conditions are met:
+* You are using CPUs with fast hardware threads (e.g. KNL and BG/Q).
+* You need to save memory foot print by sharing some resources.
+* Your system vendor requires it.
+
 
 #### Changes from the old Athena
 Because we completely redesigned the data structure, the domain decomposition is considerably different from Athena. In Athena, the number of processes in each direction was specified, or automatic decomposition was available. In Athena++, now a user must specify the MeshBlock size explicitly. Also, each MeshBlock is numbered using Z-ordering (Morton ordering). These changes are mainly for implementation of Adaptive Mesh Refinement.
