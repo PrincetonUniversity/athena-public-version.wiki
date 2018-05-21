@@ -1,67 +1,6 @@
 ### Parallel Simulations with Athena++
 Now let us move onto more practical simulations. In order to run larger simulations, parallelization is required. Athena++ is parallelized in two ways: shared-memory parallelization using OpenMP and distributed-memory parallelization using MPI. Hybrid parallelization mixing both is also possible. In this chapter, you will learn how to run parallel simulations. We do not cover how to set up the environment for parallel simulations; please consult your system administrator for that.
 
-### OpenMP Parallelization
-OpenMP is directive-based parallelization, and it can parallelize within a computing node. It is supported by many compilers without installing special software. Let us take a 3D MHD blast wave as an example.
-
-1\. Configure and compile the code with the -omp switch.
-```
-> cd ~/athena
-> python configure.py --prob blast -b --flux hlld -omp
-Your Athena++ distribution has now been configured with the following options:
-  Problem generator:       blast
-  Coordinate system:       cartesian
-  Equation of state:       adiabatic
-  Riemann solver:          hlld
-  Reconstruction method:   plm
-  Hydro integrator:        vl2
-  Magnetic fields:         ON
-  Special relativity:      OFF
-  General relativity:      OFF
-  Frame transformations:   OFF
-  Viscosity:               OFF
-  Compiler and flags:      g++  -O3 -fopenmp
-  Debug flags:             OFF
-  Linker flags:
-  MPI parallelism:         OFF
-  OpenMP parallelism:      ON
-  HDF5 Output:             OFF
-```
-
-2\. Move to a working directory and copy the sample input file.
-```
-> cd ~/work
-> cp ~/athena/inputs/mhd/athinput.blast .
-```
-
-3\. Edit the input file and set the number of OpenMP threads per process.
-```
-<mesh>
-...
-num_threads = 4         # Number of OpenMP threads per process
-```
-In this example, 4 threads will be launched. The best number of threads for OpenMP parallelization depends on the system and the size of the problem. Note that the problem size in this input file is relatively small.
-
-4\. Run the simulation as usual.
-
-    > ~/athena/bin/athena -i athinput.blast
-
-5\. Visualize the result.
-
-In this run, the code creates one VTK file per output time step. OpenMP parallelization does not affect the output at all, so you can visualize it as in the previous examples. Visualization of 3D data is explained at the end of this page.
-
-6\. Compare the performance by changing the number of threads
-
-At the end of the simulation, the code shows the time and performance achieved in the run.
-```
-cpu time used  = 2.86014892578125e+02
-zone-cycles/cpu_second = 2.97875406250000e+05
-
-omp wtime used = 7.46549757500034e+01
-zone-cycles/omp_wsecond = 1.14120725000000e+06
-```
-The omp wtime is the actual wall-clock time spent, and the cpu time is the total CPU time. So the ratio between these numbers is the speed-up achieved by the OpenMP parallelization. You need to compare these numbers and adjust it to obtain the best result. Again, how many threads per process (MPI rank) should be used depends on the system. We will come back to this issue later.
-
 ### MPI Parallelization
 OpenMP parallelization is shared-memory parallelization, which usually works only within one computing node. For larger simulations, distributed-memory parallelization is required. Message Passing Interface (MPI) is a de facto standard for this. To use MPI, you need to have MPI installed on your system. Most cluster systems at universities or supercomputers should have it, but sometimes you need to load modules. Please refer to the documentation for your system. Installation of MPI is beyond this tutorial.
 
@@ -170,12 +109,85 @@ and use it like
 
 5\. Visualization is covered below.
 
+### OpenMP Parallelization
+OpenMP is directive-based parallelization, and it can parallelize within a computing node. It is supported by many compilers without installing special software. Let us take a 3D MHD blast wave as an example.
+
+1\. Configure and compile the code with the -omp switch.
+```
+> cd ~/athena
+> python configure.py --prob blast -b --flux hlld -omp
+Your Athena++ distribution has now been configured with the following options:
+  Problem generator:       blast
+  Coordinate system:       cartesian
+  Equation of state:       adiabatic
+  Riemann solver:          hlld
+  Reconstruction method:   plm
+  Hydro integrator:        vl2
+  Magnetic fields:         ON
+  Special relativity:      OFF
+  General relativity:      OFF
+  Frame transformations:   OFF
+  Viscosity:               OFF
+  Compiler and flags:      g++  -O3 -fopenmp
+  Debug flags:             OFF
+  Linker flags:
+  MPI parallelism:         OFF
+  OpenMP parallelism:      ON
+  HDF5 Output:             OFF
+```
+
+2\. Move to a working directory and copy the sample input file.
+```
+> cd ~/work
+> cp ~/athena/inputs/mhd/athinput.blast .
+```
+
+3\. Edit the input file to set the domain decomposition and the number of OpenMP threads per process.
+
+We use the same domain decomposition for OpenMP parallelization as in the MPI case. You have to decompose the computing domain into smaller units called MeshBlocks. 
+```
+<mesh>
+nx1        = 64         # Number of zones in X1-direction
+...
+nx2        = 64         # Number of zones in X2-direction
+...
+nx3        = 64         # Number of zones in X3-direction
+...
+num_threads = 4         # Number of OpenMP threads per process
+
+<meshblock>
+nx1        = 64         # Number of zones in X1-direction per MeshBlock
+nx2        = 32         # Number of zones in X2-direction per MeshBlock
+nx3        = 32         # Number of zones in X3-direction per MeshBlock
+```
+In this example, the root grid size is 64^3 and 4 MeshBlock with 64x32x32 cells will be created. Also this example specifies 4 threads to be launched. Note that the number of MeshBlocks must be equal to or larger than the number of the threads. The best number of threads for OpenMP parallelization depends on the system and the size of the problem. Note that the problem size in this input file is relatively small.
+
+4\. Run the simulation as usual.
+
+    > ~/athena/bin/athena -i athinput.blast
+
+5\. Visualize the result.
+
+In this run, the code creates one VTK file per output time step per MeshBlock. You can combine the data into a single file using the HDF5 output. Visualization of 3D data is the same as the MPI case, and is explained at the end of this page.
+
+6\. Compare the performance by changing the number of threads
+
+At the end of the simulation, the code shows the time and performance achieved in the run.
+```
+cpu time used  = 2.86014892578125e+02
+zone-cycles/cpu_second = 2.97875406250000e+05
+
+omp wtime used = 7.46549757500034e+01
+zone-cycles/omp_wsecond = 1.14120725000000e+06
+```
+The omp wtime is the actual wall-clock time spent, and the cpu time is the total CPU time. So the ratio between these numbers is the speed-up achieved by the OpenMP parallelization. You need to compare these numbers and adjust it to obtain the best result. Again, how many threads per process (MPI rank) should be used depends on the system. We will come back to this issue later.
+
 ### Hybrid Simulation (not for beginners)
-OpenMP and MPI are different ways of parallelization, and they come with advantages and disadvantages. The major difference between them is the unit of decomposition (or granularity). While MPI parallelizes the code over MeshBlocks (i.e., one process owns one or more MeshBlocks), OpenMP does it within MeshBlocks (i.e., perform calculations on one MeshBlock using many threads). OpenMP parallelizes a program mainly based on loops using directives, and threads are launched, synchronized and merged frequently. Therefore it is relatively easy to implement but there is some overhead at every loop. On the other hand, MPI processes run independently once they are launched, and synchronize occasionally by messages and barriers. In terms of memory space, MPI processes are independent but OpenMP threads can share the data on the memory on the same node, so you may save some memory for shared data such as the MeshBlock tree.
+OpenMP and MPI are different ways of parallelization, but in Athena++ we use both parallelization methods similarly to parallelize over MeshBlocks. This coarse-grained threading gives better performance as it requires less synchronization compared to commonly-used loop-based threading.
 
 You can mix OpenMP and MPI. However, it is not trivial to achieve the maximum performance. On typical Intel processors (e.g. 2.5GHz Haswell Xeon), generally you should have at least 32<sup>3</sup> cells and preferably 64<sup>3</sup> cells per physical core for MHD simulations. Then you can launch 2 or 4 (or possibly 8) threads per process. The total number of threads per node should match with the number of *physical* cores per node (i.e., do not count "virtual cores" used in hyperthreading). For example, if there are 24 physical cores per node, you can run your program with 24 processes (flat MPI), 2 threads × 12 processes, 4 threads × 6 processes, or even 24 threads × 1 process (not recommended) per node. The best balance depends on problems and systems. For simplicity, we suggest starting with flat MPI parallelization (i.e., MPI only, without OpenMP).
 
-Note that, if you are using IBM BlueGene/Q, its CPU design is different from Intel. Therefore, you can and should use 2 or 4 threads (or MPI processes) per physical core. In other words, you can launch up to 64 threads (processes) per node in total.
+Note that, if you are using Intel Xeon Phi (Knights Landing) or IBM BlueGene/Q, its CPU design is different from Intel Xeon. Therefore, you can and should use 4 (or 2) threads (or MPI processes) per physical core.
 
 For example, suppose you want to run a simulation on a cluster that has 16 cores per node, and you want to use 16 nodes (256 cores), using 4 threads × 4 processes per node (64 processes in total). This can be done as follows:
 
@@ -199,10 +211,10 @@ num_threads = 4         # Number of OpenMP threads per process
 
 <meshblock>
 nx1        = 64         # Number of zones per MeshBlock in X1-direction
-nx2        = 64         # Number of zones per MeshBlock in X2-direction
-nx3        = 64         # Number of zones per MeshBlock in X3-direction
+nx2        = 32         # Number of zones per MeshBlock in X2-direction
+nx3        = 32         # Number of zones per MeshBlock in X3-direction
 ```
-This will produce 4×4×4 = 64 MeshBlocks, each process will own one MeshBlock, and each MeshBlock is processed by 4 threads.
+This will produce 4×8×8 = 256 MeshBlocks, each process will own 4 MeshBlocks, and each thread processes one MeshBlock.
 
 3\. Launch the program.
 
