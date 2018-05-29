@@ -10,3 +10,4 @@ Note: The latest Intel C++ compiler is recommended for use on Intel processors b
 * An MPI-2 (Message Passing Interface version 2) library is required to use distributed memory parallelism.
 * For hybrid parallelization using both MPI and OpenMP, a thread-safe MPI library supporting "MPI_THREAD_MULTIPLE" is needed. Sometimes this feature can be enabled through an environmental variable.
 * HDF5 outputs (which are essential for AMR) require an HDF library.
+* FFTW library is required to use FFT for the self-gravity solver and turbulence driving. 
