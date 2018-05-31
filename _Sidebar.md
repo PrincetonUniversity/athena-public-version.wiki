@@ -28,6 +28,9 @@
   * [[Arbitrary Coordinates]]
 * [[Shearing Box]]
 * [[Diffusion Processes]]
+* [[FFT]]
+  * [[Self Gravity with FFT]]
+  * [[Turbulence Driver]]
 
 **Programmer Guide**
 
