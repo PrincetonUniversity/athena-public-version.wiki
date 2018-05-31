@@ -1,7 +1,7 @@
 ### Self-Gravity with FFT
-Poisson's equation is solved using FFT assuming periodic BCs in all directions.
+Poisson's equation is solved using [[FFT]] assuming periodic BCs in all directions.
 
-### Regression Test (Jeans tests)
+### Regression Test (Jeans problem)
 
     > cd tst/regression/
     > ./run_tests.py grav
