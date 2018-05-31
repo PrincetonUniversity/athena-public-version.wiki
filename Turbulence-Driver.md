@@ -7,6 +7,6 @@ TurbulenceDriver generates velocity perturbations in Fourier space with a power 
     > cd bin/
     > ./athena -i ../inputs/hydro/athinput.turb problem/turb_flag=[1,2,3]
 
-The time evolution of kinetic energy should look like
+The time evolution of kinetic energy for each test case should look like 
 
 ![turb](images/turb.png)
