@@ -9,4 +9,4 @@ TurbulenceDriver generates velocity perturbations in Fourier space with a power 
 
 The time evolution of kinetic energy should look like
 
-![turb](images/turb)
+![turb](images/turb.png)
