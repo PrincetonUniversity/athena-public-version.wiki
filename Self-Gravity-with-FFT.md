@@ -1,8 +1,8 @@
 ### Self-Gravity with FFT
 A new `Gravity` class is constructed as a member of `MeshBlock`. The `Gravity` class contains the gravitational potential array `phi`. For the FFT gravity solver, boundary function is also separately set for `phi` (which is unnecessary for the multigrid gravity solver; see [[Self-Gravity with MultiGrid]]).
 
-A new `FFTGravityDriver` class is constructed and solves Poisson's equation using [[FFT]] assuming periodic BCs in all directions. `FFTGravityDriver::Solve()` function is called in the main loop at every substeps. The solver 
-* load density from to the FFT input array
+A new `FFTGravityDriver` class is constructed and solves Poisson's equation using [[FFT]] assuming periodic BCs in all directions. `FFTGravityDriver::Solve()` function is called in the main loop at every substeps:
+* loading density from MeshBlocks to the FFT input array
 * execute forward FFT
 * multiply kernel (-1/k^2; SetNormFactor() takes the `4*pi*G` factor into account)
 * execute backward FFT
