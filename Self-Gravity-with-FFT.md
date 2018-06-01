@@ -9,9 +9,9 @@ A new `FFTGravityDriver` class is constructed and solves Poisson's equation usin
 * retrieve the real part of the FFT output to `phi`
 * call gravity tasklist to send/recv boundary values
 
-The momentum source term due to the gravitational force is included in the flux calculation by adding the gravitational tensor. See `athena/src/hydro/gravity_fluxes.cpp`(athena/src/hydro/gravity_fluxes.cpp)
+The momentum source term due to the gravitational force is included in the flux calculation by adding the gravitational tensor. See [`athena/src/hydro/gravity_fluxes.cpp`](athena/src/hydro/gravity_fluxes.cpp)
 
-The energy source term due to the gravitational energy flux is separately added as a source term. See `athena/src/hydro/gravity_fluxes.cpp`(athena/src/hydro/gravity_fluxes.cpp)
+The energy source term due to the gravitational energy flux is separately added as a source term. See [`athena/src/hydro/gravity_fluxes.cpp`](athena/src/hydro/gravity_fluxes.cpp)
 
 ### Regression Test (Jeans problem)
 
