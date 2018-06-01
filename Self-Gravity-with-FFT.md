@@ -1,5 +1,17 @@
 ### Self-Gravity with FFT
-Poisson's equation is solved using [[FFT]] assuming periodic BCs in all directions.
+A new `Gravity` class is constructed as a member of `MeshBlock`. The `Gravity` class contains the gravitational potential array `phi`. For the FFT gravity solver, boundary function is also separately set for `phi` (which is unnecessary for the multigrid gravity solver; see [[Self-Gravity with MultiGrid]]).
+
+A new `FFTGravityDriver` class is constructed and solves Poisson's equation using [[FFT]] assuming periodic BCs in all directions. `FFTGravityDriver::Solve()` function is called in the main loop at every substeps. The solver 
+* load density from to the FFT input array
+* execute forward FFT
+* multiply kernel (-1/k^2; SetNormFactor() takes the `4*pi*G` factor into account)
+* execute backward FFT
+* retrieve the real part of the FFT output to `phi`
+* call gravity tasklist to send/recv boundary values (need to be cleaned up)
+
+The momentum source term due to the gravitational force is included in the flux calculation by adding the gravitational tensor. See `hydro/gravity_fluxes.cpp`
+
+The energy source term due to the gravitational energy flux is separately added as a source term. See `hydro/srcterm/self_gravity.cpp`
 
 ### Regression Test (Jeans problem)
 
