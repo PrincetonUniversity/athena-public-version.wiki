@@ -35,7 +35,7 @@ In order to use the user-defined boundary conditions, they must be enrolled in M
 First, the boundary condition function must be defined. This function has a certain prototype:
 
     void MyBoundary_ix1(MeshBlock *pmb, Coordinates *pco, AthenaArray<Real> &prim, FaceField &b,
-                        Real time, Real dt, int is, int ie, int js, int je, int ks, int ke);
+                        Real time, Real dt, int is, int ie, int js, int je, int ks, int ke, int ngh);
 
 And then enroll it:
 
@@ -43,25 +43,25 @@ And then enroll it:
 
 In Athena++, the boundary conditions are applied on the primitive variables and the face-centered magnetic fields. The conservative variables and cell-centered magnetic fields are automatically calculated.
 
-Here is the list of the loop limits for the boundary cells that should be filled in each direction (for the second-order scheme).
+Here is the list of the loop limits for the boundary cells that should be filled in each direction. For the loop limits (is, ie, etc.) and the number of the ghost cells (ngh), the values provided as the function parameters must be used instead of pmb->is, pmb->ie, etc. or NGHOST, because these vlues are adjusted accordingly for mesh refinement.
 
 | Primitives and Transverse B-fields | i-lower | i-upper | j-lower | j-upper | k-lower | k-upper |
 | ----:|:----:|:----:|:----:|:----:|:----:|:----:|
-| ix1  | is-2 | is-1 | js   | je   | ks   | ke   |
-| ox1  | ie+1 | ie+2 | js   | je   | ks   | ke   |
-| ix2  | is   | ie   | js-2 | js-1 | ks   | ke   |
-| ox2  | is   | ie   | je+1 | je+2 | ks   | ke   |
-| ix3  | is   | ie   | js   | je   | ks-2 | ks-1 |
-| ox3  | is   | ie   | js   | je   | ke+1 | ke+2 |
+| ix1  | is-ngh | is-1 | js   | je   | ks   | ke   |
+| ox1  | ie+1 | ie+ngh | js   | je   | ks   | ke   |
+| ix2  | is   | ie   | js-ngh | js-1 | ks   | ke   |
+| ox2  | is   | ie   | je+1 | je+ngh | ks   | ke   |
+| ix3  | is   | ie   | js   | je   | ks-ngh | ks-1 |
+| ox3  | is   | ie   | js   | je   | ke+1 | ke+ngh |
 
 
 | Normal B-fields | i-lower | i-upper | j-lower | j-upper | k-lower | k-upper |
 | ----:|:----:|:----:|:----:|:----:|:----:|:----:|
-| ix1  | is-2 | is-1 | js   | je   | ks   | ke   |
-| ox1  | ie+2 | ie+3 | js   | je   | ks   | ke   |
-| ix2  | is   | ie   | js-2 | js-1 | ks   | ke   |
-| ox2  | is   | ie   | je+2 | je+3 | ks   | ke   |
-| ix3  | is   | ie   | js   | je   | ks-2 | ks-1 |
-| ox3  | is   | ie   | js   | je   | ke+2 | ke+3 |
+| ix1  | is-ngh | is-1 | js   | je   | ks   | ke   |
+| ox1  | ie+2 | ie+ngh+1 | js   | je   | ks   | ke   |
+| ix2  | is   | ie   | js-ngh | js-1 | ks   | ke   |
+| ox2  | is   | ie   | je+2 | je+ngh+1 | ks   | ke   |
+| ix3  | is   | ie   | js   | je   | ks-ngh | ks-1 |
+| ox3  | is   | ie   | js   | je   | ke+2 | ke+ngh+1 |
 
 For details, see `src/bvals/outflow.cpp` (or `reflect.cpp`) and the Programmer Guide. Note that the `time` and `dt` parameters are intended for calculating time-dependent boundary conditions.
