@@ -1,7 +1,7 @@
 ### Mandatory requirements:
-* This is a Git repository, and therefore Git is required to clone a local version.
-* Athena++ is written in C++ and requires a C++ compiler such as `gcc` or `icc`.
-* The code is configured with a Python script, and so requires Python 2.7 (or above).
+* This is a Git repository, and therefore Git is required to clone a local version. The GitHub UI also offers the option to "Download ZIP" of the latest version of the repository on the main page, and packaged `.zip` and `.tar.gz` are regularly made available under Releases. 
+* Athena++ is written in C++ and requires a C++ compiler such as `g++`, `clang++`, or `icc`.
+* The code is configured with a Python script; therefore Python is required to effectively use the code. The configure script and auxiliary visualization and testing scripts support Python 2.7+ and Python 3.4+.
 
 Note: The latest Intel C++ compiler is recommended for use on Intel processors because it results in significantly better performance.  The IBM XLC and Cray CC compiler are also supported.
 
