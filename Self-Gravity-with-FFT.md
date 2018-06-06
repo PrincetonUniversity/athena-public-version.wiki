@@ -4,7 +4,7 @@ A new `Gravity` class is constructed as a member of `MeshBlock`. The `Gravity` c
 A new `FFTGravityDriver` class is constructed and solves Poisson's equation using [[FFT]] assuming periodic BCs in all directions. `FFTGravityDriver::Solve()` function is called in the main loop at every substeps:
 * loading density from MeshBlocks to the FFT input array
 * execute forward FFT
-* multiply kernel (-1/k^2; SetNormFactor() takes the `4*pi*G` factor into account)
+* multiply kernel (-1/k^2; SetNormFactor() takes the `four_pi_G` factor into account)
 * execute backward FFT
 * retrieve the real part of the FFT output to `phi`
 * call gravity tasklist to send/recv boundary values
@@ -19,11 +19,9 @@ The background mean density (`grav_mean_rho`) should be set in `Mesh::InitMeshDa
  
 ### Regression Test (Jeans problem)
 
-    > cd tst/regression/
     > ./run_tests.py grav
 
 ### Example
 
     > ./configure.py --prob=poisson -fft --grav=fft
-    > cd bin
     > ./athena -i ../inputs/hydro/athinput.poisson 
