@@ -30,6 +30,7 @@
 * [[Diffusion Processes]]
 * [[FFT]]
   * [[Self Gravity with FFT]]
+  * [[Self Gravity with Multigrid]]
   * [[Turbulence Driver]]
 
 **Programmer Guide**
