@@ -19,12 +19,12 @@ The background mean density (`grav_mean_rho`) should be set in `Mesh::InitMeshDa
  
 ### Regression Test (Jeans problem)
 ```
-cd tst/regression/
-./run_tests.py grav
+> cd tst/regression/
+> ./run_tests.py grav
 ```
 
 ### Example
 ```
-./configure.py --prob=poisson -fft --grav=fft
-./athena -i ../inputs/hydro/athinput.poisson 
+> ./configure.py --prob=poisson -fft --grav=fft
+> ./athena -i ../inputs/hydro/athinput.poisson 
 ```
