@@ -4,9 +4,9 @@ A new `Gravity` class is constructed as a member of `MeshBlock`. The `Gravity` c
 A new `FFTGravityDriver` class is constructed and solves Poisson's equation using [[FFT]] assuming periodic BCs in all directions. `FFTGravityDriver::Solve()` function is called in the main loop at every substeps:
 * loading density from MeshBlocks to the FFT input array
 * execute forward FFT
-* multiply kernel (-1/k^2; SetNormFactor() takes the `four_pi_G` factor into account)
+* multiply kernel (-k<sup>-2</sup>; `SetNormFactor()` takes the `four_pi_G` factor into account)
 * execute backward FFT
-* retrieve the real part of the FFT output to `phi`
+* retrieve the real part of the FFT output to <var>&#981;</var>
 * call gravity tasklist to send/recv boundary values
 
 The momentum source term due to the gravitational force is included in the flux calculation by adding the gravitational tensor. See `athena/src/hydro/gravity_fluxes.cpp`.
@@ -18,10 +18,13 @@ The gravitational constant (`four_pi_G`) should be set in `Mesh::InitMeshData` u
 The background mean density (`grav_mean_rho`) should be set in `Mesh::InitMeshData` using `SetMeanDensity` functions. For normal problems, this should be zero. For problems with the Jeans' swindle, this should be the initial mean density (see `athena/src/pgen/jeans.cpp`).
  
 ### Regression Test (Jeans problem)
-
-    > ./run_tests.py grav
+```
+cd tst/regression/
+./run_tests.py grav
+```
 
 ### Example
-
-    > ./configure.py --prob=poisson -fft --grav=fft
-    > ./athena -i ../inputs/hydro/athinput.poisson 
+```
+./configure.py --prob=poisson -fft --grav=fft
+./athena -i ../inputs/hydro/athinput.poisson 
+```
