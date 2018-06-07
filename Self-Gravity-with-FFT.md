@@ -9,13 +9,13 @@ A new `FFTGravityDriver` class is constructed and solves Poisson's equation usin
 * retrieve the real part of the FFT output to `phi`
 * call gravity tasklist to send/recv boundary values
 
-The momentum source term due to the gravitational force is included in the flux calculation by adding the gravitational tensor. See [`athena/src/hydro/gravity_fluxes.cpp`](../src/hydro/gravity_fluxes.cpp)
+The momentum source term due to the gravitational force is included in the flux calculation by adding the gravitational tensor. See `athena/src/hydro/gravity_fluxes.cpp`.
 
-The energy source term due to the gravitational energy flux is separately added as a source term. See [`athena/src/hydro/srcterm/gravity.cpp`](athena/src/hydro/srcterm/gravity.cpp)
+The energy source term due to the gravitational energy flux is separately added as a source term. See `athena/src/hydro/srcterm/gravity.cpp`.
 
 The gravitational constant (`four_pi_G`) should be set in `Mesh::InitMeshData` using `SetGravityConstant` or `SetFourPiG` function.
 
-The background mean density (`grav_mean_rho`) should be set in `Mesh::InitMeshData` using `SetMeanDensity` functions. For normal problems, this should be zero. For problems with the Jeans' swindle, this should be the initial mean density (see [`athena/src/pgen/jeans.cpp`](athena/src/pgen/jeans.cpp))
+The background mean density (`grav_mean_rho`) should be set in `Mesh::InitMeshData` using `SetMeanDensity` functions. For normal problems, this should be zero. For problems with the Jeans' swindle, this should be the initial mean density (see `athena/src/pgen/jeans.cpp`).
  
 ### Regression Test (Jeans problem)
 
