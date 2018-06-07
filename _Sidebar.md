@@ -39,3 +39,4 @@
 * [[Code Structure]]
 * [[Regression Testing]]
 * [[Continuous Integration (CI)]]
+* [[Performance]]
