@@ -43,11 +43,10 @@ The Athena FFT wrapper uses Athena's `Mesh` and `MeshBlock` information. `FFTDri
 * see below use cases for more practical usages
 
 ### Use Cases
-* [[Self-Gravity with FFT]] [`athena/src/gravity/fftgravity.cpp`](athena/src/gravity/fftgravity.cpp)
-* [[Turbulence Driver]] [`athena/src/fft/turblence.cpp`](athena/src/fft/turblence.cpp)
+* [[Self-Gravity with FFT]] `athena/src/gravity/fftgravity.cpp`
+* [[Turbulence Driver]] `athena/src/fft/turblence.cpp`
 
-The simplest example problem generator [`athena/src/pgen/fft.cpp`](athena/src/pgen/fft.cpp)
+The simplest example problem generator `athena/src/pgen/fft.cpp`
 
     > ./configure.py --prob=fft -fft
-    > make all -j
-    > cd bin/     > ./athena -i ../inputs/hydro/athinput.fft 
+    > ./athena -i ../inputs/hydro/athinput.fft 
