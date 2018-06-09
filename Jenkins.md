@@ -1,4 +1,3 @@
-### Jenkins
 [Jenkins](https://en.wikipedia.org/wiki/Jenkins_%28software%29) is an open source automation server written in Java. Plugins are used to manage functionalities and interfaces with a variety of VCS and other tools. Princeton University's Research Computing (RC) department operates a Jenkins server as a shared resource for computational projects and users on campus.
 
 The Jenkins setup for Athena++ is configured as two Projects in the `athena/` [Folder](https://www.cloudbees.com/products/cloudbees-jenkins-platform/team-edition/features/folders-plugin):
@@ -17,7 +16,7 @@ salloc -N1 -n4 --time=3:50:00 ./tst/ci/jenkins/run_jenkins_perseus.sh
 
 Currently, Jenkins is configured to use the Perseus cluster as the exclusive build environment for Athena++; four independent Build Executors are allocated to the projects under `perseus_kfelker`, but they are subject to the same queuing on Perseus as normal Slurm jobs. The Build Executor utilization of the two projects can be tracked at [Load Statistics](https://jenkins.princeton.edu/computer/perseus_kfelker/load-statistics).
 
-#### [Jenkins pull request builder plugin](https://wiki.jenkins.io/display/JENKINS/GitHub+pull+request+builder+plugin)
+### [Jenkins pull request builder plugin](https://wiki.jenkins.io/display/JENKINS/GitHub+pull+request+builder+plugin)
 The [@buildbot-princeton](https://github.com/buildbot-princeton) user is a bot on GitHub that interfaces with the Jenkins server at Princeton. It must always have Write access as a Collaborator in the repo in order to function properly. This bot may post comments on pull requests, and it will listen to replies in the comments from Jenkins project administrators and whitelisted users. The special command syntax is:
 * "ok to test" to accept this pull request for testing
 * "test this please" for a one time test run

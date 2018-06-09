@@ -41,5 +41,5 @@
 * [[Continuous Integration (CI)]]
   * [[Travis CI]]
   * [[Jenkins]]
-  * [[Using CI]]
+  * [[Using the CI infrastructure]]
 * [[Performance]]

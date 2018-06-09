@@ -1,4 +1,3 @@
-### Travis CI
 [Travis CI](https://travis-ci.com/) is a cloud-based, hosted
 ["Software as a Service" (SaaS)](https://en.wikipedia.org/wiki/Software_as_a_service) that provides continuous integration for projects hosted on GitHub. Travis CI offers free builds for open source projects in public repositories; the Athena++ private development repository receives two free concurrent builds under their Education program. Each job in a build is currently limited to 120 minutes under this plan
 <!-- The API and core is open-source; Travis CI used to fully open-source but turned into a company in 2012 -->
@@ -19,7 +18,7 @@ Any user who has access to the private Athena++ repository can view the Travis C
 As of 5/18/2018, the Travis CI GitHub App has replaced the deprecated GitHub Service + Webhook setup in the private Athena++ repository. The new interface supports the [GitHub Checks API](https://blog.github.com/2018-05-07-introducing-checks-api/), so the build environment, test stages, and build results for pull requests are summarized directly on GitHub. <!-- will this be extended to commits? -->
 An example for Athena++ can be seen [here](https://github.com/PrincetonUniversity/athena/runs/991733). Future customization will improve the annotations of failed builds. For example, it might provide a one line summary if the tests failed during the C++ style check for maximum line length <=90 versus during the compilation of a particular file in `pgen/`.
 
-#### [Travis CI: Building Pull Requests](https://docs.travis-ci.com/user/pull-requests/)
+### [Travis CI: Building Pull Requests](https://docs.travis-ci.com/user/pull-requests/)
 - This setting is toggled by **Build pushed pull requests** switch on the [Travis CI athena settings]( https://travis-ci.com/PrincetonUniversity/athena/settings)
 - Travis will only build a pull request if it can be merged without a merge conflict. Be sure to resolve any conflicts or rebase against the upstream (typically `master`) branch.
 - The pull request builder will always clone the latest version of a PR-- even if that changes between jobs in a build due to a new commit on the target branch or base branch.
