@@ -1,5 +1,4 @@
-### Using the CI infrastructure
-#### Viewing build statuses and detailed build logs
+### Viewing build statuses and detailed build logs
 For most Athena++ development, the user does not need to be concerned about the details of the continuous integration setup; the automated tools run silently in the background and will report one of the following status check symbols next to the commit, pull request, or branch:
 - **Pending**: yellow circle
 - **Passed**: green checkmark
@@ -14,12 +13,12 @@ The detailed build logs provide the console output of the automated test suite a
 
 Unlike Travis CI, the Jenkins server at PISciE requires a Jenkins account based on a [Princeton netID](http://www.princeton.edu/oit/students/getting-connected/), so you won't be able to view the build logs without one. Furthermore, access to the server is only available for connections behind the Princeton firewall and authenticated through the Central Authentication Service (CAS). Contact [David Luet](mailto:luet@Princeton.EDU) to request access to the Jenkins server and Read access for the Athena projects for your Princeton netID, especially if you work with vectorization or if your code often runs into problems with the Intel compiler. Princeton Research Computing also offers a [Jenkins Tutorial](http://jenkins-doc.princeton.edu/tutorial.html) and maintains a computing blog with [additional Jenkins information](https://oncomputingwell.princeton.edu/2018/01/triggering-a-jenkins-build-every-time-changes-are-pushed-to-a-git-branch-on-github/).
 
-#### Building pull requests
+### Building pull requests
 In addition to checking that any changes to `master` pass the tests, the CI servers can also be useful tools for iterative development of pull requests. Users are encouraged to open pull requests targeting the upstream `master` branch as soon as possible, even for incomplete feature branches. This will prompt Jenkins and Travis CI to immediately build a merged version of the pull request. Whenever new commits are added to the pull request's source branch, a new build is queued.
 
 See subsections on building pull requests in the [[Jenkins]] and [[Travis CI]] Wiki pages for details specific to each platform.
 
-#### Tips and tricks
+### Tips and tricks
 - `[ci skip]` or `[skip ci]` can be added anywhere to a commit message to [skip the Travis CI build](https://docs.travis-ci.com/user/customizing-the-build/#Skipping-a-build) for that commit.
   - `[skip ci]` will also prevent Jenkins jobs, by default. This keyword can be modified.
 
