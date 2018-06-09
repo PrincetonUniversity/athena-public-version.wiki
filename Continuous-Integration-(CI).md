@@ -8,7 +8,7 @@ Continuous integration may include many policies and tools, including the basic 
 Hereafter in this Wiki page, continuous integration will refer to the platforms and tools used for the **automated building and testing** of Athena++, also known as CI servers or build servers. While the initial setup and maintenance overhead of the build environment and automated testing suite are non-trivial, the costs are justified for collaborative software development on a project as large as Athena++.
 
 ### Setup summary
-Continuous integration for the Athena++ private GitHub repository is currently provided by Travis CI and a Jenkins server. Both services independently check:
+Continuous integration for the Athena++ private GitHub repository is currently provided by [[Travis CI]] and a [[Jenkins]] server. Both services independently check:
 - All tests in the [[Regression Testing]] framework to check code functionality
 - C++ and Python code <a href="https://en.wikipedia.org/wiki/Lint_(software)">linters</a> to ensure that conventions in the [[Style Guide]] are obeyed
 
@@ -28,7 +28,7 @@ Jenkins and Travis CI build statuses are reported through several channels:
 All of these settings are configurable.
 
 #### Summary and comparison of build environments
-Jenkins and Travis CI serve complementary roles in the testing of Athena++:
+[[Jenkins]] and [[Travis CI]] serve complementary roles in the testing of Athena++:
 - Jenkins runs tests on a single Linux cluster, but it has access to the extensive HPC libraries and tools that Princeton Research Computing offers, including [licensed software](https://researchcomputing.princeton.edu/software).
   - Therefore, the [[Regression Testing]] is run twice for each Jenkins build: once with open-source libraries and GCC, and once with Intel compilers and libraries.
 - As a cloud-based service, Travis CI offers a myriad of [virtualization environments](https://docs.travis-ci.com/user/reference/overview/#Virtualization-environments), but these isolated environments are (mostly) built from scratch for each build. All dependencies must be re-installed in either a Docker container or virtual machine (VM) image by the user's account that is subject to resource and permissions constraints.
