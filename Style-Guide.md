@@ -1,12 +1,12 @@
-Conforming to a consistent style is crucial for code clarity.  A clear and consistent style makes it easier for others to understand the implementation, and it may prevent bugs from being introduced into the source code.
+Conforming to a consistent style is crucial for code clarity.  A consistent style makes it easier for others to understand the implementation when reading the source code, and it may prevent bugs from being introduced into the codebase.
 
 Style is very personal, and there is no one "correct" style for all codes.  However, in Athena++, all developers should make a best faith effort to conform to the following style guidelines.
 
 ### C++ files
 The most important guidelines to follow when contributing to Athena++ source code are:
-* All code should conform to the C++(11) standard, and must compile with `g++`, `icc`, and `clang++` without warnings (sets of warning flags defined for each compiler in `tst/ci/set_warning_cflag.sh`).  Avoid all language extensions.
+* All code should conform to the C++11 standard, and it must compile with `g++`, `icc`, and `clang++` **without warnings** (sets of warning flags defined for each compiler in `tst/ci/set_warning_cflag.sh`). Avoid all language extensions.
 
-* All code must be thoroughly commented.  Use `//` (not `/* ... */`) for comments.  All `.cpp` files must begin with license boilerplate (as found in, e.g., `main.cpp`).  Final implementation should include [doxygen](http://www.stack.nl/~dimitri/doxygen/index.html) annotation of classes and functions.
+* All code must be thoroughly commented. Use `//` (not `/* ... */`) for comments.  All `.cpp` files must begin with license boilerplate (as found in, e.g., `main.cpp`). <!-- Final implementation should include [doxygen](http://www.stack.nl/~dimitri/doxygen/index.html) annotation of classes and functions. -->
 
 * Indent by 2 space characters, maximum line length of 90 characters, do not use tabs for indenting.
 
