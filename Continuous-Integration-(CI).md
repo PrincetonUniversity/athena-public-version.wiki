@@ -1,11 +1,11 @@
-[Continuous integration](https://en.wikipedia.org/wiki/Continuous_integration) (CI) is the software development practice of frequently integrating small code changes into a central repository. CI best practices often include automating the building, testing, and deploying of the application. Apart from avoiding the "integration hell" and merge conflicts that can occur when infrequently merging large sets of changes, adopting CI offers several advantages:
-- Bugs are detected quickly and fixed easily after they are introduced -> enabling improved developer collaboration
-- Lower testing costs -> save developer time and effort performing manual testing
-- Increased confidence in the stability and robustness of changes -> higher quality code
+[Continuous integration](https://en.wikipedia.org/wiki/Continuous_integration) (CI) is the software development practice of frequently integrating small code changes into a central repository. CI best practices often include automating the building, testing, and deploying of the application. Apart from avoiding the "integration hell" and merge conflicts that can occur when infrequently adding large sets of changes, adopting CI offers several advantages:
+- Bugs are detected quickly and fixed easily after they are introduced -> improving developer collaboration
+- Lower testing costs -> saving developer time and effort performing manual testing
+- Increased confidence in the stability and robustness of changes -> allowing developers to focus on writing higher quality code
 
 Continuous integration may include many policies and tools, including the basic use of a version control system (VCS) / source control management (SCM) setup such as Git. Above all, it is a [cultural commitment from the developers](https://www.atlassian.com/continuous-delivery/how-to-get-to-continuous-integration) to commit changes frequently, fix broken code immediately, and write and maintain tests that cover all aspects of the project. See [Agile Alliance: Continuous Integration](https://www.agilealliance.org/glossary/continuous-integration) and [Travis CI: What is CI?][1] for more info.
 
-Hereafter in this Wiki page, continuous integration will refer to the platforms and tools used for the **automated testing** of Athena++, also known as CI servers or build servers. While the initial setup and maintenance overhead of the build environment and automated testing suite are non-trivial, the benefits for a large software project such as Athena++ merit the costs.
+Hereafter in this Wiki page, continuous integration will refer to the platforms and tools used for the **automated building and testing** of Athena++, also known as CI servers or build servers. While the initial setup and maintenance overhead of the build environment and automated testing suite are non-trivial, the costs are justified for collaborative software development on a project as large as Athena++.
 
 ### Setup summary
 Continuous integration for the Athena++ private GitHub repository is currently provided by Travis CI and a Jenkins server. Both services independently check:
