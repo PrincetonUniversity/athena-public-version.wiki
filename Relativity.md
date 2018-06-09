@@ -1,21 +1,21 @@
 ### Special Relativity (SR)
 
 Special relativistic dynamics can be enabled with the `-s` configure option. For example, to compile the code for a relativistic MHD shock tube, we can use the following commands:
-
+```
     > cd ~/athena
     > python configure.py -sb --prob gr_shock_tube --coord cartesian
     > make clean
     > make -j
-
+```
 Here we combine the `-s -b` flags into one to save on typing. Note that the plain "shock_tube" problem generator does not support relativity; the "gr_shock_tube" does however. We specify the default Cartesian coordinates for clarity. All coordinate systems that work for Newtonian dynamics work for SR as well. In fact, these are the only coordinates that can be used with SR. In particular, "Minkowski" coordinates are reserved for exercising the full machinery of general relativity (below) with a trivial metric. The `-s` flag changes the equation of state and Riemann solver to be compatible with relativity, but the rest of the code (time integrator, reconstruction algorithm, etc.) remains unchanged.
 
 Now we can run the code. Several SR-specific input files are included in the repository. Here we will run one of the shock tubes from [[Mignone, Ugliano, & Bodo 2009|http://adsabs.harvard.edu/abs/2009MNRAS.393.1141M]].
-
+```
     > cd ~/work
     > ~/athena/bin/athena -i ~/athena/inputs/mhd_sr/athinput.mub_1
-
+```
 As with the [[Newtonian shock tube example|1D Shock Tube]], this input file will produce .tab files. We can use the [[Python data reader|Reading Data into Python]] to read these files and plot the data:
-
+```
     > python
     python> import sys
     python> import matplotlib.pyplot as plt
@@ -26,6 +26,7 @@ As with the [[Newtonian shock tube example|1D Shock Tube]], this input file will
     python> plt.plot(data[0,0,:,0], data[0,0,:,1], 'b-', label='D')
     python> plt.legend()
     python> plt.show()
+```
 
 ![SR shock tube](images/sr_shock.png)
 
@@ -38,12 +39,12 @@ General relativity can be enabled with the `-g` configure flag. This and `-s` ar
 For a demonstration, we will set up a hydrodynamic equilibrium torus around a spinning black hole as per [[Fishbone & Moncrief 1976|http://adsabs.harvard.edu/abs/1976ApJ...207..962F]], seeded with a weak magnetic field. Because general-relativistic problems are very often global problems in spherical-like coordinates, mesh refinement is critical to performance if one wishes to resolve the equatorial plane. Here we will employ static mesh refinement, and therefore HDF5 output. (See also the [[tutorial on mesh refinement|SMR and AMR]].)
 
 First we configure and compile the code.
-
+```
     > cd ~/athena
     > python configure.py -gtb --prob gr_torus --coord kerr-schild --flux hlle -hdf5
     > make clean
     > make -j
-
+```
 Note the GR (`-g`) and MHD (`-b`) flags. We also include `-t`, which performs a frame transformation at each Riemann problem, allowing the use of advanced SR-enabled Riemann solvers. This does not matter for the choice of HLLE, but one can easily change the above configuration from HLLE to HLLD. Here we specify the spherical-like Kerr-Schild coordinates, which describe Kerr spacetime. We omit MPI for simplicity, but in practice one will need many processes to evolve such a global simulation.
 
 Next we modify an input file and run the code just far enough for it to output the initial conditions.
@@ -80,7 +81,7 @@ nx3 = 16
 ```
 
 MeshBlocks that are very thin in the theta-direction are often necessary in order to de-refine near the poles and keep the timestep large. We must also specify some refinement criterion. Add the following to the input file:
-
+```
     <refinement1>
     level = 2
     x1min = 1.0783882181415012
@@ -89,17 +90,17 @@ MeshBlocks that are very thin in the theta-direction are often necessary in orde
     x2max = 2.454369260617026
     x3min = 0.0
     x3max = 6.283185307179586
-
+```
 These values are chosen to create two levels of refinement while still keeping the poles at the root level. Finally, we can easily add spin to the black hole by modifying the `a` coordinate parameter:
-
+```
     <coord>
     ...
     a = 0.9375
-
+```
 We can now run the code:
-
+```
     > ~/athena/bin/athena -i athinput.fm_torus
-
+```
 Even though there are 660 MeshBlocks, we are not taking any timesteps, and so the code can run on 1 core in a few seconds.
 
 There should now be two output files, `fm_torus.prim.00000.athdf` and `fm_torus.prim.00000.athdf.xdmf`. The data is in the former, while the latter is used by VisIt to read the former.
