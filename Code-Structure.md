@@ -1,4 +1,4 @@
-**(diagrams are from July 2017 version of code and are out of date)**
+(**_Note_:** *diagrams are from a version of code from July 2017 and are currently out of date*)
 
 
 The organizational structure of Athena++ is diagrammed in the following documents:
