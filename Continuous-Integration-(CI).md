@@ -27,7 +27,7 @@ Jenkins and Travis CI build statuses are reported through several channels:
 
 All of these settings are configurable.
 
-#### Summary and comparison of build environments
+#### Comparison of build environments
 [[Jenkins]] and [[Travis CI]] serve complementary roles in the testing of Athena++:
 - Jenkins runs tests on a single Linux cluster, but it has access to the extensive HPC libraries and tools that Princeton Research Computing offers, including [licensed software](https://researchcomputing.princeton.edu/software).
   - Therefore, the [[Regression Testing]] is run twice for each Jenkins build: once with open-source libraries and GCC, and once with Intel compilers and libraries.
