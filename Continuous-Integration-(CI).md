@@ -27,48 +27,8 @@ Jenkins and Travis CI build statuses are reported through several channels:
 
 All of these settings are configurable.
 
-#### Travis CI
-
-[Travis CI](https://travis-ci.com/) is a cloud-based, hosted
-["Software as a Service" (SaaS)](https://en.wikipedia.org/wiki/Software_as_a_service) that provides continuous integration for projects hosted on GitHub. Travis CI offers free builds for open source projects in public repositories; the Athena++ private development repository receives two free concurrent builds under their Education program. Each job in a build is currently limited to 120 minutes under this plan
-<!-- The API and core is open-source; Travis CI used to fully open-source but turned into a company in 2012 -->
-<!-- TODO: add instructions about 30 min interactive debug sessions? -->
-
-[Customizing the Build](https://docs.travis-ci.com/user/customizing-the-build) is defined completely in the hidden file `.travis.yml` in the root directory of the repository. The file is written in [YAML](https://en.wikipedia.org/wiki/YAML), a data serialization language (similar to JSON) that is commonly used for configuration files. This file is largely used to define the [phases and jobs](https://docs.travis-ci.com/user/for-beginners/#Builds%2C-Jobs%2C-Stages-and-Phases) in the build lifecycle from `install`-ing dependencies, to calling the test `script`, to defining the follow-up actions for `after_success` and `after_failure`.
-<!-- TODO: add Build Stages (Beta): https://docs.travis-ci.com/user/build-stages/ -->
-
-The actual regression tests are called during the `script` phase in `tst/ci/travis/run_tests_travis.sh`, a Bash script executed with `set -e` so that the script exits immediately after the first error. Additional helper scripts for installing library dependencies FFTW, MPICH, and OpenMPI are located in `tst/ci/travis/`. All Travis CI files are version controlled with Athena++ so that the build configuration details are never lost and can safely evolve with the source code.
-
-Any user who has access to the private Athena++ repository can view the Travis CI builds directly on https://travis-ci.com. From [Travis CI: Who has access to the builds?](https://docs.travis-ci.com/user/travis-ci-for-private/#Who-has-access-to-the-builds%3F):
-> Access rights on Travis CI is based on the access rights on GitHub:
- - Users that can access a repository on GitHub can see the build status and logs on Travis CI.
- - Users that can push to a repository on GitHub can trigger, cancel and restart builds, and change its settings.
- - Users that have admin access to a repository on GitHub can enable/disable it on Travis CI.
-
-As of 5/18/2018, the Travis CI GitHub App has replaced the deprecated GitHub Service + Webhook setup in the private Athena++ repository. The new interface supports the [GitHub Checks API](https://blog.github.com/2018-05-07-introducing-checks-api/), so the build environment, test stages, and build results for pull requests are summarized directly on GitHub. <!-- will this be extended to commits? -->
-An example for Athena++ can be seen [here](https://github.com/PrincetonUniversity/athena/runs/991733). Future customization will improve the annotations of failed builds. For example, it might provide a one line summary if the tests failed during the C++ style check for maximum line length <=90 versus during the compilation of a particular file in `pgen/`.
-
-#### Jenkins
-[Jenkins](https://en.wikipedia.org/wiki/Jenkins_%28software%29) is an open source automation server written in Java. Plugins are used to manage functionalities and interfaces with a variety of VCS and other tools. Princeton University's Research Computing (RC) department operates a Jenkins server as a shared resource for computational projects and users on campus.
-
-The Jenkins setup for Athena++ is configured as two Projects in the `athena/` [Folder](https://www.cloudbees.com/products/cloudbees-jenkins-platform/team-edition/features/folders-plugin):
-- `PrincetonUniversity_athena_jenkins_commit` automatically tracks, builds, and tests any commits pushed to the `master` branch on PrincetonUniversity/athena
-- `PrincetonUniversity_athena_jenkins_PR` automatically builds any pull requests targeting `master` opened by whitelisted authors on PrincetonUniversity/athena
-
-As of June 2018, there is no GitHub App for Jenkins integration; the server primarily interacts with GitHub via [Webhooks](https://help.github.com/articles/about-webhooks/) that deliver messages triggered by certain activities on the repository. They are configured by Athena++ repository administrators under [Settings > Webhooks](https://github.com/PrincetonUniversity/athena/settings/hooks).
-
-Both project configurations at https://jenkins.princeton.edu/ are version controlled via  a Git repository that the Jenkins server administrator (David Luet) controls. The Jenkins server merely orchestrates the automation of the build and testing cycle; the actual build jobs run on slave nodes that can be configured on most of the PICSciE clusters.
-The build consists of executing the following command through the [Slurm Workload Manager](https://en.wikipedia.org/wiki/Slurm_Workload_Manager) on the worker computer:
-```bash
-#!/usr/bin/env bash
-export BASH_ENV=$HOME/.bashenv
-salloc -N1 -n4 --time=3:50:00 ./tst/ci/jenkins/run_jenkins_perseus.sh
-```
-
-Currently, Jenkins is configured to use the Perseus cluster as the exclusive build environment for Athena++; four independent Build Executors are allocated to the projects under `perseus_kfelker`, but they are subject to the same queuing on Persues as normal Slurm jobs. The Build Executor utilization of the two projects can be tracked at [Load Statistics](https://jenkins.princeton.edu/computer/perseus_kfelker/load-statistics).
-
 #### Summary and comparison of build environments
-The below table summarizes a rough division of build environment and test configuration types between the Travis CI and Jenkins services.
+The below table summarizes the rough division of build environments between the Travis CI and Jenkins services.
 
 *Last updated on 6/8/2018.*
 
@@ -123,24 +83,9 @@ Unlike Travis CI, the Jenkins server at PISciE requires a Jenkins account based 
 #### Building pull requests
 In addition to checking that any changes to `master` pass the tests, the CI servers can also be useful tools for iterative development of pull requests. Users are encouraged to open pull requests targeting the upstream `master` branch as soon as possible, even for incomplete feature branches. This will prompt Jenkins and Travis CI to immediately build a merged version of the pull request. Whenever new commits are added to the pull request's source branch, a new build is queued.
 
-[**Travis CI: Building Pull Requests**](https://docs.travis-ci.com/user/pull-requests/)
-
-- This setting is toggled by **Build pushed pull requests** switch on the [Travis CI athena settings]( https://travis-ci.com/PrincetonUniversity/athena/settings)
-- Travis will only build a pull request if it can be merged without a merge conflict. Be sure to resolve any conflicts or rebase against the upstream (typically `master`) branch.
-- The pull request builder will always clone the latest version of a PR-- even if that changes between jobs in a build due to a new commit on the target branch or base branch.
-- The testing scripts can refer to the environment variable `$TRAVIS_PULL_REQUEST` to create conditional test steps. Similarly, `$TRAVIS_BRANCH` can be used, but it should not be relied upon in pull request builds.
-- Currently, Travis CI is setup with Auto Cancellation of both branch and pull request builds. When new commits trigger builds in either queue, any builds currently waiting in the queue are cancelled.
-
-[**Jenkins pull request builder plugin**](https://wiki.jenkins.io/display/JENKINS/GitHub+pull+request+builder+plugin)
-
-The [@buildbot-princeton](https://github.com/buildbot-princeton) user is a bot on GitHub that interfaces with the Jenkins server at Princeton. It must always have Write access as a Collaborator in the repo in order to function properly. This bot may post comments on pull requests, and it will listen to replies in the comments from Jenkins project administrators and whitelisted users. The special command syntax is:
-* "ok to test" to accept this pull request for testing
-* "test this please" for a one time test run
-* "add to whitelist" to add the author to the whitelist
-* "retest this please" to start a new build
+See subsections on building pull requests in the [[Jenkins]] and [[Travis CI]] Wiki pages for details specific to each platform. 
 
 #### Tips and tricks
-
 - `[ci skip]` or `[skip ci]` can be added anywhere to a commit message to [skip the Travis CI build](https://docs.travis-ci.com/user/customizing-the-build/#Skipping-a-build) for that commit.
   - `[skip ci]` will also prevent Jenkins jobs, by default. This keyword can be modified.
 
