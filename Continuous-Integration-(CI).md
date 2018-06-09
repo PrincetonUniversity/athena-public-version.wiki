@@ -12,12 +12,13 @@ Continuous integration for the Athena++ private GitHub repository is currently p
 - All tests in the [[Regression Testing]] framework to check code functionality
 - Code <a href="https://en.wikipedia.org/wiki/Lint_(software)">linters</a> to ensure that conventions in the [[Style Guide]] are obeyed
 
-In order to test as many potential user environments as possible, these test are repeated using a mix of compilers and library versions. All CI-specific files are located in `tst/ci/` folder and the `.travis.yml` hidden file in the root directory. All CI files are excluded from the public version of the code.
+In order to test as many potential user environments as possible, these test are repeated using a mix of compilers and library versions. All CI-specific files are located in `tst/ci/` folder and the `.travis.yml` hidden file in the root directory. All CI files are automatically excluded from the public version of the code when releases are created using the scripts in `pub/` directory (also excluded from public releases).
 
 Builds are triggered on both platforms whenever:
 1. A pull request targeting the `master` branch is opened or updated with new commits
 2. Commits are pushed to `master`
-3. Manually triggered on the platforms (or by [comment commands](https://github.com/jenkinsci/ghprb-plugin/blob/master/README.md) in the Jenkins Pull Request builder)
+3. A user manually triggers builds directly on the platforms (or by [comment commands](https://github.com/jenkinsci/ghprb-plugin/blob/master/README.md) in the Jenkins Pull Request builder)
+<!-- the new GitHub Checks API also enables manually restarting builds for Travis CI on GitHub -->
 
 Jenkins and Travis CI build statuses are reported through several channels:
 * Pending, passing, or failing status is directly to the repository via the [GitHub status checks](https://help.github.com/articles/about-status-checks/) and the new Checks API tab (Travis CI builds of pull requests only)
@@ -29,7 +30,7 @@ All of these settings are configurable.
 #### Travis CI
 
 [Travis CI](https://travis-ci.com/) is a cloud-based, hosted
-["Software as a Service" (SaaS)](https://en.wikipedia.org/wiki/Software_as_a_service) that provides continuous integration for projects hosted on GitHub. Travis CI offers free builds for open source projects in public repositories; the Athena++ private development repository receives two free concurrent builds under their Education program. Each job in a build is currently limited to 120 minutes.
+["Software as a Service" (SaaS)](https://en.wikipedia.org/wiki/Software_as_a_service) that provides continuous integration for projects hosted on GitHub. Travis CI offers free builds for open source projects in public repositories; the Athena++ private development repository receives two free concurrent builds under their Education program. Each job in a build is currently limited to 120 minutes under this plan
 <!-- The API and core is open-source; Travis CI used to fully open-source but turned into a company in 2012 -->
 <!-- TODO: add instructions about 30 min interactive debug sessions? -->
 
@@ -112,7 +113,7 @@ For most Athena++ development, the user does not need to be concerned about the 
 
 Clicking the status check symbol will list the individual status check symbols for both Jenkins and Travis CI along with links to the build logs on the CI servers, e.g.:
 
-[[./images/github_status_checks_master.png]]
+![Athena++ GitHub status checks example](./images/github_status_checks_master.png)
 
 The detailed build logs provide the console output of the automated test suite and should be consulted when a build is marked as failed in order to debug the code. In addition, the `README.md` in the project's root directory contains GitHub badges displayed on the main page of the repository. The clickable badges show the current states of the `master` branch builds on both platforms.
 <!-- github.com is whitelisted for the Jenkins server, so this Badge status is automatically updated without being behind the Princeton firewall -->
