@@ -1,9 +1,9 @@
 ### FFT wrapper
-The Athena FFT wrapper is designed to use [FFTW3](http://www.fftw.org) for serial FFT and [Plimpton's library](http://www.sandia.gov/~sjplimp/docs/fft/README.html) for parallel FFT (again utilizing FFTW3 for the underlying serial FFT). 
+The Athena FFT wrapper is designed to use [FFTW3](http://www.fftw.org) for serial FFT and [Plimpton's library](http://www.sandia.gov/~sjplimp/docs/fft/README.html) for parallel FFT (again utilizing FFTW3 for the underlying serial FFT).
 * Currently, only works on uniform grids without refinement
 * Can have multiple `MeshBlocks` per processor
 * Supports any domain decomposition, but the best performance is expected for pencil decomposition
-* [FFTW3 library](http://www.fftw.org) is required whenever using `-fft` configuration flag
+* [FFTW3 library](http://www.fftw.org) is required whenever using the `-fft` configuration flag. The library does not need to be built with `--with-mpi`, since only the serial functionality is used in Athena++
 
 To use FFT, configure the code with the `-fft` flag, and specifyg the exact `--fftw_path [path_to_FFTW_library]` if the library is not in the default linker search path. For example,
 ```
@@ -12,22 +12,22 @@ To use FFT, configure the code with the `-fft` flag, and specifyg the exact `--f
 
 ### FFT Driver and Block
 The Athena FFT wrapper uses Athena's `Mesh` and `MeshBlock` information. `FFTDriver` class is initialized with `Mesh`. `FFTBlock` corresponds to `MeshBlock` conceptually, but for the parallel FFT each processor can have only one `FFTBlock` with an extent corresponding to the entire `MeshBlocks` in the processor. `LoadSource()/RetrieveResult()` member functions can automatically populate an input/output array to/from `FFTBlock` with `LogicalLocation` and `RegionSize` information of `MeshBlock` (see below).
-    
+
 ### Example Calling Sequence (MeshBlock/processor=1)
 ```c++
     FFTDriver *pfftd;
     pfftd = new FFTDriver(pMesh, pin);
-    // initialize FFTBlocks. With true, it will set the `norm_factor_=1/gcnt_` that to be multiplied for the backward FFT. 
+    // initialize FFTBlocks. With true, it will set the `norm_factor_=1/gcnt_` that to be multiplied for the backward FFT.
     // can be done separtely `pfftd->pmy_fb->SetNormFactor(norm)`
-    pfftd->InitializeFFTBlock(true); 
+    pfftd->InitializeFFTBlock(true);
     // automatic creation of forward/backward FFT plans
     pfftd->QuickCreatePlan();
 
     FFTBlock *pfft = pfftd->pmy_fb;
-    
+
     LogicalLocation &loc = pblock->loc;
     RegionSize &block_size = pblock->block_size;
-    
+
     // src array will be loaded to pfft->in_
     // 1 for real, 2 for complex (real, imaginary) src array
     pfft->LoadSource(src,1,NGHOST,loc,block_size);
@@ -50,5 +50,5 @@ The Athena FFT wrapper uses Athena's `Mesh` and `MeshBlock` information. `FFTDri
 The simplest example problem generator is located in `athena/src/pgen/fft.cpp`
 ```
     > ./configure.py --prob=fft -fft
-    > ./athena -i ../inputs/hydro/athinput.fft 
+    > ./athena -i ../inputs/hydro/athinput.fft
 ```
