@@ -10,6 +10,7 @@ Note: The latest Intel C++ compiler is recommended for use on Intel processors b
 * An MPI-2 (Message Passing Interface version 2) library is required to use distributed memory parallelism.
 * For hybrid parallelization using both MPI and OpenMP, a thread-safe MPI library supporting `MPI_THREAD_MULTIPLE` is needed. Sometimes this feature can be enabled through an environmental variable.
 * HDF5 outputs (which are essential for AMR) require an HDF library.
+  * The library must be configured for Parallel HDF5 (PHD5) if the solver uses MPI. See [HDF5 Format] for details.
 * FFTW library is required to use FFT for the self-gravity solver and turbulence driving for serial and parallel simulations. 
   * Note, Athena++ is packaged with Plimpton's library for parallel FFT when running the solver with MPI, but it is configured to use FFTW's serial FFT for the underlying operations.
 
