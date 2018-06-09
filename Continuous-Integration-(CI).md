@@ -3,7 +3,7 @@
 - Lower testing costs; saved developer effort in manual testing
 - Increased confidence in the stability and robustness of changes leads to higher quality code
 
-Continuous integration may include many policies and tools, including the basic use of a version control system (VCS) / source control management (SCM) setup such as Git. Above all, it is a [cultural commitment from the developers](https://www.atlassian.com/continuous-delivery/how-to-get-to-continuous-integration) to commit changes frequently, fix broken code immediately, and write and maintain tests that cover all aspects of Athena++. See [Agile Alliance: Continuous Integration](https://www.agilealliance.org/glossary/continuous-integration) and [Travis CI: What is CI?](https://docs.travis-ci.com/user/for-beginners/#What-is-Continuous-Integration-(CI) for more info.
+Continuous integration may include many policies and tools, including the basic use of a version control system (VCS) / source control management (SCM) setup such as Git. Above all, it is a [cultural commitment from the developers](https://www.atlassian.com/continuous-delivery/how-to-get-to-continuous-integration) to commit changes frequently, fix broken code immediately, and write and maintain tests that cover all aspects of Athena++. See [Agile Alliance: Continuous Integration](https://www.agilealliance.org/glossary/continuous-integration) and [Travis CI: What is CI?][1] for more info.
 
 Hereafter in this Wiki page, continuous integration will refer to the platforms and tools used for the **automated testing** of Athena++, also known as CI servers or build servers. While the initial setup and maintenance overhead of the build environment and automated testing suite are non-trivial, the benefits for a large software project such as Athena++ merit the costs.
 
@@ -24,45 +24,49 @@ Jenkins and Travis CI build statuses are reported through several channels:
 * Finished test results are posted to the Slack workspace's `#development` channel
 * Build failures (with attached logs) are emailed to certain CI server/repository administrators.
 
-All of these settings are configuragble.
+All of these settings are configurable.
 
 #### Travis CI
 
 [Travis CI](https://travis-ci.com/) is a cloud-based, hosted
-["Software as a Service" (SaaS)](https://en.wikipedia.org/wiki/Software_as_a_service) that provides continuous integration for projects hosted on GitHub. Travis CI offers free builds for open source projects in public repositories; the Athena++ private development repository for receives two free concurrent builds under their Education program.
+["Software as a Service" (SaaS)](https://en.wikipedia.org/wiki/Software_as_a_service) that provides continuous integration for projects hosted on GitHub. Travis CI offers free builds for open source projects in public repositories; the Athena++ private development repository receives two free concurrent builds under their Education program. Each job in a build is currently limited to 120 minutes.
 <!-- The API and core is open-source; Travis CI used to fully open-source but turned into a company in 2012 -->
+<!-- TODO: add instructions about 30 min interactive debug sessions? -->
 
-[Customizing the Build](https://docs.travis-ci.com/user/customizing-the-build) is defined completely in the hidden file `.travis.yml` in the root directory of the repository. The file is written in [YAML](https://en.wikipedia.org/wiki/YAML), a data serialization language (similar to JSON) that is commonly used for configuration files. This file  Additional helper scripts for installing library dependencies FFTW, MPICH, and OpenMPI are located in `tst/ci/travis`. All files are version controlled with Athena++ so that the build configuration details are never lost and can safely evolve with the source code.
+[Customizing the Build](https://docs.travis-ci.com/user/customizing-the-build) is defined completely in the hidden file `.travis.yml` in the root directory of the repository. The file is written in [YAML](https://en.wikipedia.org/wiki/YAML), a data serialization language (similar to JSON) that is commonly used for configuration files. This file is largely used to define the [phases and jobs](https://docs.travis-ci.com/user/for-beginners/#Builds%2C-Jobs%2C-Stages-and-Phases) in the build lifecycle from `install`-ing dependencies, to calling the test `script`, to defining the follow-up actions for `after_success` and `after_failure`.
+<!-- TODO: add Build Stages (Beta): https://docs.travis-ci.com/user/build-stages/ -->
 
-From [Travis CI: Who has access to the builds?](https://docs.travis-ci.com/user/travis-ci-for-private/#Who-has-access-to-the-builds%3F), any user who has access to the private Athena++ repository can view the Travis CI builds:
+The actual regression tests are called during the `script` phase in `tst/ci/travis/run_tests_travis.sh`, a Bash script executed with `set -e` so that the script exits immediately after the first error. Additional helper scripts for installing library dependencies FFTW, MPICH, and OpenMPI are located in `tst/ci/travis/`. All Travis CI files are version controlled with Athena++ so that the build configuration details are never lost and can safely evolve with the source code.
+
+Any user who has access to the private Athena++ repository can view the Travis CI builds directly on https://travis-ci.com. From [Travis CI: Who has access to the builds?](https://docs.travis-ci.com/user/travis-ci-for-private/#Who-has-access-to-the-builds%3F):
 > Access rights on Travis CI is based on the access rights on GitHub:
  - Users that can access a repository on GitHub can see the build status and logs on Travis CI.
  - Users that can push to a repository on GitHub can trigger, cancel and restart builds, and change its settings.
  - Users that have admin access to a repository on GitHub can enable/disable it on Travis CI.
 
-As of 5/18/2018, the Travis CI GitHub App has replaced the deprecated Travis CI GitHub Service in the private Athena++ repository. The new interface supports the [GitHub Checks API](https://blog.github.com/2018-05-07-introducing-checks-api/), so users can see the test results for commits and Pull Requests directly on GitHub in a way that should make the testing stages very clear, for example as seen [here](https://github.com/PrincetonUniversity/athena/runs/991733). Future customization will improve the annotations of failed builds, e.g. it will show if the tests failed during the C++ style check for line length <=90 or during the compilation of a particular file in `pgen/`.
+As of 5/18/2018, the Travis CI GitHub App has replaced the deprecated GitHub Service + Webhook setup in the private Athena++ repository. The new interface supports the [GitHub Checks API](https://blog.github.com/2018-05-07-introducing-checks-api/), so the build environment, test stages, and build results for pull requests are summarized directly on GitHub. <!-- will this be extended to commits? -->
+An example for Athena++ can be seen [here](https://github.com/PrincetonUniversity/athena/runs/991733). Future customization will improve the annotations of failed builds. For example, it might provide a one line summary if the tests failed during the C++ style check for maximum line length <=90 versus during the compilation of a particular file in `pgen/`.
 
 #### Jenkins
-[Jenkins](https://en.wikipedia.org/wiki/Jenkins_%28software%29) is an open source automation server written in Java. Plugins are used to manage functionalities and interfaces with a variety of VCS and other tools. Princeton University's Research Computing (RC) department operates a Jenkins server on campus that is shared by computational projects and users.
+[Jenkins](https://en.wikipedia.org/wiki/Jenkins_%28software%29) is an open source automation server written in Java. Plugins are used to manage functionalities and interfaces with a variety of VCS and other tools. Princeton University's Research Computing (RC) department operates a Jenkins server as a shared resource for computational projects and users on campus.
 
-The Jenkins setup is configured as two Projects in the `athena/` folder:
-- `PrincetonUniversity_athena_jenkins_commit` automatically tracks, builds, and tests pushes to `master` branch on PrincetonUniversity/athena
-- `PrincetonUniversity_athena_jenkins_commit`
+The Jenkins setup for Athena++ is configured as two Projects in the `athena/` [Folder](https://www.cloudbees.com/products/cloudbees-jenkins-platform/team-edition/features/folders-plugin):
+- `PrincetonUniversity_athena_jenkins_commit` automatically tracks, builds, and tests any commits pushed to the `master` branch on PrincetonUniversity/athena
+- `PrincetonUniversity_athena_jenkins_PR` automatically builds any pull requests targeting `master` opened by whitelisted authors on PrincetonUniversity/athena
 
-Both project configurations at https://jenkins.princeton.edu/ are version controlled via  a Git repository that the Jenkins server administrator controls. The Jenkins server merely orchestrates the automation of the build and testing cycle; the actual build jobs run on slave nodes that can be configured on most of the PICSciE clusters.
+As of June 2018, there is no GitHub App for Jenkins integration; the server primarily interacts with GitHub via [Webhooks](https://help.github.com/articles/about-webhooks/) that deliver messages triggered by certain activities on the repository. They are configured by Athena++ repository administrators under [Settings > Webhooks](https://github.com/PrincetonUniversity/athena/settings/hooks).
 
-Currently, Jenkins is configured to use the Perseus cluster as the exclusive build environment for Athena++; the following command is executed through the [Slurm Workload Manager](https://en.wikipedia.org/wiki/Slurm_Workload_Manager):
+Both project configurations at https://jenkins.princeton.edu/ are version controlled via  a Git repository that the Jenkins server administrator (David Luet) controls. The Jenkins server merely orchestrates the automation of the build and testing cycle; the actual build jobs run on slave nodes that can be configured on most of the PICSciE clusters.
+The build consists of executing the following command through the [Slurm Workload Manager](https://en.wikipedia.org/wiki/Slurm_Workload_Manager) on the worker computer:
 ```bash
 #!/usr/bin/env bash
 export BASH_ENV=$HOME/.bashenv
 salloc -N1 -n4 --time=3:50:00 ./tst/ci/jenkins/run_jenkins_perseus.sh
 ```
 
+Currently, Jenkins is configured to use the Perseus cluster as the exclusive build environment for Athena++; four independent Build Executors are allocated to the projects under `perseus_kfelker`, but they are subject to the same queuing on Persues as normal Slurm jobs. The Build Executor utilization of the two projects can be tracked at [Load Statistics](https://jenkins.princeton.edu/computer/perseus_kfelker/load-statistics).
+
 #### Summary and comparison of build environments
-
-
-Ensures that the Regression Test scripts are compatible with both Python 3 and 2, e.g. with `print()` usage and string-I/O.
-
 The below table summarizes a rough division of build environment and test configuration types between the Travis CI and Jenkins services.
 
 *Last updated on 6/8/2018.*
@@ -86,35 +90,67 @@ The below table summarizes a rough division of build environment and test config
 |                  | FFTW | 3.3.7 | 3.3.4 |
 |                  | HDF5 | 1.10.1  | 1.8.12 |
 <!-- Maybe split the Travis CI column into 2x cols: Ubuntu Docker vs. macOS VM -->
-<!-- Use "h5fc -showconfig" to get HDF5 library version on Perseus (not explictly loading any HDF5 modules right now) -->
+<!-- Use "h5fc -showconfig" to get HDF5 library version on Perseus (not explicitly loading any HDF5 modules right now) -->
 
-- OpenMPI [changed their version numbering scheme](https://www.open-mpi.org/papers/versioning-update-2015/) in 2015. OpenMPI 1.10.2 was released 1/21/2016, and OpenMPI 2.1.1 was released 5/10/2017. See [OpenMPI Release Timeline](https://www.open-mpi.org/software/ompi/versions/timeline.php).
+- OpenMPI [changed their version numbering scheme](https://www.open-mpi.org/papers/versioning-update-2015/) in 2015 to something similar to Semantic Versioning (as Athena++ uses). OpenMPI 1.10.2 was released 1/21/2016, OpenMPI 2.1.1 was released 5/10/2017, and OpenMPI 3.0.2 was released 6/1/2018. See [OpenMPI Release Timeline](https://www.open-mpi.org/software/ompi/versions/timeline.php).
 - FFTW and HDF5 libraries are built from the GNU Complier Collection (GCC) for all services and build jobs.
 - After the first build, Travis CI caches the compiled libraries in order to reduce the startup time of the jobs. The cache can be manually deleted at any time.
   - Installed with Homebrew for macOS builds
   - Installed from source with GCC for Ubuntu builds
 - Jenkins uses the [Environment Modules](http://modules.sourceforge.net/) package installed on the Linux clusters to load the requisite build environment libraries.
+- Different Python libraries are used primarily to ensure that the [[Regression Testing]] scripts remain compatible with both Python 3 and 2, especially regarding `print()` function usage, string/byte encoding, and list vs. iterator behavior.
 
 The Travis CI [Build Matrix](https://docs.travis-ci.com/user/customizing-the-build#Build-Matrix) tests both MPICH and OpenMPI with both `g++` and `clang++` on Ubuntu containers. When combined with the 2x (MPICH, OpenMPI) + Apple `clang++` jobs, Travis CI executes a total of 6 independent jobs for each build.
 
 ### Using CI infrastructure
-For most development, the user does not need to be concerned about the details of the continuous integration setup--- the automated tools will run silently in the background and will inform the user if the changes fail any of the tests. However, the CI servers can be useful tools for iterative development of pull requests. 
 
-Clicking the status green checkmark or red x next to your commit or pull request should let you know if you broke anything
+#### Viewing build statuses and detailed build logs
+For most Athena++ development, the user does not need to be concerned about the details of the continuous integration setup; the automated tools run silently in the background and will report one of the following status check symbols next to the commit, pull request, or branch:
+- **Pending**: yellow circle
+- **Passed**: green checkmark
+- **Failed**: red x
 
-Unlike Travis CI, the Jenkins server at PISciE requires an account based on a [Princeton netID](http://www.princeton.edu/oit/students/getting-connected/), so you wont be able to view the build logs without one (and being behind the Princeton firewall).
+Clicking the status check symbol will list the individual status check symbols for both Jenkins and Travis CI along with links to the build logs on the CI servers, e.g.:
 
-Contact [David Luet](mailto:luet@Princeton.EDU) to request Jenkins access for your Princeton netID, especially if you work with vectorization or your code often runs into problems with the Intel compiler. Princeton Research Computing also offers a [Jenkins Tutorial](http://jenkins-doc.princeton.edu/tutorial.html) and has a computing blog with [additional Jenkins information](https://oncomputingwell.princeton.edu/2018/01/triggering-a-jenkins-build-every-time-changes-are-pushed-to-a-git-branch-on-github/).
+[[./images/github_status_checks_master.png]]
+
+The detailed build logs provide the console output of the automated test suite and should be consulted when a build is marked as failed in order to debug the code. In addition, the `README.md` in the project's root directory contains GitHub badges displayed on the main page of the repository. The clickable badges show the current states of the `master` branch builds on both platforms.
+<!-- github.com is whitelisted for the Jenkins server, so this Badge status is automatically updated without being behind the Princeton firewall -->
+
+Unlike Travis CI, the Jenkins server at PISciE requires a Jenkins account based on a [Princeton netID](http://www.princeton.edu/oit/students/getting-connected/), so you won't be able to view the build logs without one. Furthermore, access to the server is only available for connections behind the Princeton firewall and authenticated through the Central Authentication Service (CAS). Contact [David Luet](mailto:luet@Princeton.EDU) to request access to the Jenkins server and Read access for the Athena projects for your Princeton netID, especially if you work with vectorization or if your code often runs into problems with the Intel compiler. Princeton Research Computing also offers a [Jenkins Tutorial](http://jenkins-doc.princeton.edu/tutorial.html) and maintains a computing blog with [additional Jenkins information](https://oncomputingwell.princeton.edu/2018/01/triggering-a-jenkins-build-every-time-changes-are-pushed-to-a-git-branch-on-github/).
+
+#### Building pull requests
+In addition to checking that any changes to `master` pass the tests, the CI servers can also be useful tools for iterative development of pull requests. Users are encouraged to open pull requests targeting the upstream `master` branch as soon as possible, even for incomplete feature branches. This will prompt Jenkins and Travis CI to immediately build a merged version of the pull request. Whenever new commits are added to the pull request's source branch, a new build is queued.
+
+[**Travis CI: Building Pull Requests**](https://docs.travis-ci.com/user/pull-requests/)
+
+- This setting is toggled by **Build pushed pull requests** switch on the [Travis CI athena settings]( https://travis-ci.com/PrincetonUniversity/athena/settings)
+- Travis will only build a pull request if it can be merged without a merge conflict. Be sure to resolve any conflicts or rebase against the upstream (typically `master`) branch.
+- The pull request builder will always clone the latest version of a PR-- even if that changes between jobs in a build due to a new commit on the target branch or base branch.
+- The testing scripts can refer to the environment variable `$TRAVIS_PULL_REQUEST` to create conditional test steps. Similarly, `$TRAVIS_BRANCH` can be used, but it should not be relied upon in pull request builds.
+- Currently, Travis CI is setup with Auto Cancellation of both branch and pull request builds. When new commits trigger builds in either queue, any builds currently waiting in the queue are cancelled.
+
+[**Jenkins pull request builder plugin**](https://wiki.jenkins.io/display/JENKINS/GitHub+pull+request+builder+plugin)
+
+The [@buildbot-princeton](https://github.com/buildbot-princeton) user is a bot on GitHub that interfaces with the Jenkins server at Princeton. It must always have Write access as a Collaborator in the repo in order to function properly. This bot may post comments on pull requests, and it will listen to replies in the comments from Jenkins project administrators and whitelisted users. The special command syntax is:
+* "ok to test" to accept this pull request for testing
+* "test this please" for a one time test run
+* "add to whitelist" to add the author to the whitelist
+* "retest this please" to start a new build
+
+#### Tips and tricks
+
+- `[ci skip]` or `[skip ci]` can be added anywhere to a commit message to [skip the Travis CI build](https://docs.travis-ci.com/user/customizing-the-build/#Skipping-a-build) for that commit.
+  - `[skip ci]` will also prevent Jenkins jobs, by default. This keyword can be modified.
+
+Travis CI and Jenkins testing can easily be extended from `master` to other branches by editing `.travis.yml` and jenkins.princeton.edu project configuration, respectively.
 
 ### Maintaining CI infrastructure
+When the [[Regression Testing]] files in `tst/regression/` change, the `tst/ci/travis/run_tests_travis.sh` and `tst/ci/jenkins/run_jenkins_perseus.sh` scripts may need to be manually updated in order to run the new tests correctly.
 
-When the [[Regression Testing]] files in `tst/regression/` change, the `.travis.yml` and `tst/ci/jenkins/run_jenkins_perseus.sh` may need to be manually updated to run the new tests correctly.
+The `pgen_compile.py` regression test compiles each of the [[Problem Generators]] with a variety of solver configurations. The Bash script `tst/ci/set_warning_cflag.sh` is used to define compiler-dependent sets of warning flags to check for strict compliance in this regression test. If a new compiler version is added to the CI setups, this script may require modification.
 
-The `pgen_compile.py` regression test compiles each of the [[Problem Generators]] with a variety of solver configurations. The Bash script `tst/ci/set_warning_cflag.sh` is used to define compiler-dependent sets of warning flags to check for strict compliance in this regression test.
-
-
-increase the [code coverage](https://en.wikipedia.org/wiki/Code_coverage)
-
+The [code coverage](https://en.wikipedia.org/wiki/Code_coverage) of the regression tests should be periodically analyzed using services such as Codecov, Code Climate, etc.
 
 <!--
 **To add and document**:
@@ -124,3 +160,5 @@ increase the [code coverage](https://en.wikipedia.org/wiki/Code_coverage)
 - [ ] Checks API extension to Jenkins and annotations for build steps with Travis CI
 - [ ] Short vs. long test sets via `cron`
 -->
+
+[1]: https://docs.travis-ci.com/user/for-beginners/#What-is-Continuous-Integration-(CI)%3F
