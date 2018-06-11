@@ -6,7 +6,7 @@ A new `FFTGravityDriver` class is constructed and solves Poisson's equation usin
 * execute forward FFT
 * multiply kernel (-k<sup>-2</sup>; `SetNormFactor()` takes the `four_pi_G` factor into account)
 * execute backward FFT
-* retrieve the real part of the FFT output to <var>&#981;</var>
+* retrieve the real part of the FFT output to `phi`
 * call gravity tasklist to send/recv boundary values
 
 The momentum source term due to the gravitational force is included in the flux calculation by adding the gravitational tensor. See `athena/src/hydro/gravity_fluxes.cpp`.
