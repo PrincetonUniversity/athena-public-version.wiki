@@ -37,6 +37,8 @@
 **Programmer Guide**
 
 * [[Style Guide]]
+  * [[C++ Style]]
+  * [[Python Style]]
 * [[Code Structure]]
 * [[Regression Testing]]
 * [[Continuous Integration (CI)]]
