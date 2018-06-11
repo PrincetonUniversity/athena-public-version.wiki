@@ -4,6 +4,7 @@ Although Athena++ is primarily a C++ code, Python files serve several important 
 * [[Regression Testing]] with scripts in the `tst/regression/` folder
 * [[Reading Data Into Python]] and visualizing with scripts in the `vis/` folder
 
+### PEP 8 style guidelines 
 The ~7,000 lines of Python code in the project (*as of 6/11/18*) therefore merit a set of policies to ensure their maintainability. When modifying the `.py` files in the above locations or adding new Python to the repository, follow [PEP 8 (Style Guide for Python Code)](https://www.python.org/dev/peps/pep-0008/) and [PEP 257 (Docstring Conventions)](https://www.python.org/dev/peps/pep-0257/) guidelines. Some of the most important rules, taken directly from PEP and [pycodestyle Error Codes](http://pycodestyle.pycqa.org/en/latest/intro.html#error-codes), to follow are: (commentary/reasoning in italics and Athena++ modifications to the rules in bold)
 * Use 4 spaces per indentation level. Use spaces, not tabs. `[E101, E111]`
   * *The 4 space indent accentuates nested blocks, which can prevent nasty bugs in a whitespace-sensitive language like Python.*
@@ -33,7 +34,7 @@ if center_func_1 is None:
 
 For the most up to date Python style rules for Athena++, refer to the `setup.cfg` file in the root project directory.
 
-#### Checking Python style
+### Checking Python style
 <!-- mention/consider alternatives such as PyLint? -->
 The [`flake8`](http://flake8.pycqa.org/en/latest/) Python module is the tool used for checking Python style in Athena++. This popular command line utility wraps the PyFlakes, `pycodestyle` (formerly `pep8`), and [McCabe](https://github.com/PyCQA/mccabe) (for checking code complexity) tools. It can be installed from `pip` and run directly from the root Athena++ directory without any options.  If `flake8` was installed to a directory in the shell's search `PATH`, it can be executed via:
 ```

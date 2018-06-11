@@ -1,4 +1,4 @@
-### C++ files
+### General C++ style guidelines
 The majority of the Athena++ source code consists of about 63,000 lines of C++ (*as of 6/11/18*). The most important guidelines to follow when editing or adding to this codebase:
 * All code should conform to the C++11 standard, and it must compile with `g++`, `icc`, and `clang++` **without warnings** (sets of warning flags defined for each compiler in `tst/ci/set_warning_cflag.sh`). Avoid all language extensions.
 
@@ -26,6 +26,7 @@ absolutely necessary (e.g. OpenMP, MPI, FFTW, HDF5).
 *Athena++ API-specific recommendations:*
 * Use `il, iu, jl, ju, kl, ku` for local limits for loops along the x1, x2, x3 indices, respectively, to avoid confusion with the `is, ie, js, je, ks, ke` members of the `MeshBlock` class. The latter refer to the indices of the lower and upper boundaries of the real (non-ghost) zones in each direction. The former may extend into the ghost zones depending on the particular computation or stencil.
 
+### Google C++ Style Guide
 For topics not specified in this guide, follow the recommendations of the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html). In addition to the above guidelines, the following error codes from the Google C++ Style Guide are some of rules that are enforced when committing changes to Athena++ with the [[Continuous Integration (CI)]] infrastructure:
 - Do not use namespace using-directives.  Use using-declarations instead.  `[build/namespaces] [5]`
 - You don't need a `;` after a `}`  `[readability/braces]` `[4]`
@@ -49,7 +50,7 @@ In that spirit, the following are some of the Google C++ Style Guide rules that 
 
 For the most up to date C++ style rules for Athena++, refer to the `CPPLINT.cfg` file in the root project directory.
 
-#### Checking C++ style
+### Checking C++ style
 The [[Continuous Integration (CI)]] setup automatically checks changes to `master` to ensure that the style of C++ files remain consistent.
 
 It uses `cpplint.py`, a script developed by Google to identify
