@@ -4,7 +4,7 @@ Although Athena++ is primarily a C++ code, Python files serve several important 
 * [[Regression Testing]] with scripts in the `tst/regression/` folder
 * [[Reading Data Into Python]] and visualizing with scripts in the `vis/` folder
 
-### PEP 8 style guidelines 
+### PEP 8 style guidelines
 The ~7,000 lines of Python code in the project (*as of 6/11/18*) therefore merit a set of policies to ensure their maintainability. When modifying the `.py` files in the above locations or adding new Python to the repository, follow [PEP 8 (Style Guide for Python Code)](https://www.python.org/dev/peps/pep-0008/) and [PEP 257 (Docstring Conventions)](https://www.python.org/dev/peps/pep-0257/) guidelines. Some of the most important rules, taken directly from PEP and [pycodestyle Error Codes](http://pycodestyle.pycqa.org/en/latest/intro.html#error-codes), to follow are: (commentary/reasoning in italics and Athena++ modifications to the rules in bold)
 * Use 4 spaces per indentation level. Use spaces, not tabs. `[E101, E111]`
   * *The 4 space indent accentuates nested blocks, which can prevent nasty bugs in a whitespace-sensitive language like Python.*
@@ -13,7 +13,7 @@ The ~7,000 lines of Python code in the project (*as of 6/11/18*) therefore merit
 * Function names should be lowercase, with words separated by underscores as necessary to improve readability.
 * Whitespace:
   * Always surround these binary operators with a single space on either side: assignment (=), augmented assignment (+=, -= etc.), comparisons (==, <, >, !=, <>, <=, >=, in, not in, is, is not), Booleans (and, or, not). The exception to that is when `=` is used to set named parameters. `[E225]`
-  * **Athena++ change**: "Use whitespace around arithmetic operator" `[E226]` is disabled so that condensed array indexing such as `rho[nx3+2, 1, 0]` can be used.
+  * **Athena++ change**: "Use whitespace around arithmetic operator" `[E226]` is disabled so that array indexing with expressions, such as `rho[nx3+2, nx2-1, nx1+i]`, can save whitespace.
   * Use whitespace after ‘,’ , ‘;’, or ‘:’ `[E231]`
 * Blank lines:
   * Surround top-level function and class definitions with two blank lines. `[E302]`
@@ -44,10 +44,10 @@ Or, the module can be invoked as a script from the specific version of Python it
 ```
 python2.7 -m flake8 ...
 ```
-The tool will check every `*.py` file in the subdirectories and output the line numbers, error codes, and description for every violation of a style rule. Analogous to `CPPLINT.cfg` for the C++ style checker `cpplint.py`, the `flake8` linter refers to a Project [Configuration](http://flake8.pycqa.org/en/latest/user/configuration.html) file, `setup.cfg`, in the root Athena++ directory. This version-controlled file stores the suppressed error codes and other linter options under the `[flake8]` section.
+The tool will check every `*.py` file in the subdirectories and output the line numbers, error codes, and description for every violation of a style rule. Analogous to `CPPLINT.cfg` for the [[C++ Style]] checker `cpplint.py`, the `flake8` linter refers to a Project [Configuration](http://flake8.pycqa.org/en/latest/user/configuration.html) file, `setup.cfg`, in the root Athena++ directory. This version-controlled file stores the suppressed error codes and other linter options under the `[flake8]` section.
 <!--  Note, Google's `cpplint.py` stored in `tst/style/` should be excluded from the linting process. -->
 
-In a similar fashion as the C++ style linter, the [[Continuous Integration (CI)]] servers will execute `flake8` before running any regression tests and will report the build as failed whenever Python style conventions are broken. Athena++ developers should use this tool locally when modifying or adding Python source code; if the `flake8` output is not empty, correct any style errors before pushing your local changes.
+In a similar fashion as the C++ style linter, the [[Continuous Integration (CI)]] servers will execute `flake8` before running any [[Regression Testing]] and will report the build as failed whenever Python style conventions are broken. Athena++ developers should use this tool locally when modifying or adding Python source code; if the `flake8` output is not empty, correct any style errors before pushing your local changes.
 
 The following comment ("no quality assurance") can be added to the end of any line to disable [a subset of `pycodestyle` error codes](http://pycodestyle.pycqa.org/en/latest/intro.html#error-codes) for that line (such as maximum line length):
 ```python

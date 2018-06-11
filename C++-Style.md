@@ -4,7 +4,7 @@ The majority of the Athena++ source code consists of about 63,000 lines of C++ (
 
 * All code must be thoroughly commented. Use `//` (not `/* ... */`) for comments.  All `.cpp` files must begin with license boilerplate (as found in, e.g., `main.cpp`). <!-- Final implementation should include [doxygen](http://www.stack.nl/~dimitri/doxygen/index.html) annotation of classes and functions. -->
 
-* Indent by 2 space characters, maximum line length of 90 characters, do not use tabs for indenting.
+* Indent by 2 space characters, limit maximum line length to 90 characters, and do not use tabs for indenting.
 
 * Strongly avoid use of cpp macros to define inline functions.  Avoid use of `#ifdef...#endif` blocks if at all possible.
 
@@ -51,14 +51,19 @@ In that spirit, the following are some of the Google C++ Style Guide rules that 
 For the most up to date C++ style rules for Athena++, refer to the `CPPLINT.cfg` file in the root project directory.
 
 ### Checking C++ style
-The [[Continuous Integration (CI)]] setup automatically checks changes to `master` to ensure that the style of C++ files remain consistent.
+The [[Continuous Integration (CI)]] setup automatically checks changes to `master` to ensure that the style of C++ files remains consistent. Before executing the [[Regression Testing]] to ensure correctness of the solver, the testing pipeline uses [`cpplint.py`](https://github.com/google/styleguide/tree/gh-pages/cpplint), a script developed by Google to identify style errors. A copy of this script is stored in the Athena++ repository's `tst/style/` directory for convenience.
 
-It uses `cpplint.py`, a script developed by Google to identify
+While `cpplint.py` accepts a variety of option flags at the command line, it also automatically searches the current, parent, and child directories for files named `CPPLINT.cfg` which can contain configurations for the style linter. One such file is version controlled in the Athena++ root directory and is primarily used to encode the filters for suppressing/ignoring style rules; any `CPPLINT.cfg` in subdirectories will override these project settings for the nested folder's contents.  
 
-```
-// nolint
-```
+A similar setup is used to check [[Python Style]] in the CI framework.
 
-A copy of this script is stored in the Athena++ repository in the `tst/style/` directory for convenience. The `cpplint_athena.sh` also stored in that directory automatically pipes the appropriate C++ files in `src/` to both `cpplint.py` and additional style checks created specifically for Athena++.
+The `cpplint_athena.sh` Bash script, also stored in the `tst/style/` directory, automatically pipes the appropriate C++ files in `src/` to both `cpplint.py` and additional style checks created specifically for Athena++ source code management, including:
+* All `std::sqrt()` and `std::cbrt()` function calls reside in the `std::`, not global, namespace
+* No tab characters are used
 
 Users
+
+
+```
+// NOLINT
+```

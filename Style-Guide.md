@@ -5,7 +5,7 @@ Style is very personal, and there is no one "correct" style for all codes.  Howe
 * [[C++ Style]]
 * [[Python Style]]
 
-### Miscellaneous files
+#### Miscellaneous files
 The Athena++ repository also includes Bash scripts, `athinput.` input files, Markdown documentation, YAML configurations, and other miscellaneous file formats. No specific style guidelines are enforced for these files, but it is recommended that users consult the style of existing examples of these formats in the repository when working with them.
 
  <!-- TODO: add Git hooks for checking style -->
