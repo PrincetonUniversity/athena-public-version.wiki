@@ -43,13 +43,13 @@ For topics not specified in this guide, follow the recommendations of the [Googl
 - `[readability/]`
   - You don't need a `;` after a `}`  `[readability/braces]` `[4]`
   - If an else has a brace on one side, it should have it on both  `[readability/braces] [5]`
-  - Use C++-style casts like `static_cast<float>(double_value)`; do not use cast formats like int `y = (int)x` `[readability/casting] [4]`
+  - Use C++-style casts like `static_cast<float>(double_value)`; do not use C-style cast formats like `int y = (int)x` `[readability/casting] [4]`
 - `[runtime/]`
   - Use explicit keyword for one-parameter class constructors, so that they aren't confused with implicit conversions. `[runtime/explicit] [5]`
   - Static/global string variables are not permitted.  `[runtime/string] [4]`
 - `[whitespace/]`
   - `{` should almost always be at the end of the previous line  `[whitespace/braces] [4]`
-  - Missing space before `else`  `[whitespace/braces] [5]`
+  - Use space before `else` keyword `[whitespace/braces] [5]`
   - If/else bodies with multiple statements require braces `[whitespace/braces] [5]`
   - Use space before and after inline comment starting characters ` // `, and at least two spaces is best between code and comments `[whitespace/comments] [4, 2]`
   - No trailing whitespace allowed `[whitespace/end_of_line] [4]`
@@ -131,9 +131,9 @@ cd tst/style/
 ./cpplint_athena.sh
 ```
 
-Comments can be added to any line:
+Special comments can be added to the end of any line in the `.cpp`, `.hpp` files:
 ```
 // NOLINT
 // NOLINT(rule)
 ```
-to ignore all style rules or just the selected `rule` category, respectively, when linting that line of source code.
+to ignore all style rules or just the selected `rule` category, respectively, when linting that particular line.
