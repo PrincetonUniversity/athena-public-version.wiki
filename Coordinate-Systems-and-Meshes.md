@@ -3,7 +3,13 @@ Currently the following coordinate systems are available:
 * Cartesian (default; <var>x</var>, <var>y</var>, <var>z</var>)
 * Cylindrical coordinates (<var>r</var>, <var>&#981;</var>, <var>z</var>)
 * Spherical-polar coordinates (<var>r</var>, <var>&theta;</var>, <var>&#981;</var>)
-* Various general-relativistic coordinates
+* Various general-relativistic coordinates:
+  * Minkowski
+  * Sinusoidal
+  * Tilted
+  * Schwarzschild
+  * Kerr-Schild
+  * User-defined metric
 
 To select a coordinate system, configure the code with the `--coord [coord]` option.
 
@@ -31,7 +37,7 @@ And then enroll it in `Mesh::InitUserMeshData`:
 ```c++
     EnrollUserMeshGenerator(X2DIR, MyMeshSpacingX2);
 ```
-Finally, the input variable `mesh/x2rat=-1.0` must be set in [[The Input File]] or on the command line in order to run a simulation with a user-defined MeshGenerator function in that direction. 
+Finally, the input variable `mesh/x2rat=-1.0` must be set in [[The Input File]] or on the command line in order to run a simulation with a user-defined MeshGenerator function in that direction.
 
 The MeshGenerator function in x1, for example, must be a monotonic, 1:1 mapping from [0:1] to `[rs.x1min:rs.x1max]`, which returns a coordinate location between `rs.x1min:rs.x1max` for given `x = i/Nx` (the logical location of the cell).
 
@@ -41,8 +47,88 @@ For example, let us consider a mesh generator which produces high resolution nea
     {
       Real t=2.0*x-1.0;
       Real w=0.25*(t*(t*t+1.0))+0.5;
-      return w*rs.x2max+(1.0-w)*rs.x2min;
+      return w*rs.x2max+(1.0-w) * rs.x2min;
     }
 ```
 
 This function gives mesh spacing proportional to (3<var>&psi;</var><sup>2</sup> + 1) where <var>&psi;</var> is the angle from the midplane, and the mesh spacing near the pole is about 4 times larger than that near the midplane. The code will give a warning if the resulting mesh contains a steep change in the mesh size.
+
+### Symmetry preservation in Athena++
+Hydrodynamics and MHD test problems with physical symmetries are discriminating tests of computational astrophysics codes. In particular, linear instabilities may amplify any small floating-point differences (as small as 1 unit in the last place (ULP)), resulting in visible asymmetries in late-time solutions. The issues can become more pronounced when using schemes with high-order accuracy; we have observed solutions with a loss of symmetry many orders of magnitude larger with `time/xorder=3` PPM than with `time/xorder=2` PLM reconstruction, for example.
+
+While the underlying integration algorithm of Athena++ is dimensionally unsplit and is well-suited to preserving symmetries *in theory*, there are several (related) challenges when attempting to preserve symmetry with floating-point operations *in practice*:
+* Both absolute and relative round-off errors are asymmetric about any value != 0.0
+* Floating point arithmetic is non-associative
+* Compilers may enable value-unsafe optimizations of floating-point operations
+
+Although symmetry-preservation is a desirable solver behavior, it may not be worth the developer effort (or even feasible) to maintain certain complex symmetry relationships for all possible test problems and physics. The design choices can be difficult, especially if the required changes would degrade the clarity, generality, or performance of the overall solver (see [[Style Guide]]).
+
+Athena++ has been designed to preserve certain test problem symmetries **exactly** to double precision accuracy. This capability is automatic; no additional configuration or runtime options are required to preserve reflective symmetry in, say `x1`, as long as the following constraints are satisfied:
+* Uniform mesh using Cartesian coordinates
+ * Confirmed working with AMR/SMR without MPI
+* Symmetric initial condition
+* Hydrodynamics problems only
+ * Constrained transport (CT) magnetic field updates currently break symmetry due to non-associativity of operations in `field/calculate_corner_e.cpp`
+* Axis of symmetry located at `x1=0.0`; this restriction is sufficient for any number of `MeshBlock`s and `nx1` (even or odd numbered; axis located at either a cell face `x1f=0.0` or volume-center `x1v=0.0`, respectively)
+* (*Current bug:*) Configured without MPI
+* Compiled with a value-safe floating-point arithmetic mode
+
+This has been tested up to double precision 64-bit floating point values for a variety of resolutions, additional physics, Riemann solvers, and reconstruction methods. Certain optional capabilities are known/suspected to introduce asymmetric errors:
+* Viscous dissipation
+
+The Coordinates class is currently designed such that the calculation of cell face positions, say `x1f`, in the `Coordinates()` class constructor uses a special inlined function `UniformMeshGeneratorX1()` in `mesh.hpp`. This function parameterizes the real cell faces in the calling `MeshBlock` by [-0.5, 0.5] instead of the [0,1] range used by the `DefaultMeshGeneratorX1()` function for user-defined mesh generators.  It was designed to preserve exact floating point symmetry of `x1f` if  `x1min=-x1max` and work for `nx1` even (central face at `x1f=0`) or odd (central cell has `x1v=0`). Furthermore, `dx1f=dx1v` are guaranteed to be identical and constant when `x1rat=1.0` for a Cartesian mesh.
+<!-- recommended: use Nx1 as a power of 2.-->
+
+*Misc. notes for users*:
+- The HDF5 visualization script included in the repository, `athena_read.py`, currently does not preserve perfect symmetry of the coordinate quantities for uniform, unrefined grids since it always performs interpolations designed for analyzing results from AMR/SMR grids. The `h5py` module can be used to directly load the `.athdf` files, which should confirm that the `x1f` are exactly symmetric. The code should be configured with `-h5double` for maximum precision, in this case.
+
+<!--
+Several examples of problem generators in Athena++ with physical symmetries are discussed.
+
+#### 1D reflection symmetry
+Solutions to the 2D and 3D (single-mode `iprob=1`) Rayleigh-Taylor problems ought to be symmetric about the midplane at `x1=0` for all time.
+
+#### 2D/3D diagonal reflection symmetry
+The 2D Liska-Wendroff hydrodynamics implosion test has an axis of symmetry along the grid diagonal `x=y`. 2D reflective symmetry across the coordinate diagonal is a special type of reflective symmetry that has different concerns than 1D reflection symmetry.
+
+#### Rotational symmetry
+The Orszag-Tang multidimensional vortex problem is an example of a problem whose solution should remain identical when rotated by 180 degrees-- is that precise? The solution to the standard MHD formulation of the problem will not exhibit perfect symmetry in Athena++.  
+
+However, by modifying the initial condition to specify `B=0`, we can test the rotational symmetry preservation of the hydrodynamics solver, which is exactly preserved.  -->
+
+
+#### Tips for Athena++ developers
+When adding new physics or changing existing Athena++ source code, it is important to keep the following symmetry preservation concerns in mind:
+- User-specified initial conditions, source terms, refinement conditions, etc. that depend on a function of position should refer to the cell-interface positions, if possible. For example, `f(x1f)` is preferred to `f(x1v)`.
+- Any operation that is expressed in separate per-direction formats, e.g. specified as functions `OperatorX1()`, `OperatorX2()`, and `OperatorX3()`, should use identical sequences of floating-point operations. For example, earlier versions of the `PiecewiseLinearX*()` functions precomputed an inverse for reconstructions along `x2` whereas a direct division was used for reconstructions along `x1`:
+```c++
+// PLMx1()
+Real& dx_im2 = pco->dx1v(i-2);
+dql = (q(nin,k,j,i-1) - q(nin,k,j,i-2))/dx_im2;
+// PLMx2()
+Real dx2jm2i = 1.0/pco->dx2v(j-2);
+dql = (q(nin,k,j-1,i) - q(nin,k,j-2,i))*dx2jm2i;
+```
+This difference was sufficient to cause visible artificats in the Liska-Wendroff implosion problem.
+- The [[Regression Testing]] suite should be continually extended to check symmetry maintenance of new problems. Unlike issues with error convergence, symmetry violation bugs can be introduced by very minor changes and may require significant developer effort to debug.
+- Developers should be sure that stencils/expressions that reference mesh quantities indexed across a range of `x1`, `x2`, or `x3` greater than +/- 1 are written without biased floating-point associativity. For example, in `reconstruct/ppm.cpp`, the original calculation of approximations to the second-derivative of input `AthenaArray q` along the `x1` direction indexed by `i`:
+```c++
+d2qc_im1(i) = q_im2(n,i) - 2.0*q_im1(n,i) + q    (n,i);
+d2qc    (i) = q_im1(n,i) - 2.0*q    (n,i) + q_ip1(n,i); //(CD eq 85a) (no 1/2)
+d2qc_ip1(i) = q    (n,i) - 2.0*q_ip1(n,i) + q_ip2(n,i);
+```
+always added/subtracted the lower indexed quantities first due to implicit left-to-right associativity in floating point arithmetic. Hence, the round-off error from subtracting the first two terms (lower `i`) dominated the round-off error in the final result and introduced asymmetries in the solution. Simply replacing the above lines with:
+```c++
+d2qc_im1(i) = q_im2(n,i) + q    (n,i) - 2.0*q_im1(n,i) ;
+d2qc    (i) = q_im1(n,i) + q_ip1(n,i) - 2.0*q(n,i); //(CD eq 85a) (no 1/2)
+d2qc_ip1(i) = q    (n,i) + q_ip2(n,i) - 2.0*q_ip1(n,i) ;
+```
+guarantees that the `ip1` and `im1` quantities can be swapped in the middle expression and return the identical floating-point value, for example.
+
+#### Compiler-dependent floating-point modes
+The Intel compiler is more aggressive with math optimizations than either the Clang or GNU Compiler Collection Both `clang++` and `g++` [disable `-ffast-math`](https://gcc.gnu.org/onlinedocs/gcc-4.5.2/gcc/Optimize-Options.html) at all optimization levels, by default. In contrast, the default `icc` math mode is `-fp-model fast=1`, which is **value-unsafe**. Studies of the above symmetric problems in Athena++ have shown that compiling with `-fp-model strict` is required to preserve symmetry with the Intel compiler. However, this flag prevents the use of OpenMP 4.0 SIMD vectorization extensions; thus, the performance of the code drops dramatically. The less restrictive `-fp-model precise` option is value-safe, but was insufficient to prevent asymmetries in the 2D Rayleigh-Taylor problem.
+
+According to [Intel fp-model documentation](https://software.intel.com/en-us/node/522979), the only differences between `strict` and `precise` is that the former 1) also enables floating point exception semantics and 2) disables FMA optimizations.  Both modes ensure reproducibility by prohibiting changing the associativity of floating point calculations:
+> disables optimizations that can change the result of floating-point calculations, which is required for strict ANSI conformance.
+
+Future work will ensure symmetry-preservation with the Intel compiler while enabling SIMD vectorization. The ability of OpenMP SIMD loops to reorder FP operations can be toggled via the environment variable `KMP_DETERMINISTIC_REDUCTION` and may be sufficient to maintain problem symmetry with `-fp-model precise`.
