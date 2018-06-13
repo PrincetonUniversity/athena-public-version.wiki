@@ -53,6 +53,7 @@ For example, let us consider a mesh generator which produces high resolution nea
 
 This function gives mesh spacing proportional to (3<var>&psi;</var><sup>2</sup> + 1) where <var>&psi;</var> is the angle from the midplane, and the mesh spacing near the pole is about 4 times larger than that near the midplane. The code will give a warning if the resulting mesh contains a steep change in the mesh size.
 
+<!-- TODO: consider splitting the remainder of this page into separate wiki page-->
 ### Symmetry preservation in Athena++
 Hydrodynamics and MHD test problems with physical symmetries are discriminating tests of computational astrophysics codes. In particular, linear instabilities may amplify any small floating-point differences (as small as 1 unit in the last place (ULP)), resulting in visible asymmetries in late-time solutions. The issues typically become more pronounced when using schemes with high-order accuracy; we have observed solutions with symmetry errors many orders of magnitude larger when using `time/xorder=3` PPM than when using `time/xorder=2` PLM reconstruction, for example.
 
@@ -63,12 +64,13 @@ While the underlying integration algorithm of Athena++ is dimensionally unsplit 
 
 Although symmetry-preservation is a desirable solver behavior, it may not be worth the developer effort (or even feasible) to maintain certain complex symmetry relationships for all possible test problems and physics. The design choices can be difficult, especially if the required changes would degrade the clarity, generality, or performance of the overall solver (see [[Style Guide]]).
 
-Athena++ has been designed to preserve certain test problem symmetries **exactly** to double precision accuracy. This capability is automatic; no additional options when [[Configuring]] or [[Running the Code]] are required to preserve reflective symmetry in a coordinate direction, (e.g. transformation in `x1` about `x2-x3` plane), as long as the following constraints are satisfied:
+<!-- Language note: reflection in/along a coordinate direction; reflection about an axis or plane -->
+Athena++ has been designed to preserve certain test problem symmetries **exactly** to double precision accuracy. This capability is automatic; no additional options when [[Configuring]] or [[Running the Code]] are required to preserve reflective symmetry in a coordinate direction (e.g. transformation in `x1` about `x2-x3` plane), as long as the following constraints are satisfied:
 * Uniform mesh using Cartesian coordinates
- * Confirmed working with AMR/SMR without MPI
+  * Confirmed working with AMR/SMR without MPI
 * Symmetric initial condition
 * Hydrodynamics problems only
- * Constrained transport (CT) magnetic field updates currently break symmetry due to non-associativity of operations in `field/calculate_corner_e.cpp`
+  * Constrained transport (CT) magnetic field updates currently break symmetry due to non-associativity of operations in `field/calculate_corner_e.cpp`
 * Plane of symmetry located at `x1=0.0`; this restriction is sufficient for any number of `MeshBlock`s and `nx1` (even or odd valued ---> reflection either about cell faces `x1f=0.0` or volume-centers `x1v=0.0`, respectively)
 * *Known bug:* Configured without MPI. Solvers using unrefined grids with MPI might preserve symmetry; AMR with MPI likely won't.
 * Compiled with a value-safe floating-point arithmetic mode
