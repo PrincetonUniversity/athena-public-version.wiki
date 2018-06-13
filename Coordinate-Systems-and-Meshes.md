@@ -63,24 +63,24 @@ While the underlying integration algorithm of Athena++ is dimensionally unsplit 
 
 Although symmetry-preservation is a desirable solver behavior, it may not be worth the developer effort (or even feasible) to maintain certain complex symmetry relationships for all possible test problems and physics. The design choices can be difficult, especially if the required changes would degrade the clarity, generality, or performance of the overall solver (see [[Style Guide]]).
 
-Athena++ has been designed to preserve certain test problem symmetries **exactly** to double precision accuracy. This capability is automatic; no additional options when [[Configuring]] or [[Running the Code]] are required to preserve reflective symmetry in, say `x1`, as long as the following constraints are satisfied:
+Athena++ has been designed to preserve certain test problem symmetries **exactly** to double precision accuracy. This capability is automatic; no additional options when [[Configuring]] or [[Running the Code]] are required to preserve reflective symmetry in a coordinate direction, (e.g. transformation in `x1` about `x2-x3` plane), as long as the following constraints are satisfied:
 * Uniform mesh using Cartesian coordinates
  * Confirmed working with AMR/SMR without MPI
 * Symmetric initial condition
 * Hydrodynamics problems only
  * Constrained transport (CT) magnetic field updates currently break symmetry due to non-associativity of operations in `field/calculate_corner_e.cpp`
-* Axis of symmetry located at `x1=0.0`; this restriction is sufficient for any number of `MeshBlock`s and `nx1` (even or odd numbered; axis located at either a cell face `x1f=0.0` or volume-center `x1v=0.0`, respectively)
+* Plane of symmetry located at `x1=0.0`; this restriction is sufficient for any number of `MeshBlock`s and `nx1` (even or odd valued ---> reflection either about cell faces `x1f=0.0` or volume-centers `x1v=0.0`, respectively)
 * (*Known bug:*) Configured without MPI. Solvers using unrefined grids with MPI might preserve symmetry; AMR with MPI likely won't.
 * Compiled with a value-safe floating-point arithmetic mode
 
-This has been tested up to double precision 64-bit floating point values for a variety of resolutions, additional physics, Riemann solvers, and reconstruction methods. Certain optional capabilities are known/suspected to introduce asymmetric errors when enabled:
+This has been tested up to 64-bit floating-point precision for a variety of resolutions, additional physics, Riemann solvers, and reconstruction methods. Certain optional capabilities are known/suspected to introduce asymmetric errors when enabled:
 * Viscous dissipation
 
-The `Coordinates` class is currently designed such that the calculation of cell face positions, say `x1f`, in the `Coordinates()` class constructor uses a special inlined function `UniformMeshGeneratorX1()` in `mesh.hpp`. This function parameterizes the real cell faces in the calling `MeshBlock` by [-0.5, 0.5] instead of the [0,1] range used by the `DefaultMeshGeneratorX1()` function for user-defined mesh generators.  It was designed to preserve exact floating point symmetry of `x1f` if  `x1min=-x1max` and work for `nx1` even (central face at `x1f=0`) or odd (central cell has `x1v=0`). Furthermore, `dx1f=dx1v` are guaranteed to be identical and constant when `x1rat=1.0` for a Cartesian mesh.
+The `Coordinates` class is currently designed such that the calculation of cell face positions in the `Coordinates()` class constructor uses a special inlined function `UniformMeshGeneratorX1()` in `mesh.hpp`. This function parameterizes the real cell faces in the calling `MeshBlock` by [-0.5, 0.5] instead of the [0,1] range used by the `DefaultMeshGeneratorX1()` function for user-defined mesh generators.  It was designed to preserve exact floating point symmetry of `x1f` if  `x1min=-x1max` and work for `nx1` even (central face at `x1f=0`) or odd (central cell has `x1v=0`). Furthermore, `dx1f=dx1v` are guaranteed to be identical and constant when `x1rat=1.0` for a Cartesian mesh.
 <!-- recommended: use Nx1 as a power of 2.-->
 
 *Misc. notes for users*:
-- The [[Analysis Tools]] for HDF5 included in the repository, `athena_read.py`, currently does not preserve perfect symmetry of the coordinate quantities for uniform, unrefined grids.  it always performs interpolations designed for analyzing results from AMR/SMR grids. The `h5py` module can be used to directly load the `.athdf` files, which should confirm that the `x1f` are exactly symmetric. The code should be configured with `-h5double` for maximum precision, in this case.
+- The [[Analysis Tools]] for HDF5 provided in the repository includes the `athdf()` class in `athena_read.py`. This reader currently introduces asymmetries when loading the coordinate quantities into Python, even for uniform, unrefined grid data. The known cause is the script's use of interpolations designed for analyzing results from AMR/SMR. When performing symmetry tests and using HDF5 output, the code should be configured with `-h5double` for maximum precision, and the `h5py` module can be used to directly load the `.athdf` files. The values imported in Python should confirm the symmetry of the raw data files. 
 
 <!--
 Several examples of 2D and 3D problem generators in Athena++ with physical symmetries are discussed.
