@@ -54,47 +54,60 @@ For example, let us consider a mesh generator which produces high resolution nea
 This function gives mesh spacing proportional to (3<var>&psi;</var><sup>2</sup> + 1) where <var>&psi;</var> is the angle from the midplane, and the mesh spacing near the pole is about 4 times larger than that near the midplane. The code will give a warning if the resulting mesh contains a steep change in the mesh size.
 
 ### Symmetry preservation in Athena++
-Hydrodynamics and MHD test problems with physical symmetries are discriminating tests of computational astrophysics codes. In particular, linear instabilities may amplify any small floating-point differences (as small as 1 unit in the last place (ULP)), resulting in visible asymmetries in late-time solutions. The issues can become more pronounced when using schemes with high-order accuracy; we have observed solutions with a loss of symmetry many orders of magnitude larger with `time/xorder=3` PPM than with `time/xorder=2` PLM reconstruction, for example.
+Hydrodynamics and MHD test problems with physical symmetries are discriminating tests of computational astrophysics codes. In particular, linear instabilities may amplify any small floating-point differences (as small as 1 unit in the last place (ULP)), resulting in visible asymmetries in late-time solutions. The issues typically become more pronounced when using schemes with high-order accuracy; we have observed solutions with symmetry errors many orders of magnitude larger when using `time/xorder=3` PPM than when using `time/xorder=2` PLM reconstruction, for example.
 
 While the underlying integration algorithm of Athena++ is dimensionally unsplit and is well-suited to preserving symmetries *in theory*, there are several (related) challenges when attempting to preserve symmetry with floating-point operations *in practice*:
 * Both absolute and relative round-off errors are asymmetric about any value != 0.0
-* Floating point arithmetic is non-associative
+* Floating-point arithmetic is non-associative
 * Compilers may enable value-unsafe optimizations of floating-point operations
 
 Although symmetry-preservation is a desirable solver behavior, it may not be worth the developer effort (or even feasible) to maintain certain complex symmetry relationships for all possible test problems and physics. The design choices can be difficult, especially if the required changes would degrade the clarity, generality, or performance of the overall solver (see [[Style Guide]]).
 
-Athena++ has been designed to preserve certain test problem symmetries **exactly** to double precision accuracy. This capability is automatic; no additional configuration or runtime options are required to preserve reflective symmetry in, say `x1`, as long as the following constraints are satisfied:
+Athena++ has been designed to preserve certain test problem symmetries **exactly** to double precision accuracy. This capability is automatic; no additional options when [[Configuring]] or [[Running the Code]] are required to preserve reflective symmetry in, say `x1`, as long as the following constraints are satisfied:
 * Uniform mesh using Cartesian coordinates
  * Confirmed working with AMR/SMR without MPI
 * Symmetric initial condition
 * Hydrodynamics problems only
  * Constrained transport (CT) magnetic field updates currently break symmetry due to non-associativity of operations in `field/calculate_corner_e.cpp`
 * Axis of symmetry located at `x1=0.0`; this restriction is sufficient for any number of `MeshBlock`s and `nx1` (even or odd numbered; axis located at either a cell face `x1f=0.0` or volume-center `x1v=0.0`, respectively)
-* (*Current bug:*) Configured without MPI
+* (*Known bug:*) Configured without MPI. Solvers using unrefined grids with MPI might preserve symmetry; AMR with MPI likely won't.
 * Compiled with a value-safe floating-point arithmetic mode
 
-This has been tested up to double precision 64-bit floating point values for a variety of resolutions, additional physics, Riemann solvers, and reconstruction methods. Certain optional capabilities are known/suspected to introduce asymmetric errors:
+This has been tested up to double precision 64-bit floating point values for a variety of resolutions, additional physics, Riemann solvers, and reconstruction methods. Certain optional capabilities are known/suspected to introduce asymmetric errors when enabled:
 * Viscous dissipation
 
-The Coordinates class is currently designed such that the calculation of cell face positions, say `x1f`, in the `Coordinates()` class constructor uses a special inlined function `UniformMeshGeneratorX1()` in `mesh.hpp`. This function parameterizes the real cell faces in the calling `MeshBlock` by [-0.5, 0.5] instead of the [0,1] range used by the `DefaultMeshGeneratorX1()` function for user-defined mesh generators.  It was designed to preserve exact floating point symmetry of `x1f` if  `x1min=-x1max` and work for `nx1` even (central face at `x1f=0`) or odd (central cell has `x1v=0`). Furthermore, `dx1f=dx1v` are guaranteed to be identical and constant when `x1rat=1.0` for a Cartesian mesh.
+The `Coordinates` class is currently designed such that the calculation of cell face positions, say `x1f`, in the `Coordinates()` class constructor uses a special inlined function `UniformMeshGeneratorX1()` in `mesh.hpp`. This function parameterizes the real cell faces in the calling `MeshBlock` by [-0.5, 0.5] instead of the [0,1] range used by the `DefaultMeshGeneratorX1()` function for user-defined mesh generators.  It was designed to preserve exact floating point symmetry of `x1f` if  `x1min=-x1max` and work for `nx1` even (central face at `x1f=0`) or odd (central cell has `x1v=0`). Furthermore, `dx1f=dx1v` are guaranteed to be identical and constant when `x1rat=1.0` for a Cartesian mesh.
 <!-- recommended: use Nx1 as a power of 2.-->
 
 *Misc. notes for users*:
-- The HDF5 visualization script included in the repository, `athena_read.py`, currently does not preserve perfect symmetry of the coordinate quantities for uniform, unrefined grids since it always performs interpolations designed for analyzing results from AMR/SMR grids. The `h5py` module can be used to directly load the `.athdf` files, which should confirm that the `x1f` are exactly symmetric. The code should be configured with `-h5double` for maximum precision, in this case.
+- The [[Analysis Tools]] for HDF5 included in the repository, `athena_read.py`, currently does not preserve perfect symmetry of the coordinate quantities for uniform, unrefined grids.  it always performs interpolations designed for analyzing results from AMR/SMR grids. The `h5py` module can be used to directly load the `.athdf` files, which should confirm that the `x1f` are exactly symmetric. The code should be configured with `-h5double` for maximum precision, in this case.
 
 <!--
-Several examples of problem generators in Athena++ with physical symmetries are discussed.
+Several examples of 2D and 3D problem generators in Athena++ with physical symmetries are discussed.
 
-#### 1D reflection symmetry
+#### Grid-aligned reflection symmetry
+If the 1D axis of symmetry (2D domain) or 2D plane of symmetry (3D domain) of a problem is aligned along one of the coordinate directions, we refer to the symmetry relationship as 1D reflection symmetry
+
 Solutions to the 2D and 3D (single-mode `iprob=1`) Rayleigh-Taylor problems ought to be symmetric about the midplane at `x1=0` for all time.
 
-#### 2D/3D diagonal reflection symmetry
-The 2D Liska-Wendroff hydrodynamics implosion test has an axis of symmetry along the grid diagonal `x=y`. 2D reflective symmetry across the coordinate diagonal is a special type of reflective symmetry that has different concerns than 1D reflection symmetry.
+See also: Kelvin-Hemholtz (x2)
 
-#### Rotational symmetry
-The Orszag-Tang multidimensional vortex problem is an example of a problem whose solution should remain identical when rotated by 180 degrees-- is that precise? The solution to the standard MHD formulation of the problem will not exhibit perfect symmetry in Athena++.  
+#### Diagonal reflection symmetry
+The 2D Liska-Wendroff hydrodynamics implosion test has an axis of symmetry along the grid diagonal `x1=x2`. 2D reflective symmetry across the coordinate diagonal is a special type of reflective symmetry that has different concerns than 1D reflection symmetry.
 
-However, by modifying the initial condition to specify `B=0`, we can test the rotational symmetry preservation of the hydrodynamics solver, which is exactly preserved.  -->
+#### Discrete rotational symmetry of order 2 / point reflection
+In two dimensions, a point reflection is the same as a rotation of 180 degrees. I
+
+The Orszag-Tang multidimensional vortex problem is an example of a problem whose density solution should always remain identical when rotated by 180 degrees. The solution to the standard MHD formulation of the problem will not exhibit perfect symmetry in Athena++ due to the current  
+
+However, by modifying the initial condition to specify `B=0`, we can test the rotational symmetry preservation of the hydrodynamics solver, which is exactly preserved.  
+
+#### Axisymmetry -- impossible on rectilinear grid
+Spherical hydro blast wave
+
+#### Translation symmetry
+TODO: Discuss translation symmetry and Galilean invariance, See https://princetonuniversity.github.io/Athena-Cversion/AthenaDocsGalileo
+-->
 
 
 #### Tips for Athena++ developers
