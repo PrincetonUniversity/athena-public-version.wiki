@@ -92,6 +92,8 @@ Solutions to the 2D and 3D (single-mode `iprob=1`) Rayleigh-Taylor problems ough
 See also: Kelvin-Hemholtz (x2)
 
 #### Diagonal reflection symmetry
+The only oblique reflection symmetry that Athena++ can preserve is when the axis/plane of symmetry is along a grid diagonal.
+
 The 2D Liska-Wendroff hydrodynamics implosion test has an axis of symmetry along the grid diagonal `x1=x2`. 2D reflective symmetry across the coordinate diagonal is a special type of reflective symmetry that has different concerns than 1D reflection symmetry.
 
 #### Discrete rotational symmetry of order 2 / point reflection
@@ -108,18 +110,19 @@ Spherical hydro blast wave
 TODO: Discuss translation symmetry and Galilean invariance, See https://princetonuniversity.github.io/Athena-Cversion/AthenaDocsGalileo
 -->
 
-#### Compiler-dependent floating-point modes
-The Intel compiler is more aggressive with math optimizations than either the Clang or GNU Compiler Collection Both `clang++` and `g++` [disable `-ffast-math`](https://gcc.gnu.org/onlinedocs/gcc-4.5.2/gcc/Optimize-Options.html) at all optimization levels, by default. In contrast, the default `icc` math mode is `-fp-model fast=1`, which is **value-unsafe**. Studies of the above symmetric problems in Athena++ have shown that compiling with `-fp-model strict` is required to preserve symmetry with the Intel compiler. However, this flag prevents the use of OpenMP 4.0 SIMD vectorization extensions; thus, the performance of the code drops dramatically. The less restrictive `-fp-model precise` option is value-safe, but was insufficient to prevent asymmetries in the 2D Rayleigh-Taylor problem.
+#### Compiler-dependent floating-point math modes
+The Intel compiler is more aggressive with math optimizations than either the Clang or GNU Compiler Collection (GCC). Both `clang++` and `g++` [disable `-ffast-math`](https://gcc.gnu.org/onlinedocs/gcc-4.5.2/gcc/Optimize-Options.html) at all optimization levels, by default. In contrast, the default `icc` math mode is `-fp-model fast=1`, which is **value-unsafe**. Studies of the above symmetric problems in Athena++ have shown that compiling with `-fp-model strict` is required to preserve symmetry with the Intel compiler. However, this flag prevents the use of OpenMP 4.0 SIMD vectorization extensions; thus, the performance of the code drops dramatically. The less restrictive `-fp-model precise` option is value-safe, but is insufficient to prevent the creation of asymmetries in solutions to the 2D Rayleigh-Taylor problem, for example.
 
-According to [Intel fp-model documentation](https://software.intel.com/en-us/node/522979), the only differences between `strict` and `precise` is that the former 1) also enables floating point exception semantics and 2) disables FMA optimizations.  Both modes ensure reproducibility by prohibiting changing the associativity of floating point calculations:
+According to [Intel fp-model documentation](https://software.intel.com/en-us/cpp-compiler-18.0-developer-guide-and-reference-fp-model-fp), the only differences between `strict` and `precise` is that the former 1) also enables floating-point exception semantics and 2) disables floating-point contractions, including fused multiply-add (FMA) instructions. Both modes ensure reproducibility by prohibiting any reordering/change of associativity of floating-point operations:
 > disables optimizations that can change the result of floating-point calculations, which is required for strict ANSI conformance.
 
-Future work will ensure symmetry-preservation with the Intel compiler while enabling SIMD vectorization. The ability of OpenMP SIMD loops to reorder FP operations can be toggled via the environment variable `KMP_DETERMINISTIC_REDUCTION` and may be sufficient to maintain problem symmetry with `-fp-model precise`.
+Future work will ensure symmetry-preservation with the Intel compiler while enabling SIMD vectorization. The ability of OpenMP threading to reorder floating-point operations of inside SIMD loops can be toggled via the environment variable `KMP_DETERMINISTIC_REDUCTION`; setting it to `0` may be sufficient to maintain problem symmetry with `-fp-model precise`:
+> Enables (1) or disables (0) the use of a specific ordering of the reduction operations for implementing the reduction clause for an OpenMP* parallel region. This has the effect that, for a given number of threads, in a given parallel region, for a given data set and reduction operation, a floating point reduction done for an OpenMP reduction clause will have a consistent floating point result from run to run, since round-off errors will be identical.
 
 #### Tips for Athena++ developers
-When adding new physics or changing existing Athena++ source code, it is important to keep the following symmetry preservation concerns in mind:
+When adding new physics or changing existing Athena++ source code, it is important to keep the following concerns for preserving symmetry in mind:
 - User-specified initial conditions, source terms, refinement conditions, etc. that depend on a function of position should refer to the cell-interface positions, if possible. For example, `f(x1f)` is preferred to `f(x1v)`.
-- Any operation that is expressed in separate per-direction formats, e.g. specified as functions `OperatorX1()`, `OperatorX2()`, and `OperatorX3()`, should use identical sequences of floating-point operations. For example, earlier versions of the `PiecewiseLinearX*()` functions precomputed an inverse for reconstructions along `x2` whereas a direct division was used for reconstructions along `x1`:
+- Any operation that is expressed in separate per-direction calculations, such as functions `OperatorX1()`, `OperatorX2()`, and `OperatorX3()`, should use identical sequences of floating-point operations. For example, earlier versions of the `PiecewiseLinearX*()` functions directly divided a quantity for reconstructions along `x1`, whereas an inverse was precomputed and stored for reconstructions along `x2`:
 ```c++
 // PLMx1()
 Real& dx_im2 = pco->dx1v(i-2);
@@ -128,21 +131,24 @@ dql = (q(nin,k,j,i-1) - q(nin,k,j,i-2))/dx_im2;
 Real dx2jm2i = 1.0/pco->dx2v(j-2);
 dql = (q(nin,k,j-1,i) - q(nin,k,j-2,i))*dx2jm2i;
 ```
-This difference was sufficient to cause visible artifacts in the Liska-Wendroff implosion problem.
-- The [[Regression Testing]] suite should be continually extended to check symmetry maintenance of new problems. Unlike issues with error convergence, symmetry violation bugs can be introduced by very minor changes and may require significant developer effort to debug.
-- Developers should be sure that stencils/expressions that reference mesh quantities indexed across a range of `x1`, `x2`, or `x3` greater than +/- 1 are written without biased floating-point associativity. For example, in `reconstruct/ppm.cpp`, the original calculation of approximations to the second-derivative of input `AthenaArray q` along the `x1` direction indexed by `i`:
+The latter sequence incurs an intermediate rounding error that does not occur in the first formulation. This difference created visible artifacts in the Liska-Wendroff implosion problem at high-resolutions.
+- The [[Regression Testing]] suite should be periodically extended to check symmetry maintenance of new problems. Unlike issues with error convergence, symmetry violation bugs can be introduced by very minor changes and may require significant developer effort to debug.
+- Developers should be sure that stencils/expressions that reference mesh quantities indexed across a range of cells in `x1`, `x2`, or `x3` greater than +/- 1 are written **without biased floating-point associativity**. For example, in `reconstruct/ppm.cpp`, the original calculation of approximations to the second-derivative of input `AthenaArray q` along the `x1` direction (indexed by `i` in variable names) was expressed as:
 ```c++
 d2qc_im1(i) = q_im2(n,i) - 2.0*q_im1(n,i) + q    (n,i);
 d2qc    (i) = q_im1(n,i) - 2.0*q    (n,i) + q_ip1(n,i); //(CD eq 85a) (no 1/2)
 d2qc_ip1(i) = q    (n,i) - 2.0*q_ip1(n,i) + q_ip2(n,i);
 ```
-always added/subtracted the lower indexed quantities first due to implicit left-to-right associativity in floating point arithmetic. Hence, the round-off error from subtracting the first two terms (lower `i`) dominated the round-off error in the final result and introduced asymmetries in the solution. Simply replacing the above lines with:
+Even though these stencils are "centered" (`d2qc` expression equally weights `im1` and `ip1` quantities) in infinite precision arithmetic, they are **not centered** in finite-precision arithmetic. The solver always adds/subtracts the lower indexed quantities first due to implicit left-to-right associativity in floating-point arithmetic. Hence, the round-off error from subtracting the first two terms (lower `i`) "dominates" the round-off error in the final result and introduces asymmetries in the solution. Simply replacing the above lines with:
 ```c++
 d2qc_im1(i) = q_im2(n,i) + q    (n,i) - 2.0*q_im1(n,i) ;
 d2qc    (i) = q_im1(n,i) + q_ip1(n,i) - 2.0*q(n,i); //(CD eq 85a) (no 1/2)
 d2qc_ip1(i) = q    (n,i) + q_ip2(n,i) - 2.0*q_ip1(n,i) ;
 ```
 guarantees that the `ip1` and `im1` quantities can be swapped in the middle expression and return the identical floating-point value, for example.
+<!-- they can commute w.r.t. round-off error in ternary finite-precision operator f(x,y,z)-->
 
-The `Coordinates` class is currently designed such that the calculation of cell face positions in the `Coordinates()` class constructor uses a special inlined function `UniformMeshGeneratorX1()` in `mesh.hpp`. This function parameterizes the real cell faces in the calling `MeshBlock` by [-0.5, 0.5] instead of the [0,1] range used by the `DefaultMeshGeneratorX1()` function for user-defined mesh generators.  It was designed to preserve exact floating point symmetry of `x1f` if  `x1min=-x1max` and work for `nx1` even (central face at `x1f=0`) or odd (central cell has `x1v=0`). Furthermore, `dx1f=dx1v` are guaranteed to be identical and constant when `x1rat=1.0` for a Cartesian mesh.
+**Implementation in `Coordinates` class**
+
+The class is currently designed such that the calculation of cell face positions in the `Coordinates()` class constructor uses a special inlined function `UniformMeshGeneratorX1()` in `mesh.hpp`. This function parameterizes the real cell faces in the calling `MeshBlock` by [-0.5, 0.5] instead of the [0,1] range used by the `DefaultMeshGeneratorX1()` function for user-defined mesh generators. The same function is used to compute the boundary positions of each `MeshBlock`. It was designed to preserve exact floating point symmetry of `x1f` if `x1min=-x1max` and work for `nx1` even (central face at `x1f=0`) or odd (central cell has `x1v=0`). Furthermore, `dx1f=dx1v` are guaranteed to be identical and constant when `x1rat=1.0` for a Cartesian mesh.
 <!-- recommended: use Nx1 as a power of 2.-->
