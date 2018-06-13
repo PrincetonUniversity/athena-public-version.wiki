@@ -55,7 +55,7 @@ This function gives mesh spacing proportional to (3<var>&psi;</var><sup>2</sup> 
 
 <!-- TODO: consider splitting the remainder of this page into separate wiki page-->
 ### Symmetry preservation in Athena++
-Hydrodynamics and MHD test problems with physical symmetries are discriminating tests of computational astrophysics codes. In particular, linear instabilities may amplify any small floating-point differences (as small as 1 unit in the last place (ULP)), resulting in visible asymmetries in late-time solutions. The issues typically become more pronounced when using schemes with high-order accuracy; we have observed solutions with symmetry errors many orders of magnitude larger when using `time/xorder=3` PPM than when using `time/xorder=2` PLM reconstruction, for example.
+Hydrodynamics and MHD test problems with physical symmetries are discriminating tests of computational astrophysics codes. In particular, linear instabilities may amplify any small floating-point differences (as small as 1 [unit in the last place (ULP)](https://en.wikipedia.org/wiki/Unit_in_the_last_place)), resulting in visible asymmetries in late-time solutions. The issues typically become more pronounced when using schemes with high-order accuracy; we have observed solutions with symmetry errors many orders of magnitude larger when using `time/xorder=3` PPM than when using `time/xorder=2` PLM reconstruction, for example.
 
 While the underlying integration algorithm of Athena++ is dimensionally unsplit and is well-suited to preserving symmetries *in theory*, there are several (related) challenges when attempting to preserve symmetry with floating-point operations *in practice*:
 * Both absolute and relative round-off errors are asymmetric about any value != 0.0
