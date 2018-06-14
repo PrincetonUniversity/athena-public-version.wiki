@@ -1,6 +1,4 @@
-Conforming to a set of style guidelines is crucial for code clarity.  A consistent style makes it easier for others to understand the implementation when reading the source code, and it may prevent bugs from being introduced into the codebase.
-
-Style is very personal, and there is no one "correct" style for all codes.  However, in Athena++, all developers should make a best faith effort to conform to the following style guidelines:
+Conforming to a set of style guidelines is crucial for maintaining code clarity.  A consistent style makes it easier for others to understand the implementation when reading the source code, and it may prevent bugs from being introduced into the codebase. Style is very personal, and there is no one "correct" style for all codes.  However, in Athena++, all developers should make a best faith effort to conform to the following style guidelines:
 
 * [[C++ Style]]
 * [[Python Style]]
