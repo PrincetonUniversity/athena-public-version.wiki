@@ -10,7 +10,7 @@ Hereafter in this Wiki page, continuous integration will refer to the platforms 
 ### Setup summary
 Continuous integration for the Athena++ private GitHub repository is currently provided by [[Travis CI]] and a [[Jenkins]] server. Both services independently check:
 - All tests in the [[Regression Testing]] framework to check code functionality
-- C++ and Python code <a href="https://en.wikipedia.org/wiki/Lint_(software)">linters</a> to ensure that conventions in the [[Style Guide]] are obeyed
+- C++ and Python code <a href="https://en.wikipedia.org/wiki/Lint_(software)">linters</a> to confirm that conventions in the [[Style Guide]] are obeyed
 
 In order to test as many potential user environments as possible, these test are repeated using a mix of compilers and library versions. All CI-specific files are located in `tst/ci/` folder and the `.travis.yml` hidden file in the root directory. All CI files are automatically excluded from the public version of the code when releases are created using the scripts in `pub/` directory (which is also excluded from public releases).
 
