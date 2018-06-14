@@ -1,12 +1,12 @@
 ### General C++ style guidelines
-The majority of the Athena++ source code consists of about 63,000 lines of C++ (*as of 6/11/18*). The most important guidelines to follow when editing or adding to this codebase:
+The majority of the Athena++ source code consists of about 63,000 lines of C++ (*as of 6/11/18*). The most important guidelines to follow when editing or adding to this codebase are:
 * All code should conform to the C++11 standard, and it must compile with `g++`, `icc`, and `clang++` **without warnings** (sets of warning flags defined for each compiler in `tst/ci/set_warning_cflag.sh`). Avoid all language extensions.
 
 * All code must be thoroughly commented. Use `//` (not `/* ... */`) for comments.  All `.cpp` files must begin with license boilerplate (as found in, e.g., `main.cpp`). <!-- Final implementation should include [doxygen](http://www.stack.nl/~dimitri/doxygen/index.html) annotation of classes and functions. -->
 
 * Indent by 2 space characters, limit maximum line length to 90 characters, and do not use tabs for indenting.
 
-* Strongly avoid use of cpp macros to define inline functions.  Avoid use of `#ifdef...#endif` blocks if at all possible.
+* Strongly avoid use of C++ macros to define inline functions.  Avoid use of `#ifdef...#endif` blocks if at all possible.
 
 * Use header (`.hpp`) files to define classes and function prototypes.  Function implementation should be in corresponding source code (`.cpp`) file.  Exceptions may be necessary (e.g. `athena_array.hpp`).
 
@@ -14,7 +14,7 @@ The majority of the Athena++ source code consists of about 63,000 lines of C++ (
 
 * Type names (classes, structs, typedefs, enums, ...): capitalize each word and avoid use of underscores, e.g. `InputParameters`
 
-* Use fixed-/precise-width integer types when 16-bit or 64-bit integers are desired. Do not rely upon the [compiler and architecture-dependent](https://google.github.io/styleguide/cppguide.html#Integer_Types) `long` and `long long` types.
+* Use [fixed-/precise-width integer types (since C++11)](http://en.cppreference.com/w/cpp/types/integer) when 16-bit or 64-bit integers are desired. Do not rely upon the [compiler and architecture-dependent](https://google.github.io/styleguide/cppguide.html#Integer_Types) `long` and `long long` types. See [C++ types](http://en.cppreference.com/w/cpp/language/types) for a table summarizing the variable width in bits of these types for several data models (LP32, ILP32, LLP64, LP64).
 
 * [Do not define implicit conversions](https://google.github.io/styleguide/cppguide.html#Implicit_Conversions). Use explicit type conversions, especially from `int64_t` to (possibly) lower-precision `int` types.
 
@@ -24,15 +24,15 @@ The majority of the Athena++ source code consists of about 63,000 lines of C++ (
 
 * Performance and clarity are the top priorities, with performance being the most important. No feature of C++ shall be used that sacrifices performance compared to an implementation in C. If clarity must be sacrificed for performance, the corresponding code segments must be thoroughly commented.
 
-* No reliance on external libraries (not even Boost, Blitz++, or I/O libraries), except when absolutely necessary (e.g. OpenMP, MPI, FFTW, HDF5).
+* Don't rely on external libraries (not even Boost, Blitz++, or I/O libraries), except when absolutely necessary (e.g. OpenMP, MPI, FFTW, HDF5).
 
 * Don't use `if` and `else if` without an `else` clause if it initializes a variable, even if the `else` branch is guaranteed to never execute at the time of writing. Such usages may cause bugs in the future when the guarantee is broken; they are typically caught by `-Wsometimes-uninitialized` compiler warning flag.
 
 *Athena++ API-specific recommendations:*
-* Use `il, iu, jl, ju, kl, ku` for local limits for loops along the x1, x2, x3 indices, respectively, to avoid confusion with the `is, ie, js, je, ks, ke` members of the `MeshBlock` class. The latter refer to the indices of the lower and upper boundaries of the real (non-ghost) zones in each direction. The former may extend into the ghost zones depending on the particular computation or stencil.
+* Use `il, iu`, `jl, ju`, `kl, ku` for local limits for loops along the x1, x2, x3 indices, respectively, to avoid confusion with the `is, ie`, `js, je`, `ks, ke` members of each `MeshBlock` class instance. The latter set of indices refer to the lower and upper boundaries of the real (non-ghost) zones in each direction. The former set of indices may extend into the ghost zones depending on the particular computation or stencil.
 
 ### Google C++ Style Guide
-For topics not specified in this guide, follow the recommendations of the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html). In addition to the above guidelines, the following rules are some of the rules enforced in Athena++, organized by their [Cpplint](https://en.wikipedia.org/wiki/Cpplint) error category/code and severity level:
+For topics not specified in this guide, follow the recommendations of the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html). In addition to the above guidelines, the following list contains some of the rules enforced in Athena++, organized by their [Cpplint](https://en.wikipedia.org/wiki/Cpplint) error category/code and severity level:
 - `[build/]`
   - Use the following header include order: C headers, C++ headers, then project headers (exclude OpenMP, MPI, FFTW headers from this rule) `[build/include_order] [4]`
   - All header files should have `#define` guards to prevent multiple inclusion. The format of the symbol name should be `<PROJECT>_<PATH>_<FILE>_HPP_`. To guarantee uniqueness, they should be based on the full path in a project's source tree. And, the `#endif` line should be `#endif  //<PROJECT>_<PATH>_<FILE>_HPP_` `[build/header_guard] [5]`
@@ -55,7 +55,7 @@ For topics not specified in this guide, follow the recommendations of the [Googl
   - No trailing whitespace allowed `[whitespace/end_of_line] [4]`
   - Else clause should never be on same line as `else` keyword `[whitespace/newline] [4]`
 
-The [following examples from Google Style Guide](http://google.github.io/styleguide/cppguide.html#Conditionals) are used to illustrate the proper use of horizontal and vertical whitespace and curly braces around conditionals:
+The [following examples from Google Style Guide](http://google.github.io/styleguide/cppguide.html#Conditionals) are used to illustrate the proper use of curly braces, and horizontal and vertical whitespace around conditionals:
 ```c++
 if (condition) { }  // Good - proper space after IF and before {.
 
@@ -99,12 +99,12 @@ Paraphrasing Google's guide,
 > The benefit of a style rule must be large enough to justify asking everyone to remember it.
 
 In that spirit, the following are some of the Google C++ Style Guide rules that are explicitly **suppressed/ignored**:
-- Use space after "," such as `f(i, j)` `[whitespace/commas]`
-- Use space after "=" unless in if-statement, e.g. `a = 2;` not `a=2` `[whitespace/operators]` (*We recommend using whitespace around most operators for readablity*)
-- Alphabetizing header include statements within their category (C, C++, project headers) is highly recommended but not required `[build/include_alpha]`
+- Use space after "," such as `f(i, j)` not `f(i,j)` `[whitespace/commas]`
+- Use space after "=" unless in if-statement, e.g. `a = 2;` not `a=2;` `[whitespace/operators]` (*For readability, using whitespace around most operators is recommended*)
+- Alphabetizing header include statements within their category (C, C++, project headers) is recommended but not required `[build/include_alpha]`
 - All parameters passed by reference must be labeled const. `[runtime/references]`
 - Small and focused functions are preferred `[readability/fn_size]`
-  - This error is ignored only because of the developer effort needed to correct these violations; it is a high priority to reduce the size of the functions that are in violation.
+  - This error is ignored only because of the developer effort necessary to correct these violations; reducing the size of these functions is a high priority.
   - As of writing, there are 4x functions that exceed this error's relative length threshold.
   - As of writing, Athena++ contains 10x files with over 1000 lines of code.
 
@@ -113,7 +113,7 @@ For the most up to date C++ style rules for Athena++, refer to the `CPPLINT.cfg`
 *Last updated 6/11/18*.
 
 ### Checking C++ style
-The [[Continuous Integration (CI)]] setup automatically checks changes to `master` to ensure that the style of C++ files remains consistent. Before executing the [[Regression Testing]] to ensure correctness of the solver, the testing pipeline uses [`cpplint.py`](https://en.wikipedia.org/wiki/Cpplint), an open source script developed by Google to identify style errors. The script is distributed [on GitHub](https://github.com/google/styleguide/tree/gh-pages/cpplint), and a copy of this script is stored in the Athena++ repository's `tst/style/` directory for convenience.
+The [[Continuous Integration (CI)]] setup automatically checks changes to `master` to ensure that the style of C++ files remains consistent. Before executing the [[Regression Testing]] suite to validate the correctness of the solver, the testing pipeline uses [`cpplint.py`](https://en.wikipedia.org/wiki/Cpplint), an open source script developed by Google to identify style errors. The script is distributed [on GitHub](https://github.com/google/styleguide/tree/gh-pages/cpplint), and a copy of this script is stored in the Athena++ repository's `tst/style/` directory for convenience.
 
 While `cpplint.py` accepts a variety of option flags at the command line, it also automatically searches the current, parent, and child directories for files named `CPPLINT.cfg` that contain configuration options for the style linter. One such file is version controlled in the Athena++ root directory and is primarily used to encode the filters for suppressing/ignoring style rules; any `CPPLINT.cfg` in subdirectories will override these project settings for the nested folder's contents.  
 

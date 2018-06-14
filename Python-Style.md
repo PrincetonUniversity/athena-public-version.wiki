@@ -44,7 +44,7 @@ Or, the module can be invoked as a script from the specific version of Python it
 ```
 python2.7 -m flake8 ...
 ```
-The tool will check every `*.py` file in the subdirectories and output the line numbers, error codes, and description for every violation of a style rule. Analogous to `CPPLINT.cfg` for the [[C++ Style]] checker `cpplint.py`, the `flake8` linter refers to a Project [Configuration](http://flake8.pycqa.org/en/latest/user/configuration.html) file, `setup.cfg`, in the root Athena++ directory. This version-controlled file stores the suppressed error codes and other linter options under the `[flake8]` section.
+The tool will check every `*.py` file in the subdirectories and output the line numbers, error codes, and description for every violation of a style rule. Analogous to `CPPLINT.cfg` for the [[C++ Style]] checker `cpplint.py`, the `flake8` linter refers to a [project configuration file](http://flake8.pycqa.org/en/latest/user/configuration.html), `setup.cfg`, in the root Athena++ directory. This version-controlled file stores the suppressed error codes and other linter options under the `[flake8]` section.
 <!--  Note, Google's `cpplint.py` stored in `tst/style/` should be excluded from the linting process. -->
 
 In a similar fashion as the C++ style linter, the [[Continuous Integration (CI)]] servers will execute `flake8` before running any [[Regression Testing]] and will report the build as failed whenever Python style conventions are broken. Athena++ developers should use this tool locally when modifying or adding Python source code; if the `flake8` output is not empty, correct any style errors before pushing your local changes.
