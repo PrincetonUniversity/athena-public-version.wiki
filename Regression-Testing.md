@@ -40,9 +40,11 @@ This section is written from the perspective of the `athena/tst/regression/` dir
 
 If a new suite of tests is desired (for example, there should be separate suites for relativity, radiation, AMR, etc.), create a new directory under `scripts/tests/`. In order for Python to recognize the directory as containing scripts, it must have a file named `__init__.py`. This file can and probably should be left empty.
 
-In order to create a new regression test, start with a new file `<test_name>.py` in `scripts/tests/<suite_name>/`. No other file need be modified; in particular, the test does not need to be enrolled anywhere. In fact, the top-level script that is called, `run_tests.py`, should *not* be modified.
+In order to create a new regression test, start with a new file `<test_name>.py` in `scripts/tests/<suite_name>/`. At this time, the regression test framework does not support any further nested directories. No other file need be modified; in particular, the test does not need to be enrolled anywhere. In fact, the top-level script that is called, `run_tests.py`, should *not* be modified.
 
 A new test may very well need a new saved dataset to compare against. All such data files are kept in `data/`. New files, usually Athena++ outputs, can be added here if need be. Data files in this directory are considered part of the repository: new files should be committed, and other developers' files should not be tampered with. Please refrain from including excessively large and unwieldy files.
+
+**Note**: Storing reference solutions and comparing them to results of regression tests should only be performed for a limited set of tests. Exact comparison is impossible since that may depend on compiler/processor/library version, and inexact comparison is subjective. Analytic solutions or error convergence are preferred metrics for analyzing the regression test results. 
 
 One may want to write common functions for use in other tests. These can be placed in `scripts/utils/` as detailed below.
 
