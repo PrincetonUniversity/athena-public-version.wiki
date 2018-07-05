@@ -21,7 +21,7 @@ The additional microphysics are enrolled automatically through the following opt
     eta_ohm     = 0.01       # Ohmic resistivity coefficient
     eta_ad      = 0.0        # Ambipolar diffusion coefficient
 
-Positive coefficients invoke the calculation of the corresponding physical processes. We note the anisotropic viscosity and thermal conduction are not currently implemented in Athena++. However, users may define such processes in the [[Problem Generators]] and enroll functions via the `Mesh::EnrollViscosityCoefficient()`, `Mesh::EnrollConductionCoefficient()`, `Mesh::EnrollFieldDiffusivity()` methods. 
+Positive coefficients invoke the calculation of the corresponding physical processes. Note, the anisotropic viscosity and thermal conduction are not currently implemented in Athena++. However, users may define such processes in the [[Problem Generators]] and enroll functions via the `Mesh::EnrollViscosityCoefficient()`, `Mesh::EnrollConductionCoefficient()`, `Mesh::EnrollFieldDiffusivity()` methods. 
 
 ### Algorithms
 Currently all diffusion processes are calculated using the conservative quantities; the resulting diffusion fluxes are directly added to the total hydro and/or field fluxes in a non-operator-split fashion. In order to calculate the viscosity stress tensor, we make use of the covariant derivative of vectors, with the help of geometric scale factors and their derivatives. Please see [[Covariant Expressions for Vector and Tensor Operators]] for a summary of the general expressions and a table of the scale factors used in the code. 
