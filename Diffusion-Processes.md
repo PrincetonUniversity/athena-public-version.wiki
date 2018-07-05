@@ -7,7 +7,7 @@ These four specific diffusion processes have been natively implemented in the co
 ### Configuration
 Users do not need to manually enable the diffusion solver during the configuration stage. These capabilities are automatically invoked when the runtime parameters specify nonzero coefficients. 
 
-However, certain diffusion processes depend on specific physics and will be ignored if the code is configured without the requisite options. For example, in order to calculate Ohmic dissipation and ambipolar diffusion, the magnetic field has to be enabled during configuration with `-b`. Similarly, thermal conduction is calculated only when a non-barotropic equation of state is enabled when [[Configuring]] 
+However, certain diffusion processes depend on specific physics and will be ignored if the code is configured without the requisite options. For example, in order to calculate Ohmic dissipation and ambipolar diffusion, the magnetic field has to be enabled during configuration with `-b`. Similarly, thermal conduction is calculated only when a non-barotropic equation of state is enabled when [[Configuring]] the code.
 
 ### Input File
 The additional microphysics are enrolled automatically through the following optional input parameters: 
