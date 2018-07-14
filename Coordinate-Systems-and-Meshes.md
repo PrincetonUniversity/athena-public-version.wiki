@@ -80,8 +80,8 @@ This has been tested up to 64-bit floating-point precision for a variety of reso
 
 *Miscellaneous notes for users*:
 - When performing symmetry tests and using HDF5 output, the code should be configured with `-h5double` for maximum precision.
-- The [[Analysis Tools]] for HDF5 provided in the repository includes the `athdf()` class in `athena_read.py`. This reader was designed to analyze both AMR/SMR and unrefined results. When reading AMR/SMR results into Python, the script interpolates quantities to a common grid and may introduce asymmetries. When provided with unrefined, uniform grid HDF5 data, the reader preserves the symmetries in the raw data. Alternatively, the `h5py` module can be used to directly load the `.athdf` files. The values imported in Python should confirm the symmetry of the raw data files.
- 
+- The [[Analysis Tools]] provided in the repository includes the `athdf()` class in `athena_read.py` for HDF5 data. This reader was designed to analyze both AMR/SMR and unrefined results. When reading AMR/SMR results into Python, the script interpolates quantities to a common grid and may introduce asymmetries. However, when provided with unrefined, uniform grid HDF5 data, the reader is guaranteed to preserve any symmetries present in the raw floating-point data. Alternatively, the `h5py` module can be used to directly load the `.athdf` files.
+
 <!--
 Several examples of 2D and 3D problem generators in Athena++ with physical symmetries are discussed.
 
