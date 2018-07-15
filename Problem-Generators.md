@@ -182,3 +182,22 @@ void MeshBlock::InitUserMeshBlockData(ParameterInput *pin)
 Because these data are local data within MeshBlocks, each MeshBlock outputs its own data into the restarting file.
 
 Note that the data fields allocated using this feature are automatically cleaned up at the end of the simulation, so users do not need to delete them.
+
+### Initializing with Preexisting Data
+
+The `from_array` problem generator (`src/pgen/from_array.cpp`) and associated input file (`inputs/mhd/athinput.from_array`) are designed to facilitate starting a simulation from initial values contained in a data file. The problem generator supports Newtonian and special-relativistic hydro and MHD.
+
+The initial values must be stored in an HDF5 data file with the following specifications:
+  - The conserved values must be in a 5D dataset with the following axes:
+    - Physical quantity: conserved density and momentum (and energy if applicable), with ordering described by the input file.
+    - Global MeshBlock ID number (`gid` in the code). The data must be organized by MeshBlock.
+    - x3-index of active zone within the MeshBlock, starting at 0 and not including any ghost zones.
+    - x2-index of active zone within the MeshBlock, starting at 0 and not including any ghost zones.
+    - x1-index of active zone within the MeshBlock, starting at 0 and not including any ghost zones.
+  - If magnetic fields are enabled, each of the 3 **face-centered** fields must be in **separate** 4D datasets with the following axes:
+    - Global MeshBlock ID number (`gid` in the code). The data must be organized by MeshBlock.
+    - x3-index of active zone within the MeshBlock, starting at 0 and not including any ghost zones.
+    - x2-index of active zone within the MeshBlock, starting at 0 and not including any ghost zones.
+    - x1-index of active zone within the MeshBlock, starting at 0 and not including any ghost zones.
+
+The conserved values can generally be taken from HDF5 outputs made by the code. However the standard HDF5 output yields cell-centered magnetic fields, which are not sufficient for initializing a problem.
