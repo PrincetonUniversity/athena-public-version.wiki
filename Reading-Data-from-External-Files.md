@@ -1,6 +1,6 @@
-Some applications require having on hand arrays of precomputed values, such as equation-of-state tables or opacity tables. The `src/inputs/` directory contains functions designed to facilitate reading such data into Athena. These functions can be called during problem set up, for example, to load data into user-allocated arrays.
+Some applications require having on-hand arrays of precomputed values, such as equation-of-state tables for non-ideal gases or opacity tables for computing radiation transfer. The `src/inputs/` directory contains functions designed to facilitate reading such data into Athena. For example, these functions can be called during problem set up to load data into user-allocated arrays.
 
-Currently only HDF5 data files are supported.
+Currently, only HDF5 data files are supported.
 
 ### HDF5
 
@@ -18,7 +18,8 @@ Currently only HDF5 data files are supported.
   - `const int *start_mem`: array of length `rank_mem` indexing starting position (starting from 0's) where read data should be placed.
   - `const int *count_mem`: array of length `rank_mem` giving number of consecutive elements to read in each dimension. The product of these numbers must match the product of the `rank_file` elements of `count_file`.
   - `AthenaArray<Real> &array`: AthenaArray, already allocated, into which results should be placed.
-- Outputs: `array` will contain the values from the file.
+- Outputs: 
+  - `array` will contain the values from the file.
 - Notes:
   - This function is designed to read floating-point data.
   - The data in the file will be cast to the length of `Real` when placed in the output array.
