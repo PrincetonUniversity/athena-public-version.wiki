@@ -1,4 +1,4 @@
-This page summarizes the covariant expressions for vector and tensor operators used in Athena++ (mostly when computing viscosity and thermal conduction). Please see Appendix A of [Stone & Norman (1992)](http://adsabs.harvard.edu/abs/1992ApJS...80..753S) for details. 
+This page summarizes the covariant expressions for vector and tensor operators used in Athena++. These operators are mostly used for computing viscosity and thermal conduction terms in [[Diffusion Processes]]. Please see Appendix A of [Stone & Norman (1992)](http://adsabs.harvard.edu/abs/1992ApJS...80..753S) for details. 
 
 The metric tensor for orthogonal coordinate systems reads
 
@@ -7,7 +7,7 @@ The metric tensor for orthogonal coordinate systems reads
 where <span>h<sub>1</sub></span>, <span>h<sub>2</sub></span>, and <span>h<sub>3</sub></span> are scale factors or Lamé coefficients. They take different forms depending on the specific coordinate system (see Table 1 below).
 
 <div align="center">
-<p> <b>Table 1</b>: Scale factors and derivatives in various coordinate systems. </p>
+<p> <b>Table 1</b>: Scale factors and their derivatives in various coordinate systems. </p>
 
 | scale factors | Cartesian | Cylindrical | Spherical |
 | :---:         |    :---:  |   :---:     |  :---:    |
@@ -54,4 +54,4 @@ For instance, the viscous stress tensor (neglecting the bulk viscosity) can be w
 
 <span>&sigma;</sup><sub>i j</sub> = -&mu;( v<sub>i; j</sub> + v<sub>j; i</sub> -&frac23; v<sup>k</sup><sub>;k</sub> g<sub>i j</sub> )<span>,
 
-where <span>&mu; = &rho; &nu;</span> is the dynamic viscosity. We find it consists of two gradient and one divergence of velocity which can all be calculated with above expressions. 
+where <span>&mu; = &rho; &nu;</span> is the dynamic viscosity. The expression consists of two gradient terms and one term containing the divergence of the velocity. All of these terms can be calculated in any of the supported [[Coordinate Systems and Meshes]] using the above formulae.
