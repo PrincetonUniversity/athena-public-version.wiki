@@ -1,13 +1,13 @@
-This page summarizes the covariant expressions for vector and tensor operators used in athena++ (mostly viscosity and thermal conduction). Please see [Stone & Norman (1992)](http://adsabs.harvard.edu/abs/1992ApJS...80..753S) appendix A for details. 
+This page summarizes the covariant expressions for vector and tensor operators used in Athena++ (mostly when computing viscosity and thermal conduction). Please see Appendix A of [Stone & Norman (1992)](http://adsabs.harvard.edu/abs/1992ApJS...80..753S) for details. 
 
 The metric tensor for orthogonal coordinate systems reads
 
 ![metric_tensor](images/g_matrix.png)
 
-where <span>h<sub>1</sub></span>,<span>h<sub>2</sub></span> and <span>h<sub>3</sub></span> are scale factors or Lamé coefficients. Depending on the specific coordinate system, they take different forms (see Table-1 below).
+where <span>h<sub>1</sub></span>,<span>h<sub>2</sub></span> and <span>h<sub>3</sub></span> are scale factors or Lamé coefficients. They take different forms depending on the specific coordinate system (see Table 1 below).
 
 <div align="center">
-<p> Table-1 Scale factors and derivatives in various coordinate systems. </p>
+<p> <b>Table 1</b>: Scale factors and derivatives in various coordinate systems. </p>
 
 | scale factors | Cartesian | Cylindrical | Spherical |
 | :---:         |    :---:  |   :---:     |  :---:    |
@@ -27,13 +27,11 @@ where <span>h<sub>1</sub></span>,<span>h<sub>2</sub></span> and <span>h<sub>3</s
 
 with <span>i &isin; [x1,x2,x3]</span> and assuming Einstein summation (the repeated indices are implicitly summed over). 
 
-
 ### Divergence of a vector:
 <span>&nabla; &middot; <b>F</b> = g<sup>-&frac12;</sup> &#8706;(g<sup>&frac12;</sup> F<sub>i</sub> / h<sub>i</sub>) / &#8706;x<sub>i</sub></span>,
 
 where <span><b>F</b> = F<sub>i</sub> <b>&ecirc;<sub>i</sub></b> </span>, and 
 <span>g<sup>&frac12;</sup> = h<sub>1</sub>h<sub>2</sub>h<sub>3</sub></span>.
-
 
 ### Curl of a vector:
 <span>&nabla; &times; <b>F</b> = h<sub>k</sub> g<sup>-&frac12;</sup>; &varepsilon;<sub>kji</sub> &#8706;(h<sub>i</sub> F<sub>i</sub>) / &#8706;x<sub>j</sub> <b>&ecirc;<sub>i</sub></b></span>.
