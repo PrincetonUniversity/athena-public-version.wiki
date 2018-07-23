@@ -4,7 +4,7 @@ The metric tensor for orthogonal coordinate systems reads
 
 ![metric_tensor](images/g_matrix.png)
 
-where <span>h<sub>1</sub></span>,<span>h<sub>2</sub></span> and <span>h<sub>3</sub></span> are scale factors or Lamé coefficients. They take different forms depending on the specific coordinate system (see Table 1 below).
+where <span>h<sub>1</sub></span>, <span>h<sub>2</sub></span>, and <span>h<sub>3</sub></span> are scale factors or Lamé coefficients. They take different forms depending on the specific coordinate system (see Table 1 below).
 
 <div align="center">
 <p> <b>Table 1</b>: Scale factors and derivatives in various coordinate systems. </p>
