@@ -1,3 +1,8 @@
+### Performance of base Newtonian solver configurations
+Typical performance figures for Athena++ are presented in Tables 1 and 2 for serial single-core and MPI-parallelized multicore results on several target architectures. The default second-order temporally-accurate predictor-corrector scheme (`time/integrator=vl2`) was used in all cases, but the reconstruction method of the corrector step was set to either PLM (`time/xorder=2`) or PPM (`time/xorder=3`). Various Riemann solvers were tested.
+
+These figures can be considered as the benchmark values for the basic hydrodynamics and magnetohydrodynamics solver capabilities of the code; optional functionality such as non-Cartesian and/or nonuniform [[Coordinate Systems and Meshes]], [[Special Relativity]], [[General Relativity]], [[Shearing Box]], [[Self Gravity with FFT]], etc. should all be measured relative to the below values. 
+
 <table border="0" class="dataframe">
 <caption><b>Table 1</b>: Single-core performance</caption>
   <thead>
@@ -195,3 +200,24 @@
     </tr>
   </tbody>
 </table>
+
+<!-- Version 545be021343e1a0a663d6a6f2c76412ac78be7e4 w/ 64^3 MeshBlock. Table generated on 2018-07-25 16:19:26.670219 -->
+
+**Notes on methodology:**
+* Each Table entry represents the mean of 20 trials of independent, exclusive compute node [Slurm](https://www.schedmd.com/) allocations on clusters managed by [Princeton Research Computing](https://researchcomputing.princeton.edu/)
+* The Intel C++ Compiler version 18.0.3 was used to generate all of these results. The only compiler flags used are those defined by the latest version's `--cxx=icc` [Configuring] option.
+  * Similarly, the 2018 Revision 3 Intel MPI library was the only MPI library used for the multicore study
+* Table 2 uses the same problem size *per-core* as the single-core tests in Table 1. Flat MPI is used to parallelize the problem with 1 rank assigned per physical core. 
+  * However, the tests on the KNL were the only set to use hybrid OpenMP+MPI parallelization. The 4-way hyperthreading of the 64x cores on these nodes works well 
+- Flat memory mode. Cache memory mode was simulated by prepending the binary call with `numactl -p 1 ./athena ...` to prefer that Athena++ used the ~16 GB of MCDRAM. 
+- Quadrant 
+
+The solver was configured with `--nghost=2` for all PLM tests and `--nghost=4` for all PPM tests. 
+
+### Performance cost of optional code features
+Under construction.
+
+<!-- TO DO:
+- Remove (2x) from Table 1?
+- Add additional architecture info to a new table, e.g. # cores
+-->
