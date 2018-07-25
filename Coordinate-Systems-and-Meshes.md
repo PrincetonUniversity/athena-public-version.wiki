@@ -75,8 +75,10 @@ Athena++ has been designed to preserve certain test problem symmetries **exactly
 * *Known bug:* Configured without MPI. Solvers using unrefined grids with MPI might preserve symmetry; AMR with MPI likely won't.
 * Compiled with a value-safe floating-point arithmetic mode
 
-This has been tested up to 64-bit floating-point precision for a variety of resolutions, additional physics, Riemann solvers, and reconstruction methods. Certain optional capabilities are known/suspected to introduce asymmetric errors when enabled:
-* Viscous dissipation
+This has been tested up to 64-bit floating-point precision for a variety of resolutions, additional physics, Riemann solvers, and reconstruction methods. 
+
+<!-- Certain optional capabilities are known/suspected to introduce asymmetric errors when enabled:
+* N/A -->
 
 *Miscellaneous notes for users*:
 - When performing symmetry tests and using HDF5 output, the code should be configured with `-h5double` for maximum precision.
