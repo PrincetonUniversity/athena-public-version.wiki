@@ -15,10 +15,10 @@ These figures can be considered as the benchmark values for the basic hydrodynam
     <tr>
       <th></th>
       <th></th>
-      <th>Computer name:</th>
+      <th></th>
       <th>Xeon Phi<br>KNL 7210</th>
-      <th>(2x) Broadwell<br>E5-2680 v4</th>
-      <th>(2x) Skylake-SP<br>Gold 6148</th>
+      <th>Broadwell<br>E5-2680 v4</th>
+      <th>Skylake-SP<br>Gold 6148</th>
     </tr>
   </thead>
   <tbody>
@@ -113,7 +113,7 @@ These figures can be considered as the benchmark values for the basic hydrodynam
     <tr>
       <th></th>
       <th></th>
-      <th>Computer name:</th>
+      <th></th>
       <th>Xeon Phi<br>KNL 7210</th>
       <th>(2x) Broadwell<br>E5-2680 v4</th>
       <th>(2x) Skylake-SP<br>Gold 6148</th>
@@ -201,7 +201,7 @@ These figures can be considered as the benchmark values for the basic hydrodynam
   </tbody>
 </table>
 
-<!-- Version 545be021343e1a0a663d6a6f2c76412ac78be7e4 w/ 64^3 MeshBlock. Table generated on 2018-07-25 16:19:26.670219 -->
+<!-- Version 545be021343e1a0a663d6a6f2c76412ac78be7e4 w/ 64^3 MeshBlock. Table generated on 2018-07-26 18:07:29.858757 -->
 
 **Notes on methodology:**
 * Both benchmark problems are 3D shock tube problems using the adiabatic equation of state. 
@@ -220,7 +220,6 @@ These figures can be considered as the benchmark values for the basic hydrodynam
 Under construction.
 
 <!-- TO DO:
-- Remove (2x) from Table 1?
 - Add additional architecture info to a new table, e.g. # cores
 - Attach athinput files
 -->
