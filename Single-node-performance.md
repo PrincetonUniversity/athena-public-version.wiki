@@ -204,15 +204,17 @@ These figures can be considered as the benchmark values for the basic hydrodynam
 <!-- Version 545be021343e1a0a663d6a6f2c76412ac78be7e4 w/ 64^3 MeshBlock. Table generated on 2018-07-25 16:19:26.670219 -->
 
 **Notes on methodology:**
-* Each Table entry represents the mean of 20 trials of independent, exclusive compute node [Slurm](https://www.schedmd.com/) allocations on clusters managed by [Princeton Research Computing](https://researchcomputing.princeton.edu/)
+* Both benchmark problems are 3D shock tube problems using the adiabatic equation of state. 
+* Each table entry represents the mean of 20 trials of independent, exclusive compute node [Slurm](https://www.schedmd.com/) allocations on clusters managed by [Princeton Research Computing](https://researchcomputing.princeton.edu/)
+* The solver was configured with `--nghost=2` for all PLM tests and `--nghost=4` for all PPM tests. 
 * The Intel C++ Compiler version 18.0.3 was used to generate all of these results. The only compiler flags used are those defined by the latest version's `--cxx=icc` [Configuring] option.
   * Similarly, the 2018 Revision 3 Intel MPI library was the only MPI library used for the multicore study
 * Table 2 uses the same problem size *per-core* as the single-core tests in Table 1. Flat MPI is used to parallelize the problem with 1 rank assigned per physical core. 
-  * However, the tests on the KNL were the only set to use hybrid OpenMP+MPI parallelization. The 4-way hyperthreading of the 64x cores on these nodes works well 
-- Flat memory mode. Cache memory mode was simulated by prepending the binary call with `numactl -p 1 ./athena ...` to prefer that Athena++ used the ~16 GB of MCDRAM. 
-- Quadrant 
+  * However, the multicore tests on the KNL were the only set to use hybrid OpenMP+MPI parallelization. Assigning 4 OpenMP threads (each assigned a 64x32x32 MeshBlock) per MPI rank achieved high performance utilizing the 4-way hyperthreading of the 64x physical cores (256 logical cores) on these nodes. See the discussion in [[Using MPI and OpenMP]].
 
-The solver was configured with `--nghost=2` for all PLM tests and `--nghost=4` for all PPM tests. 
+*KNL-specific details:*
+- Flat memory mode. Cache memory mode was simulated by prepending the binary call with `numactl -p 1 ./athena ...` to prefer that Athena++ used the ~16 GB of MCDRAM. 
+- Quadrant clustering mode.
 
 ### Performance cost of optional code features
 Under construction.
@@ -220,4 +222,5 @@ Under construction.
 <!-- TO DO:
 - Remove (2x) from Table 1?
 - Add additional architecture info to a new table, e.g. # cores
+- Attach athinput files
 -->
