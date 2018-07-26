@@ -47,3 +47,5 @@
   * [[Jenkins]]
   * [[Using the CI infrastructure]]
 * [[Performance]]
+  * [[Single-node performance]]
+  * [[Scalability]]
