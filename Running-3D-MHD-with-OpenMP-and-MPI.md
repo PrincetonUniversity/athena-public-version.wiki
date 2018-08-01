@@ -44,8 +44,7 @@ If you have the HDF5 library (a parallel version is often called pHDF5) installe
 ```
 
 2\. Edit the input file to set up domain decomposition.
-
-Let us use the 3D MHD blast wave test as in the previous section. First, comment out the num_threads parameter (this is not needed, but is done just to avoid confusion).
+Let us use the 3D MHD blast wave test as an example. First, comment out the num_threads parameter (this is not needed, but is done just to avoid confusion).
 ```
 <mesh>
 ...
@@ -110,7 +109,7 @@ and use it like
 5\. Visualization is covered below.
 
 ### OpenMP Parallelization
-OpenMP is directive-based parallelization, and it can parallelize within a computing node. It is supported by many compilers without installing special software. Let us take a 3D MHD blast wave as an example.
+OpenMP is directive-based parallelization, and it can parallelize within a computing node. It is supported by many compilers without installing special software. Let us take a 3D MHD blast wave as in the previous section. 
 
 1\. Configure and compile the code with the -omp switch.
 ```
