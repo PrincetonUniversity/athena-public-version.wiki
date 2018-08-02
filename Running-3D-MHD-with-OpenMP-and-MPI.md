@@ -44,7 +44,7 @@ If you have the HDF5 library (a parallel version is often called pHDF5) installe
 ```
 
 2\. Edit the input file to set up domain decomposition.
-Let us use the 3D MHD blast wave test as an example. First, comment out the num_threads parameter (this is not needed, but is done just to avoid confusion).
+Let us use the 3D MHD blast wave test as an example. First, comment out the `num_threads` parameter (this is not needed, but is done just to avoid confusion).
 ```
 <mesh>
 ...
@@ -65,7 +65,7 @@ nx1        = 32         # Number of zones per MeshBlock in X1-direction
 nx2        = 32         # Number of zones per MeshBlock in X2-direction
 nx3        = 32         # Number of zones per MeshBlock in X3-direction
 ```
-This produces 2×2×2 = 8 MeshBlocks. Obviously, the root grid must be evenly divisible by the MeshBlock size. Each MPI process can work on one or more MeshBlocks, and the number of MeshBlocks per process is not necessarily equal although this is recommended. Therefore, in this configuration, you can use up to 8 processes. If you want to run larger simulations, you can increase the root grid size. For example, if you want to double the resolution and use 64 processes, modify the input file like so:
+This produces a grid with 2×2×2 = 8 total MeshBlocks. Obviously, the root grid must be evenly divisible by the MeshBlock size. Each MPI process can work on one or more MeshBlocks, and the number of MeshBlocks per process is not necessarily equal although this is recommended. Therefore, in this configuration, you can use up to 8 processes. If you want to run larger simulations, you can increase the root grid size. For example, if you want to double the resolution and use 64 processes, modify the input file like so:
 ```
 <mesh>
 nx1        = 128        # Number of zones in X1-direction
@@ -78,7 +78,7 @@ nx2        = 32         # Number of zones per MeshBlock in X2-direction
 nx3        = 32         # Number of zones per MeshBlock in X3-direction
 ```
 
-The problem size used here is relatively small because this is a part of tutorial and we want to get results quickly. For better performance, it is recommended to use somewhat larger MeshBlocks. For typical Intel processors (like 2.5GHz Haswell Xeon), about 64<sup>3</sup> cells per core (either process or thread) is recommended, but this depends on problems and computers (and your tolerance). It is users' responsibility to use the code and computers efficiently!
+The problem size used here is relatively small because this is a part of tutorial and we want to get results quickly. For better performance, it is recommended to use somewhat larger MeshBlocks. For typical Intel processors with Advanced Vector Instructions (AVX) SIMD support (like 2.5GHz Haswell Xeon), about 64<sup>3</sup> cells per core (either process or thread) is recommended, but the optimal block size depends on problems and computers (and your tolerance). It is the responsibility of users to use the code and computers efficiently!
 
 (optional) If you configured the code with the HDF5 option, change the output format to HDF5.
 ```
@@ -91,27 +91,27 @@ dt         = 0.1        # time increment between outputs
 3\. Run the simulation with MPI.
 
 How to launch an MPI program depends on the system, so please consult your system's documentation. On clusters and supercomputers typically job scheduling software such as PBS and Slurm is used, and you need a job script to submit a job. Please note that we do not have sufficient manpower to support any machine-specific problem. To start an MPI program, usually the `mpiexec` command is used. Depending on the system, it can be `mpirun`, `aprun`, etc. In order to launch a parallel simulation using 8 cores, use
-
+```console
     > mpiexec -n 8 ~/athena/bin/athena -i athinput.blast > log
-
+```
 The standard output is redirected into a file named "log".
 
 4\. Join VTK files (for VTK output).
 
-When VTK output is specified, one file per MeshBlock is created at every output. For your convenience, the `join_vtk++` program is provided in the `vis/vtk` directory. This program combines VTK files into one big VTK file. You can compile it like
-
+When VTK output is specified, one file per MeshBlock is created at every output. For your convenience, the `join_vtk++` program is provided in the `vis/vtk` directory. This program combines VTK files into one big VTK file. You can compile it with
+```console
     > gcc -o join_vtk++ join_vtk++.cpp -lm
-
-and use it like
-
+```
+and use it as follows:
+```console
     > join_vtk++ -o Blast.00000.vtk Blast.block0.out1.00000.vtk Blast.block1.out1.00000.vtk ...
-
-5\. Visualization is covered below.
+```
+5\. Visualization is covered in the final section.
 
 ### OpenMP Parallelization
-OpenMP is directive-based parallelization, and it can parallelize within a computing node. It is supported by many compilers without installing special software. Let us take a 3D MHD blast wave as in the previous section. 
+OpenMP is directive-based parallelization, and it can parallelize within a computing node. It is supported by many compilers without installing special software. Let us take a 3D MHD blast wave as in the previous section.
 
-1\. Configure and compile the code with the -omp switch.
+1\. Configure and compile the code with the `-omp` switch.
 ```
 > cd ~/athena
 > python configure.py --prob blast -b --flux hlld -omp
@@ -143,7 +143,7 @@ Your Athena++ distribution has now been configured with the following options:
 
 3\. Edit the input file to set the domain decomposition and the number of OpenMP threads per process.
 
-We use the same domain decomposition for OpenMP parallelization as in the MPI case. You have to decompose the computing domain into smaller units called MeshBlocks. 
+We use the same domain decomposition for OpenMP parallelization as in the MPI case. You have to decompose the computing domain into smaller units called MeshBlocks.
 ```
 <mesh>
 nx1        = 64         # Number of zones in X1-direction
@@ -162,9 +162,9 @@ nx3        = 32         # Number of zones in X3-direction per MeshBlock
 In this example, the root grid size is 64^3 and 4 MeshBlock with 64x32x32 cells will be created. Also this example specifies 4 threads to be launched. Note that the number of MeshBlocks must be equal to or larger than the number of the threads. The best number of threads for OpenMP parallelization depends on the system and the size of the problem. Note that the problem size in this input file is relatively small.
 
 4\. Run the simulation as usual.
-
+```console
     > ~/athena/bin/athena -i athinput.blast
-
+```
 5\. Visualize the result.
 
 In this run, the code creates one VTK file per output time step per MeshBlock. You can combine the data into a single file using the HDF5 output. Visualization of 3D data is the same as the MPI case, and is explained at the end of this page.
@@ -179,12 +179,12 @@ zone-cycles/cpu_second = 2.97875406250000e+05
 omp wtime used = 7.46549757500034e+01
 zone-cycles/omp_wsecond = 1.14120725000000e+06
 ```
-The omp wtime is the actual wall-clock time spent, and the cpu time is the total CPU time. So the ratio between these numbers is the speed-up achieved by the OpenMP parallelization. You need to compare these numbers and adjust it to obtain the best result. Again, how many threads per process (MPI rank) should be used depends on the system. We will come back to this issue later.
+The "omp wtime" is the actual wall-clock time spent, and the cpu time is the total CPU time. So the ratio between these numbers is the speed-up achieved by the OpenMP parallelization. You need to compare these numbers and adjust it to obtain the best result. Again, how many threads per process (MPI rank) should be used depends on the system. We will come back to this issue later.
 
-### Hybrid Simulation (not for beginners)
+### Hybrid Simulation (advanced users)
 OpenMP and MPI are different ways of parallelization, but in Athena++ we use both parallelization methods similarly to parallelize over MeshBlocks. This coarse-grained threading gives better performance as it requires less synchronization compared to commonly-used loop-based threading.
 
-You can mix OpenMP and MPI. However, it is not trivial to achieve the maximum performance. On typical Intel processors (e.g. 2.5GHz Haswell Xeon), generally you should have at least 32<sup>3</sup> cells and preferably 64<sup>3</sup> cells per physical core for MHD simulations. Then you can launch 2 or 4 (or possibly 8) threads per process. The total number of threads per node should match with the number of *physical* cores per node (i.e., do not count "virtual cores" used in hyperthreading). For example, if there are 24 physical cores per node, you can run your program with 24 processes (flat MPI), 2 threads × 12 processes, 4 threads × 6 processes, or even 24 threads × 1 process (not recommended) per node. The best balance depends on problems and systems. For simplicity, we suggest starting with flat MPI parallelization (i.e., MPI only, without OpenMP).
+You can mix OpenMP and MPI. However, it is not trivial to achieve the maximum performance. On typical Intel processors (e.g. 2.5GHz Haswell Xeon), generally you should have at least 32<sup>3</sup> cells and preferably 64<sup>3</sup> cells per physical core for MHD simulations. Then you can launch 2 or 4 (or possibly 8) threads per process. The total number of threads per node should match with the number of *physical* cores per node (i.e., do not count "virtual/logical cores" used in hyperthreading). For example, if there are 24 physical cores per node, you can run your program with 24 processes (flat MPI), 2 threads × 12 processes, 4 threads × 6 processes, or even 24 threads × 1 process (not recommended) per node. The best balance depends on problems and systems. For simplicity, we suggest starting with flat MPI parallelization (i.e., MPI only, without OpenMP).
 
 Note that, if you are using Intel Xeon Phi (Knights Landing) or IBM BlueGene/Q, its CPU design is different from Intel Xeon. Therefore, you can and should use 4 (or 2) threads (or MPI processes) per physical core.
 
@@ -213,7 +213,7 @@ nx1        = 64         # Number of zones per MeshBlock in X1-direction
 nx2        = 32         # Number of zones per MeshBlock in X2-direction
 nx3        = 32         # Number of zones per MeshBlock in X3-direction
 ```
-This will produce 4×8×8 = 256 MeshBlocks, each process will own 4 MeshBlocks, and each thread processes one MeshBlock.
+This will produce a grid with 4×8×8 = 256 total MeshBlocks. Each process will own 4 MeshBlocks, and each thread processes one MeshBlock.
 
 3\. Launch the program.
 
@@ -230,7 +230,7 @@ If you are using the VTK format, open the `*.vtk` database. If you are using the
 
 2\. Load the expression file (only for HDF5).
 
-The HDF5 format stores all the data as scalar variables. Using VisIt's Expressions we can construct useful variables. On the control window's menu, click "Controls → Expressions". Then click the "Load" button and open "athena/vis/visit/athdf_MHD_primitive.xml". Close the window.
+The HDF5 format stores all the data as scalar variables. Using VisIt's Expressions we can construct useful variables. On the control window's menu, click "Controls → Expressions". Then click the "Load" button and open `athena/vis/visit/athdf_MHD_primitive.xml`. Close the window.
 
 3\. Add a pseudocolor plot and a slicing operator.
 
