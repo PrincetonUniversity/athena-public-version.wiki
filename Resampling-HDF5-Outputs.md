@@ -1,3 +1,5 @@
+**Note:** Only works for 3D data.
+
 The Python script [`athena/vis/python/uniform.py`][1] can be used to rewrite `.athdf` HDF5 files with a single, uniform MeshBlock. This is useful for reading into [VisIt](https://wci.llnl.gov/simulation/computer-codes/visit/) (whose performance suffers when thousands of MeshBlocks are present), or for any other analysis tool that would be better served without dealing with the MeshBlock structure. 
 
 *Note*: It is a known issue in VisIt that the number of `MeshBlocks` (stored as HDF5 data containers) in an open database is not updated when the timeslice is changed. This may result in missing/empty patches of the domain when AMR derefines a `MeshBlock`; reopening the database will fix the missing data.
