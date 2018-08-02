@@ -91,7 +91,7 @@ dt         = 0.1        # time increment between outputs
 3\. Run the simulation with MPI.
 
 How to launch an MPI program depends on the system, so please consult your system's documentation. On clusters and supercomputers typically job scheduling software such as PBS and Slurm is used, and you need a job script to submit a job. Please note that we do not have sufficient manpower to support any machine-specific problem. To start an MPI program, usually the `mpiexec` command is used. Depending on the system, it can be `mpirun`, `aprun`, etc. In order to launch a parallel simulation using 8 cores, use
-```console
+```
     > mpiexec -n 8 ~/athena/bin/athena -i athinput.blast > log
 ```
 The standard output is redirected into a file named "log".
@@ -99,11 +99,11 @@ The standard output is redirected into a file named "log".
 4\. Join VTK files (for VTK output).
 
 When VTK output is specified, one file per MeshBlock is created at every output. For your convenience, the `join_vtk++` program is provided in the `vis/vtk` directory. This program combines VTK files into one big VTK file. You can compile it with
-```console
+```
     > gcc -o join_vtk++ join_vtk++.cpp -lm
 ```
 and use it as follows:
-```console
+```
     > join_vtk++ -o Blast.00000.vtk Blast.block0.out1.00000.vtk Blast.block1.out1.00000.vtk ...
 ```
 5\. Visualization is covered in the final section.
@@ -162,7 +162,7 @@ nx3        = 32         # Number of zones in X3-direction per MeshBlock
 In this example, the root grid size is 64^3 and 4 MeshBlock with 64x32x32 cells will be created. Also this example specifies 4 threads to be launched. Note that the number of MeshBlocks must be equal to or larger than the number of the threads. The best number of threads for OpenMP parallelization depends on the system and the size of the problem. Note that the problem size in this input file is relatively small.
 
 4\. Run the simulation as usual.
-```console
+```
     > ~/athena/bin/athena -i athinput.blast
 ```
 5\. Visualize the result.
@@ -218,9 +218,9 @@ This will produce a grid with 4×8×8 = 256 total MeshBlocks. Each process will 
 3\. Launch the program.
 
 You need to tell the system how to map the processes to the computing nodes. This should be explained in your system's documentation. For OpenMPI, this can be done with `-map-by ppr:4:node` (if there are two sockets, this should be `ppr:2:socket`):
-
+```
     > mpiexec -n 64 --map-by ppr:4:node ~/athena/bin/athena -i athinput.blast > log
-
+```
 ### Visualization of 3D MHD data
 Visualization of 3D data is slightly more complicated. Here again we take VisIt as an example.
 
