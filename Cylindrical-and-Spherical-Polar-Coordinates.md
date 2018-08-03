@@ -18,7 +18,7 @@ Again we demonstrate how to visualize the data using VisIt. As in the previous e
 
 ![Transform Operator](images/transform.png)
 
-Click the triangle on the left of the Pseudocolor plot to open the operator list, and double click the "Transform" operator. Then move to the "Coordinate" tab, and select "Spherical" Input coordinates and "Cartesian" Output coordinates. Click "Apply", close the dialog window, and click the "Draw" button. You will see the data set, which looks like (a part of) a sphere.
+Click the triangle on the left of the Pseudocolor plot to open the operator list, and double click the "Transform" operator. Then move to the "Coordinate" tab, and select "Spherical" Input coordinates and "Cartesian" Output coordinates. Click "Apply", close the dialog window, and click the "Draw" button. You will see the data shown like (a part of) a sphere.
 
 ![Transform Operator Dialogue](images/transform2.png)
 
@@ -28,7 +28,7 @@ Next, add the ThreeSlice operator. By double clicking the operator from the list
 
 ![ThreeSlice Operator Dialogue](images/transform4.png)
 
-Finally you get the three dimensional sliced images of the blast wave. You can see the time evolution by using the "Time" bar. Also you can rotate the object by dragging or magnify it with the wheel (or you can use tools in the visualization window).
+Finally you get the three dimensional sliced images of the blast wave. You can see the time evolution by using the "Time" bar. Also you can rotate the object by dragging or magnify it with the wheel (or you can use tools in the visualization window). The resulting image of the hydrodynamic blast wave problem with ambient pressure `problem/pamb=1.0` and ratio `problem/prat=100.` is shown below in logarithmic color scale using the default "hot" color table. 
 
 ![Spherical Blast Wave Visualization](images/transform5.png)
 
