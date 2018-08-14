@@ -258,11 +258,15 @@ Then go back to the Control window and click "Draw". Adjust parameters to make a
 
 5\. Magnetic field lines.
 
-Another important analysis tool is visualizing the magnetic field lines. A streamline plot is used for this purpose. Select "Add → Streamline → bfield" and double click the "Streamline" icon. A number of settings require adjusting.
+Another important analysis tool is visualizing the magnetic field lines. A streamline plot is used for this purpose. Thi
+
+Select "Add → Streamline → bfield" and double click the "Streamline" icon. A number of settings require adjusting.
 
 First, specify the source (a set of integration starting points) in the "Streamlines" tab. Select source type "Plane", and set "Normal" to "1 0 0". This setting is specific to this problem and needs to be changed for each problem. Then increase the samples in X and Y to 10. Set the distances both in X and Y to 2.0 to cover the whole domain. Also change the integration direction to "Both".
 
 ![Streamlines Attributes 1](images/blastvis5.png)
+
+**Note:** There is a known bug that may occur when applying the streamline integrator in VisIt to Athena++ outputs with multiple MeshBlocks. If the integrator's source lies on a MeshBlock boundary (`x=0.0` here), it is possible that the integration steps get "stuck in the gap" between two MeshBlocks. In such a case, the resulting streamlines may not extend in either or both directions from the source. There are two possible workarounds. First, you can perturb the source point slightly, e.g. to `x=0.00001` in this example, so that the integrator skips over the the MeshBlock boundary gap. Or, data from the MeshBlock's ghost zones can be added to the output file via `output1/ghost_zones=true` to "fill in the gap".
 
 Second, go to the "Appearance" tab. Change "Data Value" to "Speed" to visualize the amplitude, or set it to "Solid" to use a single color. You can select your favorite color table. Finally, uncheck the "Show seeds" box. Do not forget to click the "Apply" button.
 
