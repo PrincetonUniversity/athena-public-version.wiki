@@ -59,7 +59,7 @@ When it finishes, the code should have produced a large number of VTK output fil
 
 4\. Visualize and analyze the results.
 
-You can use your favorite visualization software that can read VTK files, but here we explain how to visualize the data using [[VisIt|https://wci.llnl.gov/simulation/computer-codes/visit/]] (2.10). For details, see also [[Analysis Tools]].
+You can use your favorite visualization software that can read VTK files, but here we explain how to visualize the data using [[VisIt|https://wci.llnl.gov/simulation/computer-codes/visit/]] (2.10, released in October 2015). For details, see also [[Analysis Tools]].
 
 4\.1\. Open the files with VisIt.
 
