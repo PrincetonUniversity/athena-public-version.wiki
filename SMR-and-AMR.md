@@ -177,6 +177,9 @@ The refinement flag is set to adaptive, and `numlevel` is 3, which means that th
 
 In order to increase the flexibility, here we use MeshBlocks with 8<sup>3</sup> cells. Again, the size of MeshBlocks must be set considering balance between flexibility and performance, and generally speaking it is recommended to use 16<sup>3</sup> cells or larger for performance. Note that this is a pretty time consuming calculation, so it is better to use MPI parallelization. Alternatively, you can do this in 2D, by setting nx3 to 1 in `<mesh>` and `<meshblock>`.
 
+<!-- Add mention of two-step initialization of AMR initial condition grid to evaluate acceptability of computational cost. See 
+http://astro-osaka.jp/tomida/athena_eng/smramr.html --> 
+
 At the beginning of the simulation, the code checks the initial condition and generates finer levels iteratively to make sure the initial grid structure satisfies the refinement condition. Often the code will show the following warning if the initialization creates a lot of MeshBlocks. It is OK to ignore this message if it is expected.
 ```
 ### Warning in Mesh::Initialize
@@ -191,6 +194,9 @@ The visualization can be done in the same way as the SMR case using VisIt. Howev
 
 #### Improved AMR refinement condition
 
+In the figure above, you can see that the solver has refined nearly all of the original MeshBlocks. In general, AMR requires problem-specific fine-tuning. The refinement condition used above was designed for the DMR problem, and it refines based on curvature, or the second derivative. We want to design a more discriminating refinement condition that derefines the region where the blast wave has passed. A narrowly-tailored condition may reduce the number of MeshBlocks and the computational expense / size of the output files without significantly increasing the numerical errors. 
+
+In the blast wave problem, it is naturally desired to resolve the shock, so let us implement a condition based on the pressure gradient (using the first derivative). Open `src/pgen/blast.cpp` and replace the previous `RefinementCondition()` function with the following version:
 
 ```c++
 // refinement condition: check the pressure gradient
@@ -214,6 +220,14 @@ int RefinementCondition(MeshBlock *pmb)
   return 0;
 }
 ```
+Note: the new condition is defined for 3D problems; in the case of the 2D blast wave problem, you need to remove k+1 and k-1 terms.
+
+The resulting pressure solution at `t=0.5` using a 128x128x128 base grid (8x8x8 MeshBlocks) with the new AMR condition is shown below. 
+
+![Blast Wave with AMR2](images/amr2blast.png)
+
+#### Computational expense 
+
 ---
 
 [[Continue tutorial with Special and General Relativity|Relativity]]
