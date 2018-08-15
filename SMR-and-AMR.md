@@ -228,7 +228,16 @@ The resulting pressure solution at `t=0.5` using a 128x128x128 base grid (8x8x8 
 
 ![Blast Wave with AMR2](images/amr2blast.png)
 
-#### Computational expense 
+#### Computational expense for AMR examples
+
+All of the above AMR examples in 3D are prohibitively expensive for serial or parallel execution on a laptop. As mentioned above, using small 8<sup>3</sup> sized MeshBlocks is suboptimal for computational efficiency. At 64<sup>3</sup> or 128<sup>3</sup> cells on the unrefined grid, the total number of MeshBlocks using either refinement condition may vary from 1,000 to 100,000 throughout the simulation. Simulations with large MeshBlock counts can exacerbate several challenges and resource demands, including: memory overhead, runtime cost, and size and/or number of output files.
+
+When running the above examples, it is recommended to run the solver on a remote cluster after configuring with parallel MPI `-mpi`, the Intel compiler `-cxx=icc`, and the `-float` flag to use single precision values. The problem setups can be modified to run in 2D for expediency and/or to run them locally on a personal computer (although the dynamics of the MHD blast problem will be different from the above images). 
+
+In order to illustrate the scale of problem, we now list some of the demands of the above 3D AMR examples:
+* The second AMR refinement condition test problem on a 128<sup>3</sup> grid took over 5 hours when executed on an Intel Skylake cluster with 4x dual-socket nodes with 80 total cores. The resulting 11 pairs of time-sliced output `.athdf` and `.athdf.xdmf` files range in size between 80/17 MB and 1024/220 MB. 
+* Due to issues with the XDMF reader/plugin in VisIt (*as of version 2.13.2 / July 2018*), opening `.athdf.xdmf` files with > 1,000 MeshBlocks may take several minutes and cause the software to crash. The VisIt development team is aware of such issues with the plugin when attempting to process millions of lines of XML metadata in the `.athdf.xdmf` file. 
+* The memory requirement when operating with double precision floating-point values exceeds 16 GB for the 64<sup>3</sup> problem with either AMR condition.
 
 ---
 
