@@ -190,6 +190,8 @@ While the simulation is running, AMR will create and destroy finer MeshBlocks ac
 
 The visualization can be done in the same way as the SMR case using VisIt. However, because of VisIt's [XDMF](http://www.xdmf.org/index.php/Main_Page) reader/plugin, you will likely encounter some trouble when you seek with the time bar. When the number of MeshBlocks increases between the time steps, VisIt simply visualizes as many MeshBlocks as in the previous time step. In this case, simply click the "ReOpen" button to reload the XDMF file. When the number of MeshBlocks decreases, VisIt will crash but do not panic. Again, click the "ReOpen" button, and then the "Draw" button to recover the failed plots. We are looking for better ways of visualization.
 
+Below, the pressure solution at `t=0.5` is shown in logarithmic scale using the default "hot" color table. The 3D MHD blast wave is solved on 64x64x64 base grid size with 8x8x8 MeshBlocks. 
+
 ![Blast Wave with AMR](images/amrblast.png)
 
 #### Improved AMR refinement condition
@@ -222,7 +224,7 @@ int RefinementCondition(MeshBlock *pmb)
 ```
 Note: the new condition is defined for 3D problems; in the case of the 2D blast wave problem, you need to remove k+1 and k-1 terms.
 
-The resulting pressure solution at `t=0.5` using a 128x128x128 base grid (8x8x8 MeshBlocks) with the new AMR condition is shown below. 
+The resulting pressure solution at `t=0.5` using a 128x128x128 base grid (8x8x8 MeshBlocks) with the new AMR condition is shown below using the "hot" color table in linear scale. While the base grid has twice the resolution of the above plot of the solution generated from the DMR refinement condition, this solution now contains derefined (`level=2`) MeshBlocks between the center of the domain and the blast wavefront (finest `level=3` MeshBlocks). When using the same 64x64x64 base grid, the size of the resulting `.athdf` and `.athdf.xdmf` outputs are much smaller using this condition versus the DMR condition.  
 
 ![Blast Wave with AMR2](images/amr2blast.png)
 
