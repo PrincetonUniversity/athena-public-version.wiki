@@ -4,9 +4,9 @@ Static Mesh Refinement means that some regions of the computational domain are c
 Let us go back to [[the blast wave test in Cartesian coordinates|Running 3D MHD with OpenMP and MPI]] again, and say we want to resolve the region near the center of the explosion. (Note: This is just an example and not physically motivated - you probably want to resolve the shock front. See below for such applications with AMR.)
 
 First of all, because SMR involves a complicated grid structure, HDF5 output is strongly recommended. To configure the code with HDF5,
-
+```
     > python configure.py --prob blast --flux hlld -b -hdf5
-
+```
 This configuration includes magnetic fields. To enable MPI parallelization, simply add the `-mpi` option. Note that no additional option is required for SMR and AMR.
 
 Let us place grids near the center where the explosion occurs. First, you have to set the `<mesh>` `refinement` flag to `static` in the input file. Then the computational domain must be decomposed into smaller MeshBlocks, because a MeshBlock is the unit of refinement. As smaller MeshBlocks are more flexible but computationally inefficient, the size of Meshblocks must be set carefully. The following example produces a root grid of 64<sup>3</sup> cells and MeshBlocks with 16<sup>3</sup> cells:
@@ -71,10 +71,10 @@ See the 'mesh_structure.dat' file for a complete list of MeshBlocks.
 Use 'python ../vis/python/plot_mesh.py' or gnuplot to visualize the mesh structure.
 ```
 This outputs statistics about MeshBlocks created, as well as load balance if you specify the number of processes you want to use (replace the `1` in `-m 1`). This option also generates "mesh_structure.dat", which can be read using gnuplot.
-
+```
     > gnuplot
     > splot "mesh_structure.dat" w l
-
+```
 ![Mesh Structure](images/mesh_structure.png)
 
 Please note that even though there are 4<sup>3</sup> MeshBlocks in the root level and 4<sup>3</sup> MeshBlocks in the refined level, the total number of MeshBlocks is actually 120. This is because Athena++ does not solve overlapping MeshBlocks, and replaces one coarse MeshBlock with 8 (in 3D, 4 in 2D) fine MeshBlocks. This often results in a strange number (not power of 2) of MeshBlocks but you do not have to worry about it - it is not wasting computational resources, but actually is saving. You just need to assign a reasonable number of processes for parallel calculations.
@@ -97,7 +97,7 @@ The last topic covered in this Tutorial is Adaptive Mesh Refinement. With this f
 
 The refinement condition can be anything. For example, the density or pressure gradient (or curvature) is often used to detect discontinuities like shocks. For star formation calculations, the Jeans condition is a standard technique in which finer grids are generated so that the local Jeans length is resolved with a certain number of cells. In order to resolve the shock front in the blast wave test, let us add the following code in `src/pgen/blast.cpp`:
 
-```
+```c++
 int RefinementCondition(MeshBlock *pmb);
 
 void Mesh::InitUserMeshData(ParameterInput *pin)
@@ -135,7 +135,7 @@ int RefinementCondition(MeshBlock *pmb)
   return 0;
 }
 ```
-This is a three-dimensional version of the criterion used in the double Mach reflection test (`src/pgen/dmr.cpp`). When a MeshBlock needs to be refined, this function returns 1. If this MeshBlock can be derefined, it returns -1. Otherwise it returns 0. This RefinementCondition is set using the EnrollUserRefinementCondition function. Then rebuild the code, and the input file should be modified to activate AMR as follows:
+This is a three-dimensional version of the criterion used in the double Mach reflection test (`src/pgen/dmr.cpp`). When a MeshBlock needs to be refined, this function returns 1. If this MeshBlock can be derefined, it returns -1. Otherwise it returns 0. This `RefinementCondition()` function is set using the `Mesh::EnrollUserRefinementCondition()` function. Then rebuild the code, and the input file should be modified to activate AMR by setting `mesh/refinement=adaptive`, as follows:
 
 ```
 ...
@@ -169,6 +169,8 @@ nx2 = 8
 nx3 = 8
 
 # remove the <refinement1> block as it is not needed any more
+# if the block is still present, the solver will apply this SMR 
+# and refine further if prompted by the AMR refinement condition
 ...
 ```
 The refinement flag is set to adaptive, and `numlevel` is 3, which means that the finer levels can be generated up to three levels including the root level. In other words, the maximum resolution is 2<sup>2</sup> = 4 times finer than the root level. The `derefine_count` parameter means that a newly created MeshBlock is not derefined for at least `derefine_count` time steps (5 steps in this case). This suppresses unnecessary creation and destruction of MeshBlocks.
@@ -183,10 +185,35 @@ More computing power than you expected may be required.
 ```
 While the simulation is running, AMR will create and destroy finer MeshBlocks according to the refinement condition provided.
 
-The visualization can be done in the same way as the SMR case using VisIt. However, perhaps because of the XDMF reader of VisIt, there will be some trouble when you seek with the time bar. When the number of MeshBlocks increases between the time steps, VisIt simply visualizes as many MeshBlocks as in the previous time step. In this case, simply click the "ReOpen" button to reload the XDMF file. When the number of MeshBlocks decreases, VisIt will crash but do not panic. Again, click the "ReOpen" button, and then the "Draw" button to recover the failed plots. We are looking for better ways of visualization.
+The visualization can be done in the same way as the SMR case using VisIt. However, because of VisIt's [XDMF](http://www.xdmf.org/index.php/Main_Page) reader/plugin, you will likely encounter some trouble when you seek with the time bar. When the number of MeshBlocks increases between the time steps, VisIt simply visualizes as many MeshBlocks as in the previous time step. In this case, simply click the "ReOpen" button to reload the XDMF file. When the number of MeshBlocks decreases, VisIt will crash but do not panic. Again, click the "ReOpen" button, and then the "Draw" button to recover the failed plots. We are looking for better ways of visualization.
 
 ![Blast Wave with AMR](images/amrblast.png)
 
+#### Improved AMR refinement condition
+
+
+```c++
+// refinement condition: check the pressure gradient
+int RefinementCondition(MeshBlock *pmb)
+{
+  AthenaArray<Real> &w = pmb->phydro->w;
+  Real maxeps=0.0;
+  Real dx = pmb->pcoord->dx1f(0);
+  for(int k=pmb->ks-1; k<=pmb->ke+1; k++) {
+    for(int j=pmb->js-1; j<=pmb->je+1; j++) {
+      for(int i=pmb->is-1; i<=pmb->ie+1; i++) {
+        Real eps= sqrt(SQR(0.5*(w(IPR,k,j,i+1)-w(IPR,k,j,i-1)))
+                      +SQR(0.5*(w(IPR,k,j+1,i)-w(IPR,k,j-1,i)))
+                      +SQR(0.5*(w(IPR,k+1,j,i)-w(IPR,k-1,j,i))))/w(IPR,k,j,i)/dx;
+        maxeps = std::max(maxeps, eps);
+      }
+    }
+  }
+  if(maxeps > 10.0) return 1;
+  if(maxeps < 2.0) return -1;
+  return 0;
+}
+```
 ---
 
 [[Continue tutorial with Special and General Relativity|Relativity]]
