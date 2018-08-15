@@ -264,7 +264,7 @@ Another important analysis tool is visualizing the magnetic field lines. A strea
 
 *For VisIt versions before 2.11.0*, select "Add → Streamline → bfield" and double click the "Streamline" icon. A number of settings require adjusting. First, specify the source (a set of integration starting points) in the "Streamlines" tab. Select source type "Plane", and set "Normal" to "1 0 0". This setting is specific to this problem and needs to be changed for each problem. Then increase the samples in X and Y to 10. Set the distances both in X and Y to 2.0 to cover the whole domain. Also change the integration direction to "Both".
 
-The below menu screenshots are from a VisIt version before 2.11.0. 
+The below menu screenshots are from a VisIt version before 2.11.0. Refer to the [February 2018 version of the tutorial](http://astro-osaka.jp/tomida/athena_eng/3dmhd.html) for comparable screenshots from VisIt 2.12.1.
 
 ![Streamlines Attributes 1](images/blastvis5.png)
 
