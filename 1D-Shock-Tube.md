@@ -3,11 +3,11 @@
 This is a step-by-step introduction to run the 1D Sod shock tube test problem with Athena++. For simplicity, the GNU C++ compiler (default) is used. If you want to use another compiler, see [[Configuring]].
 
 0\. Move into the Athena++ code root directory.
-
+```
     > cd athena
     > pwd
     /home/(yourname)/athena
-
+```
 1\. Configure the code.
 ```
 > python configure.py --prob shock_tube
@@ -32,23 +32,23 @@ Your Athena++ distribution has now been configured with the following options:
 ```
 
 2\. Clean up any old files from the last compilation.
-
+```
     > make clean
-
+```
 3\. Build the code. The executable file will be created in `bin/`.
-
+```
     > make
-
+```
 4\. Create a working directory somewhere and move there.
-
+```
     > cd ~
     > mkdir work
     > cd work
-
+```
 5\. Copy the sample input file to the working directory.
-
+```
     > cp ~/athena/inputs/hydro/athinput.sod .
-
+```
 6\. Run the code using the input file.
 
 The code will print information about each time step, and finish with diagnostic information like zone-cycles/second.
@@ -132,14 +132,14 @@ Your Athena++ distribution has now been configured with the following options:
 ```
 
 10\. Copy the sample input file to the working directory.
-
+```
     > cd ~/work
     > cp ~/athena/inputs/mhd/athinput.bw .
-
+```
 11\. Run the code using the input file.
-
+```
     > ~/athena/bin/athena -i athinput.bw
-
+```
 12\. Plot the results.
 ```
 > gnuplot
@@ -152,11 +152,11 @@ To familiarize yourself with Athena++, play with it for a while. Here are some s
 
 ##### Different Riemann solvers
 
-You can use Roe, HLLE, or HLLC for hydrodynamics, or Roe, HLLE, or HLLD for MHD. HLLE is the most diffusive, though it is also faster. To specify a Riemann solver, configure the code with --flux [rsolver] option like
-
+You can use Roe, LLF, HLLE, or HLLC for hydrodynamics, or Roe, LLF, HLLE, or HLLD for MHD. HLLE and LLF are the most diffusive, though it is also faster. To specify a Riemann solver, configure the code with --flux [rsolver] option like
+```
     > python configure.py --prob shock_tube --flux roe
     > python configure.py --prob shock_tube -b --flux hlle
-
+```
 ##### Other parameter sets
 
 Try `inputs/hydro/athinput.einfeldt1125` and `einfeldt1203` using the code configured for hydrodynamics, and `inputs/mhd/athinput.rj2a` for MHD.
