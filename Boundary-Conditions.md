@@ -45,7 +45,7 @@ In Athena++, the boundary conditions are applied on the primitive variables and 
 
 Here is the list of the loop limits for the boundary cells that should be filled in each direction. For the loop limits (is, ie, etc.) and the number of the ghost cells (ngh), the values provided as the function parameters must be used instead of pmb->is, pmb->ie, etc. or NGHOST, because these vlues are adjusted accordingly for mesh refinement.
 
-| Primitives and Transverse B-fields | i-lower | i-upper | j-lower | j-upper | k-lower | k-upper |
+| Primitives | i-lower | i-upper | j-lower | j-upper | k-lower | k-upper |
 | ----:|:----:|:----:|:----:|:----:|:----:|:----:|
 | ix1  | is-ngh | is-1 | js   | je   | ks   | ke   |
 | ox1  | ie+1 | ie+ngh | js   | je   | ks   | ke   |
@@ -55,13 +55,34 @@ Here is the list of the loop limits for the boundary cells that should be filled
 | ox3  | is   | ie   | js   | je   | ke+1 | ke+ngh |
 
 
-| Normal B-fields | i-lower | i-upper | j-lower | j-upper | k-lower | k-upper |
+| x1 B-fields | i-lower | i-upper | j-lower | j-upper | k-lower | k-upper |
 | ----:|:----:|:----:|:----:|:----:|:----:|:----:|
 | ix1  | is-ngh | is-1 | js   | je   | ks   | ke   |
 | ox1  | ie+2 | ie+ngh+1 | js   | je   | ks   | ke   |
+| ix2  | is   | ie+1 | js-ngh | js-1 | ks   | ke   |
+| ox2  | is   | ie+1 | je+1 | je+ngh | ks   | ke   |
+| ix3  | is   | ie+1 | js   | je   | ks-ngh | ks-1 |
+| ox3  | is   | ie+1 | js   | je   | ke+1 | ke+ngh |
+
+
+| x2 B-fields | i-lower | i-upper | j-lower | j-upper | k-lower | k-upper |
+| ----:|:----:|:----:|:----:|:----:|:----:|:----:|
+| ix1  | is-ngh | is-1 | js   | je+1 | ks   | ke   |
+| ox1  | ie+1 | ie+ngh | js   | je+1 | ks   | ke   |
 | ix2  | is   | ie   | js-ngh | js-1 | ks   | ke   |
 | ox2  | is   | ie   | je+2 | je+ngh+1 | ks   | ke   |
+| ix3  | is   | ie   | js   | je+1 | ks-ngh | ks-1 |
+| ox3  | is   | ie   | js   | je+1 | ke+1 | ke+ngh |
+
+
+| x3 B-fields | i-lower | i-upper | j-lower | j-upper | k-lower | k-upper |
+| ----:|:----:|:----:|:----:|:----:|:----:|:----:|
+| ix1  | is-ngh | is-1 | js   | je   | ks   | ke+1 |
+| ox1  | ie+1 | ie+ngh | js   | je   | ks   | ke+1 |
+| ix2  | is   | ie   | js-ngh | js   | ks   | ke+1 |
+| ox2  | is   | ie   | je+1 | je+ngh | ks   | ke+1 |
 | ix3  | is   | ie   | js   | je   | ks-ngh | ks-1 |
 | ox3  | is   | ie   | js   | je   | ke+2 | ke+ngh+1 |
+
 
 For details, see `src/bvals/outflow.cpp` (or `reflect.cpp`) and the Programmer Guide. Note that the `time` and `dt` parameters are intended for calculating time-dependent boundary conditions.
