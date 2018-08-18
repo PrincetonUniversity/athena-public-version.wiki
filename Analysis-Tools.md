@@ -11,8 +11,8 @@ To read HDF5 data with VisIt or ParaView, load the corresponding `.xdmf` (eXtens
 
 For very large simulations (with thousands of MeshBlocks), VisIt can be slow to read in data. It may be helpful to first [[resample|Resampling-HDF5-Outputs]] the HDF5 files in this case.
 
-### Reading Data into Python
-See [[Reading Data into Python]].
+### Python Plotting and Analysis
+Several simple plotting scripts are included. These are described in [[Plotting Scripts]]. For more detailed analysis, see [[Reading Data into Python]] for how to work with Athena++ outputs in a Python script.
 
 ### Reading .athdf Files
 The format of `.athdf` files is HDF5, and can be read from your favorite programming language using the HDF5 library/package/etc. The data structure is pretty self-explanatory, and you can see it using [[HDFVIEW|https://www.hdfgroup.org/products/java/hdfview/]] provided by the HDF Group. See also [[HDF5-Format]].
