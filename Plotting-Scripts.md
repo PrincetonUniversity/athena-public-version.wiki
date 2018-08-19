@@ -40,6 +40,30 @@ Optional arguments:
 
 **Note:** Empty entries in `--styles`, `--colors`, and `--labels` refer to no characters appearing between commas. For `--styles` and `--colors` the last entry is repeated as necessary to match the number of entries in the positional arguments.
 
+Example: Run a 1D shock tube and plot the initial and final density and pressure.
+
+```
+./configure.py \
+  --prob shock_tube
+make clean
+make -j
+bin/athena \
+  -i inputs/hydro/athinput.sod \
+  -d example
+
+vis/python/plot_lines.py \
+  example/Sod.block0.out1.00000.tab,,example/Sod.block0.out1.00025.tab, \
+  x1v \
+  rho,press,rho,press \
+  example/lines.png \
+  --styles=--,--,-,- \
+  --colors b,r,b,r \
+  --labels '$\rho_\mathrm{initial}$,$p_\mathrm{initial}$,$\rho_\mathrm{final}$,$p_\mathrm{final}$' \
+  --x_min=-0.5 \
+  --x_max=0.5 \
+  --x_label '$x$'
+```
+
 ---
 
 #### `plot_slice.py`
@@ -76,6 +100,33 @@ Optional arguments:
 
 **Note:** The result when using `--sum` is the same as when using `--average` but multiplied by the full width of the domain in the collapsed direction. `--fill` is recommended for non-Cartesian coordinates. If making a stream plot with `--stream <name>` then `<name>1`, `<name>2`, etc. must be quantities found in the file.
 
+Example: Run the Orszag-Tang vortex test and plot the final gas pressure, along with stream lines for the magnetic field.
+
+```
+./configure.py \
+  -b \
+  --prob=orszag_tang \
+  -hdf5
+make clean
+make -j
+bin/athena \
+  -i inputs/mhd/athinput.orszag-tang \
+  -d example \
+  output2/file_type=hdf5 \
+  mesh/nx1=100 \
+  mesh/nx2=100 \
+  meshblock/nx1=100 \
+  meshblock/nx2=100
+
+vis/python/plot_slice.py \
+  example/OrszagTang.out2.00100.athdf \
+  press example/slice.png \
+  --colormap plasma \
+  --vmin 0.0 \
+  --vmax 0.36 \
+  --stream Bcc
+```
+
 ---
 
 #### `plot_spherical.py`
@@ -83,6 +134,8 @@ Optional arguments:
 Makes a 2D color plot of a single quantity from an Athena++ `.athdf` file in spherical coordinates (`spherical_polar`, `schwarzschild`, or `kerr-schild`). The data will either be vertical (<var>&phi; = 0,&pi;</var>) or horizontal (<var>&theta; = &pi;/2</var>). A stream plot of a vector field from the same file can be overlayed. Data, including vector directions, is plotted in the expected way, for example in the <var>x</var>/<var>y</var>-plane rather than the <var>r</var>/<var>&phi;</var>-plane.
 
 **Caution:** In general relativity the conversion from the original coordinates to Cartesian coordinates for plotting is not exactly metric-preserving. Instead, plots are made assuming <var>r</var>, <var>&theta;</var>, and <var>&phi;</var> are the standard spherical coordinates in Minkowski spacetime. This script does not account for black hole mass or spin in any way.
+
+**Note:** This script requires the SciPy Python module if making stream plots.
 
 Usage: `plot_spherical.py <data_file> <quantity> <output_file> [<options>]`
 
@@ -108,3 +161,36 @@ Optional arguments:
   - `--theta_compression`: compression parameter <var>h</var> in <var>&theta; = &pi; * x<sup>2</sup> + (1-h)/2 * </var>sin<var>(2*&pi;*x<sup>2</sup>)</var>.
 
 **Note:** If `--average` or `--stream_average` are set, even midplane plots are averaged in <var>&phi;</var>. If making a stream plot with `--stream <name>` then `<name>1`, `<name>2`, etc. must be quantities found in the file. Stream plots can take some time to produce, especially with large values of `--stream_samples`. `--theta_compression` should be set if and only if the data was generated on a grid with such compression.
+
+Example: Run the spherical blast wave off-center in spherical coordinates and plot the final density in a vertical slice.
+
+```
+./configure.py \
+  --prob blast \
+  --coord spherical_polar \
+  -hdf5
+make clean
+make -j
+bin/athena \
+  -i inputs/hydro/athinput.blast_sph \
+  -d example \
+  output1/file_type=hdf5 \
+  mesh/x2min=0.0 \
+  mesh/x2max=3.141592653589793 \
+  mesh/ix2_bc=polar \
+  mesh/ox2_bc=polar \
+  mesh/nx3=32 \
+  mesh/x3min=0.0 \
+  mesh/x3max=6.283185307179586 \
+  mesh/ix3_bc=periodic \
+  mesh/ox3_bc=periodic
+
+vis/python/plot_spherical.py \
+  example/Blast.out1.00040.athdf \
+  rho \
+  example/spherical.png \
+  --colormap RdBu_r \
+  --vmin 0.1 \
+  --vmax 10.0 \
+  --logc
+```
