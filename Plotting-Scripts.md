@@ -22,21 +22,23 @@ Positional arguments:
   - `x_names`: comma-separated list of abscissas.
   - `y_names`: comma-separated list of ordinates.
   - `output_file`: name of output to be (over)written; use `show` to show interactive plot instead.
-  - Note: The first three arguments allow multiple quantities from multiple files to be overplotted. For convenience, the three lists are automatically extended to have the same length as the longest one. Any such extensions repeat the last given entry. Also, empty entries (i.e. no characters appearing between two commas) indicate the previous entry should be repeated.
+
+**Note:** The first three arguments allow multiple quantities from multiple files to be overplotted. For convenience, the three lists are automatically extended to have the same length as the longest one. Any such extensions repeat the last given entry. Also, empty entries (i.e. no characters appearing between two commas) indicate the previous entry should be repeated.
 
 Optional arguments:
   - `-s`, `--styles`: comma-separated list of line or marker styles, such as `-` or `o`; use the `-s=<styles>` or `--styles=<styles>` form of the argument if the first entry begins with a dash; empty entries are interpreted as solid lines.
   - `-c`, `--colors`: comma-separated list of color codes, such as `k`, `blue`, or `#123abc`; empty entries result in black (single line) or default color cycling (multiple lines).
   - `-l`, `--labels`: comma-separated list of labels for legend; empty entries are not added to legend; strings can include mathematical notation inside `$...$`.
-  - `--x_log`: flag indicating x-axis should be logarithmically scaled.
-  - `--y_log`: flag indicating y-axis should be logarithmically scaled.
-  - `--x_min`: minimum for x-axis.
-  - `--x_max`: maximum for x-axis.
-  - `--y_min`: minimum for y-axis.
-  - `--y_max`: maximum for y-axis.
-  - `--x_label`: label to use for x-axis.
-  - `--y_label`: label to use for y-axis.
-  - Note: Empty entries in `--styles`, `--colors`, and `--labels` refer to no characters appearing between commas. For `--styles` and `--colors` the last entry is repeated as necessary to match the number of entries in the positional arguments.
+  - `--x_log`: flag indicating <var>x</var>-axis should be logarithmically scaled.
+  - `--y_log`: flag indicating <var>y</var>-axis should be logarithmically scaled.
+  - `--x_min`: minimum for <var>x</var>-axis.
+  - `--x_max`: maximum for <var>x</var>-axis.
+  - `--y_min`: minimum for <var>y</var>-axis.
+  - `--y_max`: maximum for <var>y</var>-axis.
+  - `--x_label`: label to use for <var>x</var>-axis.
+  - `--y_label`: label to use for <var>y</var>-axis.
+
+**Note:** Empty entries in `--styles`, `--colors`, and `--labels` refer to no characters appearing between commas. For `--styles` and `--colors` the last entry is repeated as necessary to match the number of entries in the positional arguments.
 
 ---
 
@@ -44,7 +46,7 @@ Optional arguments:
 
 Makes a 2D color plot of a single quantity from an Athena++ `.athdf` file. 3D data will be sliced, averaged, or summed as requested. A stream plot of a vector field from the same file can be overlayed.
 
-**Caution:** This script is best used with data in Cartesian (or Minkowski) coordinates. Plots are made in the coordinate space, for example in the r/phi-plane rather than the x/y-plane in spherical and cylindrical coordinates. Averaging and summing are done in a naive way, with no attempt to account for variations in cell volumes along the chosen direction. Stream plots are similarly done as simply as possible, without accounting for subtleties with vector bases. For an alternative in spherical coordinates, see `plot_spherical.py`.
+**Caution:** This script is best used with data in Cartesian (or Minkowski) coordinates. Plots are made in the coordinate space, for example in the <var>r</var>/<var>&phi;</var>-plane rather than the <var>x</var>/<var>y</var>-plane in spherical and cylindrical coordinates. Averaging and summing are done in a naive way, with no attempt to account for variations in cell volumes along the chosen direction. Stream plots are similarly done as simply as possible, without accounting for subtleties with vector bases. For an alternative in spherical coordinates, see `plot_spherical.py`.
 
 Usage: `plot_slice.py <data_file> <quantity> <output_file> [<options>]`
 
@@ -59,10 +61,10 @@ Optional arguments:
   - `-a`, `--average`: flag indicating averaging should be done in orthogonal direction for 3D data.
   - `-s`, `--sum`: flag indicating summation should be done in orthogonal direction for 3D data.
   - `-l`, `--level`: refinement level to be used in plotting; defaults to maximum level in file.
-  - `--x_min`: minimum extent of plot in first plotted direction (not necessarily x).
-  - `--x_max`: maximum extent of plot in first plotted direction (not necessarily x).
-  - `--y_min`: minimum extent of plot in second plotted direction (not necessarily y).
-  - `--y_max`: maximum extent of plot in second plotted direction (not necessarily y).
+  - `--x_min`: minimum extent of plot in first plotted direction (not necessarily <var>x</var>).
+  - `--x_max`: maximum extent of plot in first plotted direction (not necessarily <var>x</var>).
+  - `--y_min`: minimum extent of plot in second plotted direction (not necessarily <var>y</var>).
+  - `--y_max`: maximum extent of plot in second plotted direction (not necessarily <var>y</var>).
   - `-f`, `--fill`: flag indicating image should fill plot area, even if this distorts the aspect ratio.
   - `-c`, `--colormap`: name of Matplotlib colormap to use instead of default.
   - `--vmin`: data value to correspond to colormap minimum; use the `--vmin=<vmin>` form of the argument if the value has a negative sign.
@@ -71,4 +73,38 @@ Optional arguments:
   - `--stream`: name of vector quantity to use to make stream plot.
   - `--stream_average`: flag indicating stream plot should be averaged in orthogonal direction for 3D data.
   - `--stream_density`: density of stream lines; default `1.0`.
-  - Note: The result when using `--sum` is the same as when using `--average` but multiplied by the full width of the domain in the collapsed direction. `--fill` is recommended for non-Cartesian coordinates. If making a stream plot with `--stream <name>` then `<name>1`, `<name>2`, etc. must be quantities found in the file.
+
+**Note:** The result when using `--sum` is the same as when using `--average` but multiplied by the full width of the domain in the collapsed direction. `--fill` is recommended for non-Cartesian coordinates. If making a stream plot with `--stream <name>` then `<name>1`, `<name>2`, etc. must be quantities found in the file.
+
+---
+
+#### `plot_spherical.py`
+
+Makes a 2D color plot of a single quantity from an Athena++ `.athdf` file in spherical coordinates (`spherical_polar`, `schwarzschild`, or `kerr-schild`). The data will either be vertical (<var>&phi; = 0,&pi;</var>) or horizontal (<var>&theta; = &pi;/2</var>). A stream plot of a vector field from the same file can be overlayed. Data, including vector directions, is plotted in the expected way, for example in the <var>x</var>/<var>y</var>-plane rather than the <var>r</var>/<var>&phi;</var>-plane.
+
+**Caution:** In general relativity the conversion from the original coordinates to Cartesian coordinates for plotting is not exactly metric-preserving. Instead, plots are made assuming <var>r</var>, <var>&theta;</var>, and <var>&phi;</var> are the standard spherical coordinates in Minkowski spacetime. This script does not account for black hole mass or spin in any way.
+
+Usage: `plot_spherical.py <data_file> <quantity> <output_file> [<options>]`
+
+Positional arguments:
+  - `data_file`: name of input file, possibly including path.
+  - `quantity`: name of quantity to be plotted.
+  - `output_file`: name of output to be (over)written, possibly including path; use `show` to show interactive plot instead.
+
+Optional arguments:
+  - `-m`, `--midplane`: flag indicating plot should be in the plane <var>&theta; = &pi;/2</var> rather than <var>&phi; = 0,&pi;</var>.
+  - `-a`, `--average`: flag indicating <var>&phi;</var>-averaging should be done.
+  - `-l`, `--level`: refinement level to be used in plotting; defaults to maximum level in file.
+  - `-r`, `--r_max`: maximum radial extent of plot.
+  - `--logr`: flag indicating data should be logarithmically in radius.
+  - `-c`, `--colormap`: name of Matplotlib colormap to use instead of default.
+  - `--vmin`: data value to correspond to colormap minimum; use the `--vmin=<vmin>` form of the argument if the value has a negative sign.
+  - `--vmax`: data value to correspond to colormap maximum; use the `--vmax=<vmax>` form of the argument if the value has a negative sign.
+  - `--logc`: flag indicating data should be colormapped logarithmically.
+  - `-s`, `--stream`: name of vector quantity to use to make stream plot.
+  - `--stream_average`: flag indicating <var>&phi;</var>-averaging should be done on stream plot data.
+  - `--stream_density`: density of stream lines; default `1.0`.
+  - `--stream_samples`: linear size of stream line sampling grid; default `100`.
+  - `--theta_compression`: compression parameter <var>h</var> in <var>&theta; = &pi; * x<sup>2</sup> + (1-h)/2 * </var>sin<var>(2*&pi;*x<sup>2</sup>)</var>.
+
+**Note:** If `--average` or `--stream_average` are set, even midplane plots are averaged in <var>&phi;</var>. If making a stream plot with `--stream <name>` then `<name>1`, `<name>2`, etc. must be quantities found in the file. Stream plots can take some time to produce, especially with large values of `--stream_samples`. `--theta_compression` should be set if and only if the data was generated on a grid with such compression.
