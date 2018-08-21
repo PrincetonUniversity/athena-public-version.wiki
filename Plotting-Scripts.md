@@ -122,7 +122,8 @@ bin/athena \
 
 vis/python/plot_slice.py \
   example/OrszagTang.out2.00100.athdf \
-  press example/slice.png \
+  press \
+  example/slice.png \
   --colormap plasma \
   --vmin 0.0 \
   --vmax 0.36 \
@@ -153,7 +154,7 @@ Optional arguments:
   - `-a`, `--average`: flag indicating <var>&phi;</var>-averaging should be done.
   - `-l`, `--level`: refinement level to be used in plotting; defaults to maximum level in file.
   - `-r`, `--r_max`: maximum radial extent of plot.
-  - `--logr`: flag indicating data should be logarithmically in radius.
+  - `--logr`: flag indicating data should be plotted logarithmically in radius.
   - `-c`, `--colormap`: name of Matplotlib colormap to use instead of default.
   - `--vmin`: data value to correspond to colormap minimum; use the `--vmin=<vmin>` form of the argument if the value has a negative sign.
   - `--vmax`: data value to correspond to colormap maximum; use the `--vmax=<vmax>` form of the argument if the value has a negative sign.
