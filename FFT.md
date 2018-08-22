@@ -5,13 +5,13 @@ The Athena FFT wrapper is designed to use [FFTW3](http://www.fftw.org) for seria
 * Supports any domain decomposition, but the best performance is expected for pencil decomposition
 * [FFTW3 library](http://www.fftw.org) is required whenever using the `-fft` configuration flag. The library does not need to be built with `--with-mpi`, since only the serial functionality is used in Athena++
 
-To use FFT, configure the code with the `-fft` flag, and specifyg the exact `--fftw_path [path_to_FFTW_library]` if the library is not in the default linker search path. For example,
+To use FFT, configure the code with the `-fft` flag, and specify the exact `--fftw_path [path_to_FFTW_library]` if the library is not in the default linker search path. For example,
 ```
     > ./configure.py --prob=pgen_name -fft --fftw_path=path_to_FFTW_library
 ```
 
 ### FFT Driver and Block
-The Athena FFT wrapper uses Athena's `Mesh` and `MeshBlock` information. `FFTDriver` class is initialized with `Mesh`. `FFTBlock` corresponds to `MeshBlock` conceptually, but for the parallel FFT each processor can have only one `FFTBlock` with an extent corresponding to the entire `MeshBlocks` in the processor. `LoadSource()/RetrieveResult()` member functions can automatically populate an input/output array to/from `FFTBlock` with `LogicalLocation` and `RegionSize` information of `MeshBlock` (see below).
+The Athena FFT wrapper uses Athena's `Mesh` and `MeshBlock` information. `FFTDriver` class is initialized with `Mesh`. `FFTBlock` corresponds to `MeshBlock` conceptually, but for the parallel FFT **each processor can have only one `FFTBlock`** with an extent corresponding to the entire `MeshBlocks` in the processor. Note also that the shape of `FFTBlock` should be a cuboid (or **the number of `MeshBlocks` per processor should be a power of 2** for the Z-ordering). `LoadSource()/RetrieveResult()` member functions can automatically populate an input/output array to/from `FFTBlock` with `LogicalLocation` and `RegionSize` information of `MeshBlock` (see below).
 
 ### Example Calling Sequence (MeshBlock/processor=1)
 ```c++
