@@ -30,10 +30,11 @@
 * [[Shearing Box]]
 * [[Diffusion Processes]]
 * [[FFT]]
-  * [[Self Gravity with FFT]]
+  * [[Self-Gravity with FFT]]
   * [[Turbulence Driver]]
 * [[Multigrid]]
-  * [[Self Gravity with Multigrid]]
+  * [[Self-Gravity with Multigrid]]
+* [[High-Order Methods]]
 * [[Reading Data from External Files]]
 
 **Programmer Guide**
