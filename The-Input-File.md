@@ -40,12 +40,16 @@ White space after the parameter name, after the `=`, and before the `#` characte
   * `integrator` (optional) : time-integration scheme. Choices:
     * `vl2` (*default*) : second-order accurate van Leer predictor-corrector scheme
     * `rk2` : second-order accurate Runge-Kutta/Heun's method
-  * `xorder` (optional) : method for spatial reconstruction . Choices:
+    * `rk3` : 
+    * `rk4` :
+    * `ssprk5_4` :
+  * `xorder` (optional) : method for spatial reconstruction. Choices:
     * `2` (*default*) : Piecewise Linear Method (PLM) applied to primitive variables
     * `2c` : PLM applied to characteristic variables
-    * `3` or `4` : Piecewise Parabolic Method (PPM) applied to primitive variables
-    * `3c` or `4c` : PPM applied to characteristic variables
-  * `ncycle_out` (optional) : output interval for stdout summary info. Choices:
+    * `3`: Piecewise Parabolic Method (PPM) applied to primitive variables
+    * `3c`: PPM applied to characteristic variables
+    * `4` or `4c`: Enable transverse terms. PPM applied to primitive or characteristic variables, respectively. See [[High-Order Methods]] for more details. 
+  * `ncycle_out` (optional) : interval for writing summary info to stdout. Choices:
     * `1` (*default*) : write out every cycle
     * `0` : suppresses all except final cycle summary info
     * `n` = positive integer : write out once per `n` cycles
