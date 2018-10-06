@@ -21,6 +21,6 @@ An example for Athena++ can be seen [here](https://github.com/PrincetonUniversit
 ### [Travis CI: Building Pull Requests](https://docs.travis-ci.com/user/pull-requests/)
 - This setting is toggled by the **Build pushed pull requests** switch on the [Travis CI athena settings]( https://travis-ci.com/PrincetonUniversity/athena/settings)
 - Travis will only build a pull request if it can be merged without a merge conflict. Be sure to resolve any conflicts or rebase against the upstream (typically `master`) branch.
-- The pull request builder will always clone the latest version of a PR--- even if that changes between jobs in a build due to a new commit on the target branch or base branch.
+- The pull request builder will always clone the latest version of a PR, even if that changes between jobs in a build. A discrepancy in versions could arise between jobs if, for example, a new commit on the target branch or base branch is pushed immediately after starting a long running build.
 - The testing scripts can refer to the environment variable `$TRAVIS_PULL_REQUEST` to create conditional test steps. Similarly, `$TRAVIS_BRANCH` can be used, but it should not be relied upon in pull request builds.
 - Currently, Travis CI is setup with **Auto Cancellation** of both branch and pull request builds. When new commits trigger builds in either queue, any builds waiting in the queue are cancelled.
