@@ -1,5 +1,6 @@
 [Travis CI](https://travis-ci.com/) is a cloud-based, hosted
-["Software as a Service" (SaaS)](https://en.wikipedia.org/wiki/Software_as_a_service) that provides continuous integration for projects hosted on GitHub. Travis CI offers free builds for open source projects in public repositories; the Athena++ private development repository receives two free concurrent builds under their Education program. Each job in a build is currently limited to 120 minutes under this allocation.
+["Software as a Service" (SaaS)](https://en.wikipedia.org/wiki/Software_as_a_service) that provides continuous integration for projects hosted on GitHub. Travis CI offers free builds for open source projects in public repositories; the Athena++ private development repository receives a free, single concurrent build under their Education program. Each job in a build is currently limited to 120 minutes under this allocation.
+<!-- When did they downgrade the Education benefit from "two free concurrent builds"? -->
 <!-- The API and core is open-source; Travis CI used to fully open-source but turned into a company in 2012 -->
 <!-- TODO: add instructions about 30 min interactive debug sessions? -->
 
@@ -17,6 +18,11 @@ Any user who has access to the private Athena++ repository can view the Travis C
 
 As of 5/18/2018, the Travis CI GitHub App has replaced the deprecated GitHub Service + Webhook setup in the private Athena++ repository. The new interface supports the [GitHub Checks API](https://blog.github.com/2018-05-07-introducing-checks-api/), so the build environment, test stages, and build results for pull requests are also summarized directly on GitHub. <!-- will this be extended to commits? -->
 An example for Athena++ can be seen [here](https://github.com/PrincetonUniversity/athena/runs/991733). Future customization will improve the annotations of failed builds. For example, it might provide a one line summary if the tests failed during the C++ style check for maximum line length <=90 versus during the compilation of a particular file in `pgen/`.
+
+### [Travis CI: Building Specific Branches](https://docs.travis-ci.com/user/customizing-the-build/#building-specific-branches)
+- When a commit is pushed to the Athena++ repository, Travis CI checks to see if the branch that contains the commit is safelisted for testing. 
+- The `branches:` block in the `.travis.yml` file specifies the safelisted (`only:`) and blocklisted (`except:`) lists of branches for testing. 
+- These parameters can use regular expressions to specify multiple branches. 
 
 ### [Travis CI: Building Pull Requests](https://docs.travis-ci.com/user/pull-requests/)
 - This setting is toggled by the **Build pushed pull requests** switch on the [Travis CI athena settings]( https://travis-ci.com/PrincetonUniversity/athena/settings)
