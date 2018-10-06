@@ -18,12 +18,13 @@ In addition to checking that any changes to `master` pass the tests, the CI serv
 
 See subsections on building pull requests in the [[Jenkins]] and [[Travis CI]] Wiki pages for details specific to each platform.
 
+### Adding and removing feature branches to 
+Travis CI and Jenkins testing can easily be extended from `master` to other branches by editing `.travis.yml` and the [jenkins.princeton.edu](jenkins.princeton.edu) project configuration, respectively.
+
 ### Tips and tricks
-- `[ci skip]` or `[skip ci]` can be added anywhere to a commit message to [skip the Travis CI build](https://docs.travis-ci.com/user/customizing-the-build/#Skipping-a-build) for that commit. It is recommended to put these keywords in the commit message body, not the subject line. 
+- `[<KEYWORD> skip]` or `[skip <KEYWORD>]`, where `<KEWYORD>` is either `ci`, `travis`, `travis ci`, `travis-ci`, or `travisci`, can be added anywhere to a commit message to [skip the Travis CI build](https://docs.travis-ci.com/user/customizing-the-build/#Skipping-a-build) for that commit. It is recommended to put these keywords in the commit message body, not the subject line. 
   - `[skip ci]` will also prevent Jenkins jobs that are triggered by pull requests targeting the `master` branch. This keyword can be modified, since it is managed by the [Jenkins GitHub Pull Request Builder Plugin](https://github.com/jenkinsci/ghprb-plugin)
   - `[ci skip]` will prevent Jenkins jobs that are triggered by pushes to GitHub. This keyword is not configurable, since it is managed by the [Jenskins CI Skip Plugin](https://github.com/banyan/jenkins-ci-skip-plugin).
-
-Travis CI and Jenkins testing can easily be extended from `master` to other branches by editing `.travis.yml` and the [jenkins.princeton.edu](jenkins.princeton.edu) project configuration, respectively.
 
 ### Maintaining CI infrastructure
 When the [[Regression Testing]] files in `tst/regression/` change, the `tst/ci/travis/run_tests_travis.sh` and `tst/ci/jenkins/run_jenkins_perseus.sh` scripts may need to be manually updated in order to run the new tests correctly.
