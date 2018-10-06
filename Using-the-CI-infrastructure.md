@@ -18,8 +18,8 @@ In addition to checking that any changes to `master` pass the tests, the CI serv
 
 See subsections on building pull requests in the [[Jenkins]] and [[Travis CI]] Wiki pages for details specific to each platform.
 
-### Adding and removing feature branches to 
-Travis CI and Jenkins testing can easily be extended from `master` to other branches by editing `.travis.yml` and the [jenkins.princeton.edu](jenkins.princeton.edu) project configuration, respectively.
+### Adding and removing feature branches to CI testing
+Travis CI and Jenkins testing can easily be extended from `master` to other branches by editing the `.travis.yml` file directly in the repository and the `PrincetonUniversity_athena_jenkins_branch` Project configuration at [https://jenkins.princeton.edu/](https://jenkins.princeton.edu/), respectively. 
 
 ### Tips and tricks
 - `[<KEYWORD> skip]` or `[skip <KEYWORD>]`, where `<KEWYORD>` is either `ci`, `travis`, `travis ci`, `travis-ci`, or `travisci`, can be added anywhere to a commit message to [skip the Travis CI build](https://docs.travis-ci.com/user/customizing-the-build/#Skipping-a-build) for that commit. It is recommended to put these keywords in the commit message body, not the subject line. 
