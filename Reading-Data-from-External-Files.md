@@ -18,6 +18,8 @@ Currently, only HDF5 data files are supported.
   - `const int *start_mem`: array of length `rank_mem` indexing starting position (starting from 0's) where read data should be placed.
   - `const int *count_mem`: array of length `rank_mem` giving number of consecutive elements to read in each dimension. The product of these numbers must match the product of the `rank_file` elements of `count_file`.
   - `AthenaArray<Real> &array`: AthenaArray, already allocated, into which results should be placed.
+  - `bool collective=false`: When set to `true` and the code is compiled with MPI, the file reads will be done collectively. By default, reads will be serial and thus safe (though possibly slow when running on many MPI ranks). If using collective reads, each MPI rank (i.e. Mesh) must make the same number of calls to this function.
+  - `bool noop=false`: When set to `true`, no data will be read. This is intended to be used with collective calls in cases where different ranks would otherwise make different numbers of calls to this function.
 - Outputs: 
   - `array` will contain the values from the file.
 - Notes:
