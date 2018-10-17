@@ -1,5 +1,5 @@
-### `<output?>` Block in Input File
-Data output in Athena++ is controlled by the `<output[n]>` blocks in the input file, where [n] is an integer. There is no limit on the total number of outputs. Here is an example:
+### `<output[n]>` Block in Input File
+Data output in Athena++ is controlled by the `<output[n]>` blocks in the input file, where `[n]` is an integer. There is no limit on the total number of outputs. Here is an example:
 ```
     <output1>
     file_type   = vtk       # VTK data dump
@@ -10,10 +10,12 @@ Data output in Athena++ is controlled by the `<output[n]>` blocks in the input f
     ghost_zones = 1         # include ghost zones
 ```
 
+#### Description of Output Block Parameters
 * `file_type` (mandatory) : output format (see below)
 * `variable` (depends; mandatory, except for `.rst` and `.hst`): output variable (see below)
 * `dt` (mandatory) : time interval between outputs
-* `id` (optional) : output ID used in file names (default = `out[n]`)
+* `data_format` (optional; used only for `.tab` and `.hst`) : format specifier string used for writing data (e.g. `%12.5e`)
+* `id` (optional) : output ID string used in file names (default = `out[n]`)
 * `x[1,2,3]_slice` (optional) : sliced output at specified position
 * `ghost_zones` (optional) : include ghost zones in output (default = `false`)
 * `cartesian_vector` (optional) : add vector variables converted into Cartesian coordinates (default = `false`)
@@ -24,7 +26,7 @@ Either a single variable or a set of variables can be specified in the variable 
 * `prim` : primitive variables (density, velocities, pressure, and magnetic fields)
 * `cons` : conserved variables (density, momenta, total energy, and magnetic fields)
 * `d` : primitive gas density
-* `D` : conservative gas density (the same as d in non-relativistic simulations)
+* `D` : conservative gas density (the same as `d` in non-relativistic simulations)
 * `p` : gas pressure
 * `E` : total energy
 * `v` : gas velocities
@@ -34,13 +36,15 @@ Either a single variable or a set of variables can be specified in the variable 
 
 ### Output Formats
 Currently the following output formats are supported.
-* History File (`file_type = hst`)*
-* Formatted Table (`tab`)
+* History File (`file_type = hst`)*^
+* Formatted Table (`tab`)^
 * VTK (`vtk`)
 * HDF5 (`hdf5`)*
 * Restart (`rst`)*
 
 \* = parallel output
+
+\^ = Plain text with ASCII encoding
 
 #### History File
 A history file (`.hst`) is a special file that contains global sums of basic physical variables such as the mass, momenta, and energy. The format is a simple text table. This file is useful for roughly monitoring the simulation as well as a sanity check of the code. By default, it includes the time, time step, total mass, momenta, kinetic energies in three directions, total energy, and magnetic energies in three directions. Users can add user-defined variables (see below).
