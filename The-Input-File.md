@@ -24,9 +24,10 @@ White space after the parameter name, after the `=`, and before the `#` characte
 * `<job>` (**mandatory**)
   * `problem_id` (**mandatory**) : used in the output file names
 * `<output[n]>` (optional) : output information (`[n]` is an integer)
-  * `file_type` (**mandatory**) : file type (vtk, hdf5, rst, etc.; see [[Outputs]])
+  * `file_type` (**mandatory**) : file type (`vtk`, `hdf5`, `rst`, etc.; see [[Outputs]])
   * `dt` (**mandatory**) : output interval in computing time
   * `variable` (depends) : variable(s) to be output (see [[Outputs]])
+  * `data_format` (optional; used only for `.tab` and `.hst`) : format specifier string used for writing data (e.g. `%12.5e`)
   * `id` (optional) : output ID used in file names (default = `out[n]`)
   * `x?_slice` (optional) :  sliced output in orthogonal directions at the specified position (`? = 1, 2, or 3`)
   * `ghost_zones` (optional) : include boundary ghost cells in output (default = `false`)
