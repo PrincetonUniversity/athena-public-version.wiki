@@ -23,15 +23,23 @@ Data output in Athena++ is controlled by the `<output[n]>` blocks in the input f
 
 #### Output Variables
 Either a single variable or a set of variables can be specified in the variable field.
-* `prim` : primitive variables (density, velocities, pressure, and magnetic fields)
-* `cons` : conserved variables (density, momenta, total energy, and magnetic fields)
+* `prim` : primitive variables (density, velocities, pressure, and cell-centered magnetic fields)
+* `cons` : conserved variables (density, momenta, total energy, and cell-centered magnetic fields)
 * `d` : primitive gas density
 * `D` : conservative gas density (the same as `d` in non-relativistic simulations)
 * `p` : gas pressure
 * `E` : total energy
-* `v` : gas velocities
-* `m` : gas momenta
-* `bcc` : (cell-centered) magnetic fields
+* `v` : gas velocity vector
+  * `v1`, `v2`, `v3` : gas velocity components
+  * `vx`, `vy`, `vz` : gas velocity components
+* `m` : gas momentum vector 
+  * `m1`, `m2`, `m3` : gas momenta components
+* `bcc` : (cell-centered) magnetic field vector
+  * `bcc1`, `bcc2`, `bcc3` : (cell-centered) magnetic field components
+* `b` : (face-centered) magnetic field vector
+  * `b1`, `b2`, `b3` : (face-centered) magnetic field components
+* `phi` : gravitational potential (See [[Self-Gravity with FFT]])
+  * Also included in `prim` and `cons` outputs if self-gravity is enabled
 * `uov` (user_out_var) : user output variables (see below)
 
 ### Output Formats
