@@ -38,7 +38,7 @@ Either a single variable or a set of variables can be specified in the variable 
   * `bcc1`, `bcc2`, `bcc3` : (cell-centered) magnetic field components
 * `b` : (face-centered) magnetic field vector
   * `b1`, `b2`, `b3` : (face-centered) magnetic field components
-* `phi` : gravitational potential (See [[Self-Gravity with FFT]])
+* `phi` : gravitational potential (see [[Self-Gravity with FFT]])
   * Also included in `prim` and `cons` outputs if self-gravity is enabled
 * `uov` (user_out_var) : user output variables (see below)
 
