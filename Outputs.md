@@ -42,7 +42,7 @@ Either a single variable or a set of variables can be specified in the variable 
   * Also included in `prim` and `cons` outputs if self-gravity is enabled
 * `uov` (user_out_var) : user output variables (see below)
 
-Note, these variables names often do not match the `name` field that is assigned to the variable when writing to file. For example, writing an HDF5 file with `cons` variables would include an HDF5 dataset named `dens` containing the lab-frame density; if `variable=prim` the rest-frame density would be written with a name `rho`. Neither dataset name matches the corresponding individual `output[n]/variable` option, `D` and `d`.
+Note, these variables names often do not match the `name` field that is assigned to the variable when writing to file. For example, writing an HDF5 file with `cons` variables would include an HDF5 dataset named `dens` containing the lab-frame density; if `variable=prim` the rest-frame density would be written with the name `rho`. Neither dataset name matches the corresponding individual `output[n]/variable` option, `D` and `d`.
 
 ### Output Formats
 Currently the following output formats are supported.
