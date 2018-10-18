@@ -25,8 +25,8 @@ Data output in Athena++ is controlled by the `<output[n]>` blocks in the input f
 Either a single variable or a set of variables can be specified in the variable field.
 * `prim` : primitive variables (density, velocities, pressure, and cell-centered magnetic fields)
 * `cons` : conserved variables (density, momenta, total energy, and cell-centered magnetic fields)
-* `d` : primitive gas density
-* `D` : conservative gas density (the same as `d` in non-relativistic simulations)
+* `d` : primitive (rest-frame) gas density
+* `D` : conservative (lab-frame) gas density (the same as `d` in non-relativistic simulations)
 * `p` : gas pressure
 * `E` : total energy
 * `v` : gas velocity vector
@@ -41,6 +41,8 @@ Either a single variable or a set of variables can be specified in the variable 
 * `phi` : gravitational potential (see [[Self-Gravity with FFT]])
   * Also included in `prim` and `cons` outputs if self-gravity is enabled
 * `uov` (user_out_var) : user output variables (see below)
+
+Note, these variables names often do not match the `name` field that is assigned to the variable when writing to file. For example, writing an HDF5 file with `cons` variables would include an HDF5 dataset named `dens` containing the lab-frame density; if `variable=prim` the rest-frame density would be written with a name `rho`. Neither dataset name matches the corresponding individual `output[n]/variable` option, `D` and `d`.
 
 ### Output Formats
 Currently the following output formats are supported.
