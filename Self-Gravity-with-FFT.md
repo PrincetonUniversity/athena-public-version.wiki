@@ -1,13 +1,15 @@
 ### Self-Gravity with FFT
-A new `Gravity` class is constructed as a member of `MeshBlock`. The `Gravity` class contains the gravitational potential array `phi`. For the FFT gravity solver, boundary function is also separately set for `phi` (which is unnecessary for the multigrid gravity solver; see [[Self-Gravity with Multigrid]]).
+A new `Gravity` class is constructed as a member of `MeshBlock`. The `Gravity` class contains the gravitational potential array `phi`. For the FFT gravity solver, the boundary condition is also separately set for `phi` (which is unnecessary for the multigrid gravity solver; see [[Self-Gravity with Multigrid]]).
 
-A new `FFTGravityDriver` class is constructed and solves Poisson's equation using [[FFT]] assuming periodic BCs in all directions. `FFTGravityDriver::Solve()` function is called in the main loop at every substeps:
-* loading density from MeshBlocks to the FFT input array
-* execute forward FFT
-* multiply kernel (-k<sup>-2</sup>; `SetNormFactor()` takes the `four_pi_G` factor into account)
-* execute backward FFT
-* retrieve the real part of the FFT output to the gravitational potential array `phi`
-* call gravity tasklist to send/recv boundary values
+When self-gravity is enabled, `phi` is automatically included in any [[Outputs]] that include either the `prim` or `cons` variables. Alternatively, it can be explicitly included in the `variable` field as `phi`.
+
+A new `FFTGravityDriver` class is constructed and solves Poisson's equation using [[FFT]] assuming periodic BCs in all directions. The `FFTGravityDriver::Solve()` function is called in the main loop at every time-integrator stage, and it performs the following steps:
+1. load density from MeshBlocks to the FFT input array
+2. execute forward FFT
+3. multiply kernel (-k<sup>-2</sup>; `SetNormFactor()` takes the `four_pi_G` factor into account)
+4. execute backward FFT
+5. retrieve the real part of the FFT output, and store in the gravitational potential array `phi`
+6. call gravity tasklist to send/receive boundary values
 
 The momentum source term due to the gravitational force is included in the flux calculation by adding the gravitational tensor. See `athena/src/hydro/gravity_fluxes.cpp`.
 
