@@ -35,6 +35,7 @@
 * [[Multigrid]]
   * [[Self-Gravity with Multigrid]]
 * [[High-Order Methods]]
+* [[Super-Time-Stepping]]
 * [[Reading Data from External Files]]
 
 **Programmer Guide**
