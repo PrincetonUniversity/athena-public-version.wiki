@@ -21,6 +21,12 @@ If super-time-stepping is enabled, at least one of the following input parameter
     eta_ohm     = 0.01       # Ohmic resistivity coefficient
     eta_ad      = 0.0        # Ambipolar diffusion coefficient
 ```
+
+## Example 
+Ohmic diffusion of a Gaussian magnetic field:
+
+> python configure.py -b -sts --prob=resist --flux=hlld --eos=isothermal
+
 ### Note
 * Mesh refinement with super-time-stepping is not yet available.
 * Time dependent boundary conditions (e.g., shearing BC's `-shear`) are not yet compatible with super-time-stepping.
