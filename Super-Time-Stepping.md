@@ -11,3 +11,13 @@ Presently, super-time-stepping can only be applied to problems with diffusive ph
     > python configure.py -sts
 
 ### Input File
+To enable super-time-stepping, at least one of the following input parameters for diffusion processes must be set in the input file under the `<problem>` block: 
+```
+    <problem>
+    nu_iso      = 0.01       # isotropic viscosity coefficient
+    nu_aniso    = 0.0        # anisotropic viscosity coefficient
+    kappa_iso   = 0.01       # isotropic thermal conduction coefficient
+    kappa_aniso = 0.0        # anisotropic thermal conduction coefficient
+    eta_ohm     = 0.01       # Ohmic resistivity coefficient
+    eta_ad      = 0.0        # Ambipolar diffusion coefficient
+```
