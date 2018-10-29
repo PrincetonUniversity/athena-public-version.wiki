@@ -22,10 +22,10 @@ If super-time-stepping is enabled, at least one of the following input parameter
     eta_ad      = 0.0        # Ambipolar diffusion coefficient
 ```
 
-## Example 
+### Example 
 Ohmic diffusion of a Gaussian magnetic field:
 
-> python configure.py -b -sts --prob=resist --flux=hlld --eos=isothermal
+    > python configure.py -b -sts --prob=resist --flux=hlld --eos=isothermal
 
 ### Note
 * Mesh refinement with super-time-stepping is not yet available.
