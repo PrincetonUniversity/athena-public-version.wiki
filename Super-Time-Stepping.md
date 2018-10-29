@@ -1,9 +1,13 @@
 Explicit integration of diffusive physics requires taking a parabolic time-step, which is proportional to <a href="https://www.codecogs.com/eqnedit.php?latex=\Delta&space;x^2" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\Delta&space;x^2" title="\Delta x^2" /></a>, where <a href="https://www.codecogs.com/eqnedit.php?latex=\Delta&space;x" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\Delta&space;x" title="\Delta x" /></a> is the linear resolution of the calculation.  This parabolic time-step is often significantly smaller than the hyperbolic time-step, thus dramatically increasing the compute time required when running Athena++ with diffusive physics enabled.  
 
-Super-time-stepping offers an avenue to bypass the penalty associated with taking the parabolic time-step.  When super-time-stepping is enabled, diffusive physics is treated in an operator-split fashion using the RKL1 algorithm (see [Meyer et al. 2014](http://adsabs.harvard.edu/abs/2014JCoPh.257..594M)).  This enables us to take the hyperbolic time-step inside the main integration loop, while diffusion physics is integrated over a super-time-step (equal to the hyperbolic time-step) in an operator-split update.  Each super-time-step is comprised of several sub-stages, where the stability criterion for these stages is given by the recursion relation of Legendre polynomials.  
+Super-time-stepping offers an avenue to bypass the penalty associated with taking the parabolic time-step.  When super-time-stepping is enabled, diffusive physics is treated in an operator-split fashion using the RKL1 algorithm (see [Meyer et al. 2014](http://adsabs.harvard.edu/abs/2014JCoPh.257..594M)).  This enables us to take the hyperbolic time-step inside the main integration loop, while diffusion physics is integrated over a super-time-step (equal to the hyperbolic time-step) in an operator-split update.  Each super-time-step is comprised of several sub-stages, where the stability criterion for these stages is given by the recursion relation of Legendre polynomials. 
+
+_Important Note:_ Super-time-stepping with the RKL1 algorithm is only a first-order scheme.  
 
 ### Configuration
 
-To enable super-time-stepping for diffusive physics, configure Athena++ with the `-sts` option.  
+Presently, super-time-stepping can only be applied to problems with diffusive physics.  To enable super-time-stepping, configure Athena++ with the `-sts` option.  
 
-`   > python configure.py -sts`
+    > python configure.py -sts
+
+### Input File
