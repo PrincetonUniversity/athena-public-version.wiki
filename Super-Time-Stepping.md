@@ -23,5 +23,5 @@ To enable super-time-stepping, at least one of the following input parameters fo
 ```
 ### Note
 * Mesh refinement with super-time-stepping is not yet available.
-* Time dependent boundary conditions (e.g., shearing BC's (`-shear`)) are not yet compatible with super-time-stepping.
+* Time dependent boundary conditions (e.g., shearing BC's `-shear`) are not yet compatible with super-time-stepping.
 * Source terms are not yet compatible with super-time-stepping. 
