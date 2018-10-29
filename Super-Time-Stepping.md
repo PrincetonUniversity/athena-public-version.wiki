@@ -1,1 +1,2 @@
-Under construction
+Explicit integration of diffusive physics requires taking the parabolic time-step, which is proportional to <a href="https://www.codecogs.com/eqnedit.php?latex=\Delta&space;x^2" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\Delta&space;x^2" title="\Delta x^2" /></a>, where <a href="https://www.codecogs.com/eqnedit.php?latex=\Delta&space;x" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\Delta&space;x" title="\Delta x" /></a> is the linear resolution of the calculation.  This parabolic time-step is often significantly smaller than the hyperbolic time-step, thus severely increasing the compute time when running Athena++ with diffusive physics enabled. 
+
