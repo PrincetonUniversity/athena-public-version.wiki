@@ -5,7 +5,7 @@ Super-time-stepping offers an avenue to alleviate the penalty associated with ta
 
    <a href="https://www.codecogs.com/eqnedit.php?latex=s&space;=&space;\textrm{floor}\left[&space;\frac{1}{2}&space;\left(&space;\sqrt{1&plus;8&space;\frac{\Delta&space;t_\textrm{\small&space;hyperbolic}}{\Delta&space;t_{\textrm{\small&space;parabolic}}}}&space;-1&space;\right)&space;\right]&space;&plus;&space;1." target="_blank"><img src="https://latex.codecogs.com/gif.latex?s&space;=&space;\textrm{floor}\left[&space;\frac{1}{2}&space;\left(&space;\sqrt{1&plus;8&space;\frac{\Delta&space;t_\textrm{\small&space;hyperbolic}}{\Delta&space;t_{\textrm{\small&space;parabolic}}}}&space;-1&space;\right)&space;\right]&space;&plus;&space;1." title="s = \textrm{floor}\left[ \frac{1}{2} \left( \sqrt{1+8 \frac{\Delta t_\textrm{\small hyperbolic}}{\Delta t_{\textrm{\small parabolic}}}} -1 \right) \right] + 1." /></a>.  
 
-The larger the ratio between the hyperbolic and parabolic time-step, the larger the value of _s_.  The speedup associated with super-time-stepping increases with increasing s.  
+The larger the ratio between the hyperbolic and parabolic time-step, the larger the value of _s_.  The speedup associated with super-time-stepping is proportional to _s_.
 
 _Important Note:_ Super-time-stepping with the RKL1 algorithm is only a first-order scheme.  
 
