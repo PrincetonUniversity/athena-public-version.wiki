@@ -28,8 +28,9 @@ The following option flags are available. `--option [...]` means a parameter is 
 * `--fftw_path [path]` : path to FFTW libraries
 * `--grav [grav_solver]` : select a self-gravity solver
 * `--cxx [compiler]` : select a C++ compiler and predefined compiler flags
-* `--ccmd [compiler command]` : set a compiler command overriding `--cxx`
-* `--cflag="[compiler flags]"` : add additional flags to be given to compiler
+* `--ccmd [compiler command]` : set a compiler command overriding `--cxx` (when `-mpi` is not used)
+* `--mpiccmd [compiler command]` : set a compiler command overriding `--cxx` and `-mpi` wrapper compiler syntax
+* `--cflag="[compiler flags]"` : add additional flags to be given to compiler (appended, allowing for previous flags to be overridden) 
 * `--include [path]` : use `-Ipath` when compiling object files
 * `--lib [path]` : use `-Lpath` when linking binary executable
 
