@@ -38,6 +38,6 @@ Error convergence and performance diagnostics for super-time-stepping vs. explic
 <img src="images/l1_res.png" width="350">
 <img src="images/bar_res.png" width="350">
 
-### Note
+### Notes
 * Mesh refinement with super-time-stepping is not yet available.
 * Time dependent boundary conditions (e.g., shearing BC's `-shear`) and source terms are not yet compatible with super-time-stepping.
