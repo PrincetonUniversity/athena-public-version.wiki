@@ -27,6 +27,9 @@ Ohmic diffusion of a Gaussian magnetic field:
 
     > python configure.py -b -sts --prob=resist --flux=hlld --eos=isothermal
 
+### Convergence and Performance
+Error convergence and performance diagnostics for super-time-stepping vs. explicit integration in Ohmic diffusion problem:
+
 ### Note
 * Mesh refinement with super-time-stepping is not yet available.
 * Time dependent boundary conditions (e.g., shearing BC's `-shear`) and source terms are not yet compatible with super-time-stepping.
