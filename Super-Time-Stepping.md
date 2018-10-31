@@ -30,8 +30,8 @@ Ohmic diffusion of a Gaussian magnetic field:
 ### Convergence and Performance
 Error convergence and performance diagnostics for super-time-stepping vs. explicit integration in Ohmic diffusion problem:
 
-<img src="images/l1_res.png" width="400">
-<img src="images/bar_res.png" width="400">
+<img src="images/l1_res.png" width="350">
+<img src="images/bar_res.png" width="350">
 
 ### Note
 * Mesh refinement with super-time-stepping is not yet available.
