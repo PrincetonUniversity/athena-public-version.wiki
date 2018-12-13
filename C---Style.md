@@ -1,8 +1,8 @@
 ### General C++ style guidelines
 The majority of the Athena++ source code consists of about 63,000 lines of C++ (*as of 6/11/18*). The most important guidelines to follow when editing or adding to this codebase are:
-* All code should conform to the C++11 standard, and it must compile with `g++`, `icc`, and `clang++` **without warnings** (sets of warning flags defined for each compiler in `tst/ci/set_warning_cflag.sh`). Avoid all language extensions.
+* All code should conform to the C++11 standard, and it must compile with `g++`, `icpc`, and `clang++` **without warnings** (sets of warning flags defined for each compiler in `tst/ci/set_warning_cflag.sh`). Avoid all language extensions.
 
-* All code must be thoroughly commented. Use `//` (not `/* ... */`) for comments.  All `.cpp` files must begin with license boilerplate (as found in, e.g., `main.cpp`). <!-- Final implementation should include [doxygen](http://www.stack.nl/~dimitri/doxygen/index.html) annotation of classes and functions. -->
+* All code must be thoroughly commented. Use `//` (new/C++ style) (not `/* ... */` old/C style) for comments.  All `.cpp` files must begin with license boilerplate (as found in, e.g., `main.cpp`). <!-- Final implementation should include [doxygen](http://www.stack.nl/~dimitri/doxygen/index.html) annotation of classes and functions. -->
 
 * Indent by 2 space characters, limit maximum line length to 90 characters, and do not use tabs for indenting.
 
@@ -26,15 +26,18 @@ The majority of the Athena++ source code consists of about 63,000 lines of C++ (
 
 * Don't rely on external libraries (not even Boost, Blitz++, or I/O libraries), except when absolutely necessary (e.g. OpenMP, MPI, FFTW, HDF5).
 
-* Don't use `if` and `else if` without an `else` clause if it initializes a variable, even if the `else` branch is guaranteed to never execute at the time of writing. Such usages may cause bugs in the future when the guarantee is broken; they are typically caught by `-Wsometimes-uninitialized` compiler warning flag.
+* For each file, only include the C++ Standard Library headers that are direct dependencies for the contents of that file. For C Standard Library headers subset, include the equivalent C++ Standard Library name, e.g. `#include <cstring>` not `#include <string.h`. In accordance with the ISO C++11 standard, any references to identifiers should be qualified with the `std::` namespace, even though the library implementation may also place the symbols in the global namespace. 
+
+* Don't use `if` and `else if` without an `else` clause if it initializes a variable, even if the `else` branch is guaranteed to never execute at the time of writing. Such usages may cause bugs in the future when the guarantee is broken; they are typically caught by the `-Wsometimes-uninitialized` (Clang) or `-Wmaybe-uninitialized` (GCC)  compiler warning flags.
 
 *Athena++ API-specific recommendations:*
 * Use `il, iu`, `jl, ju`, `kl, ku` for local limits for loops along the x1, x2, x3 indices, respectively, to avoid confusion with the `is, ie`, `js, je`, `ks, ke` members of each `MeshBlock` class instance. The latter set of indices refer to the lower and upper boundaries of the real (non-ghost) zones in each direction. The former set of indices may extend into the ghost zones depending on the particular computation or stencil.
 
 ### Google C++ Style Guide
-For topics not specified in this guide, follow the recommendations of the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html). In addition to the above guidelines, the following list contains some of the rules enforced in Athena++, organized by their [Cpplint](https://en.wikipedia.org/wiki/Cpplint) error category/code and severity level:
+For topics not specified in this guide, follow the recommendations of the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html). In addition to the above guidelines, the following list contains some of the rules enforced in Athena++, organized by their [Cpplint](https://en.wikipedia.org/wiki/Cpplint) error category/code and severity level 1-5:
 - `[build/]`
   - Use the following header include order: C headers, C++ headers, then project headers (exclude OpenMP, MPI, FFTW headers from this rule) `[build/include_order] [4]`
+  - Alphabetizing header include statements within their category (C, C++, project headers) is required `[build/include_alpha] [4]`
   - All header files should have `#define` guards to prevent multiple inclusion. The format of the symbol name should be `<PROJECT>_<PATH>_<FILE>_HPP_`. To guarantee uniqueness, they should be based on the full path in a project's source tree. And, the `#endif` line should be `#endif  //<PROJECT>_<PATH>_<FILE>_HPP_` `[build/header_guard] [5]`
   - Do not use namespace using-directives.  Use using-declarations instead.  `[build/namespaces] [5]`
   - "Include what you use", e.g. always have `#include <cmath> ` in the file if you are using `std::sqrt()`, or `#include <string>` for string type `[build/include_what_you_use] [4]`
@@ -46,6 +49,7 @@ For topics not specified in this guide, follow the recommendations of the [Googl
   - Use C++-style casts like `static_cast<float>(double_value)`; do not use C-style cast formats like `int y = (int)x` `[readability/casting] [4]`
 - `[runtime/]`
   - Use explicit keyword for one-parameter class constructors, so that they aren't confused with implicit conversions. `[runtime/explicit] [5]`
+  - Never use `sprintf`. Use `snprintf` instead. `[runtime/printf] [5]` (*Note, the latter is safer if the destination buffer is too small*)
   - Static/global string variables are not permitted.  `[runtime/string] [4]`
 - `[whitespace/]`
   - `{` should almost always be at the end of the previous line  `[whitespace/braces] [4]`
@@ -54,6 +58,8 @@ For topics not specified in this guide, follow the recommendations of the [Googl
   - Use space before and after inline comment starting characters ` // `, and at least two spaces is best between code and comments `[whitespace/comments] [4, 2]`
   - No trailing whitespace allowed `[whitespace/end_of_line] [4]`
   - Else clause should never be on same line as `else` keyword `[whitespace/newline] [4]`
+  - Redundant blank line at the start (or end) of a code block should be deleted `[whitespace/blank_line] [2 (or 3)]`
+  - No extra space before last semicolon on the line `[whitespace/semicolon] [5]`
 
 The [following examples from Google Style Guide](http://google.github.io/styleguide/cppguide.html#Conditionals) are used to illustrate the proper use of curly braces, and horizontal and vertical whitespace around conditionals:
 ```c++
@@ -100,8 +106,7 @@ Paraphrasing Google's guide,
 
 In that spirit, the following are some of the Google C++ Style Guide rules that are explicitly **suppressed/ignored**:
 - Use space after "," such as `f(i, j)` not `f(i,j)` `[whitespace/commas]`
-- Use space after "=" unless in if-statement, e.g. `a = 2;` not `a=2;` `[whitespace/operators]` (*For readability, using whitespace around most operators is recommended*)
-- Alphabetizing header include statements within their category (C, C++, project headers) is recommended but not required `[build/include_alpha]`
+- Use space after "=" unless in if-statement, for-statement, etc., e.g. `a = 2;` not `a=2;` `[whitespace/operators]` (*For readability, using whitespace around most operators is recommended*)
 - All parameters passed by reference must be labeled const. `[runtime/references]`
 - Small and focused functions are preferred `[readability/fn_size]`
   - This error is ignored only because of the developer effort necessary to correct these violations; reducing the size of these functions is a high priority.
@@ -110,7 +115,7 @@ In that spirit, the following are some of the Google C++ Style Guide rules that 
 
 For the most up to date C++ style rules for Athena++, refer to the `CPPLINT.cfg` file in the root project directory.
 
-*Last updated 6/11/18*.
+*Last updated 12/13/18*.
 
 ### Checking C++ style
 The [[Continuous Integration (CI)]] setup automatically checks changes to `master` to ensure that the style of C++ files remains consistent. Before executing the [[Regression Testing]] suite to validate the correctness of the solver, the testing pipeline uses [`cpplint.py`](https://en.wikipedia.org/wiki/Cpplint), an open source script developed by Google to identify style errors. The script is distributed [on GitHub](https://github.com/google/styleguide/tree/gh-pages/cpplint), and a copy of this script is stored in the Athena++ repository's `tst/style/` directory for convenience.
