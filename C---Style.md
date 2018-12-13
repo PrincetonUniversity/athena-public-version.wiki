@@ -26,7 +26,8 @@ The majority of the Athena++ source code consists of about 63,000 lines of C++ (
 
 * Don't rely on external libraries (not even Boost, Blitz++, or I/O libraries), except when absolutely necessary (e.g. OpenMP, MPI, FFTW, HDF5).
 
-* For each file, include **only** the C++ Standard Library headers that are direct dependencies for the contents of that file. For the C Standard Library subset of the library, include the equivalent C++ Standard Library name, e.g. `#include <cstring>` not the deprecated `#include <string.h>`. In accordance with the ISO C++11 standard, any references to identifiers from these headers should be qualified with the `std::` namespace, even though the library implementation may also place the symbols in the global namespace. 
+* For each file, include **only** the C++ Standard Library headers that are direct dependencies for the contents of that file. For the C Standard Library subset of the library, include the equivalent C++ Standard Library name, e.g. `#include <cstring>` not the deprecated `#include <string.h>`. In accordance with the ISO C++11 standard, any references to identifiers from these headers should be qualified with the `std::` namespace, even though the library implementation may also place the symbols in the global namespace.
+  * This rule excludes POSIX C extensions to the ISO C library, which are not in the C++ Standard Library: `signal.h, sys/stat.h, unistd.h` 
 
 * Don't use `if` and `else if` without an `else` clause if it initializes a variable, even if the `else` branch is guaranteed to never execute at the time of writing. Such usages may cause bugs in the future when the guarantee is broken; they are typically caught by the `-Wsometimes-uninitialized` (Clang) or `-Wmaybe-uninitialized` (GCC)  compiler warning flags.
 
