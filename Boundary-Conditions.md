@@ -39,8 +39,10 @@ In order to use the user-defined boundary conditions, they must be enrolled in `
 
 First, the boundary condition function must be defined. This function has a certain prototype:
 ```c++
-void MyBoundary_ix1(MeshBlock *pmb, Coordinates *pco, AthenaArray<Real> &prim, FaceField &b,
-                    Real time, Real dt, int is, int ie, int js, int je, int ks, int ke, int ngh);
+void MyBoundary_ix1(MeshBlock *pmb, Coordinates *pco, 
+                    AthenaArray<Real> &prim, FaceField &b,
+                    Real time, Real dt, 
+                    int il, int iu, int jl, int ju, int kl, int ku, int ngh);
 ```
 And then enroll it:
 ```c++
