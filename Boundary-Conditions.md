@@ -30,20 +30,20 @@ While Athena++ supports having a reflecting wall or even outflow conditions alon
 The last condition is not currently checked by the code. Polar boundaries work with [[static mesh refinement]], but the user must make sure the refinement scheme does not violate the same-level requirement. Currently [[adaptive mesh refinement]] does not protect against the grid evolving to an invalid refinement state.
 
 ### User-Defined Boundary Conditions
-In order to use the user-defined boundary conditions, they must be enrolled in Mesh::InitUserMeshData in the problem generator file.
+In order to use the user-defined boundary conditions, they must be enrolled in `Mesh::InitUserMeshData()` in the problem generator file.
 
 First, the boundary condition function must be defined. This function has a certain prototype:
-
+```c++
     void MyBoundary_ix1(MeshBlock *pmb, Coordinates *pco, AthenaArray<Real> &prim, FaceField &b,
                         Real time, Real dt, int is, int ie, int js, int je, int ks, int ke, int ngh);
-
+```
 And then enroll it:
-
+```c++
       EnrollUserBoundaryFunction(INNER_X1, MyBoundary_ix1);
-
+```
 In Athena++, the boundary conditions are applied on the primitive variables and the face-centered magnetic fields. The conservative variables and cell-centered magnetic fields are automatically calculated.
 
-Here is the list of the loop limits for the boundary cells that should be filled in each direction. For the loop limits (is, ie, etc.) and the number of the ghost cells (ngh), the values provided as the function parameters must be used instead of pmb->is, pmb->ie, etc. or NGHOST, because these vlues are adjusted accordingly for mesh refinement.
+Here is the list of the loop limits for the boundary cells that should be filled in each direction. For the loop limits (`is`, `ie`, etc.) and the number of the ghost cells (`ngh`), the values provided as the function parameters must be used instead of `pmb->is`, `pmb->ie`, etc. or `NGHOST`, because these values are adjusted accordingly for mesh refinement.
 
 | Primitives | i-lower | i-upper | j-lower | j-upper | k-lower | k-upper |
 | ----:|:----:|:----:|:----:|:----:|:----:|:----:|
