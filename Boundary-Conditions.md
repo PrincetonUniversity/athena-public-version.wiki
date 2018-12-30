@@ -10,11 +10,11 @@ The boundary condition flags must be specified in the input file.
     ox3_bc     = periodic      # outer-X3 boundary flag
 
 The following flags are available:
-* outflow : outflowing (zero-gradient) boundary condition
-* reflecting : reflecting boundary condition
-* periodic : periodic boundary condition
-* polar : geometric boundary condition at the pole, available only for the x2-direction in spherical-polar and similar coordinates (see below)
-* user : user-defined boundary condition
+* `outflow` : outflowing (zero-gradient) boundary condition
+* `reflecting` : reflecting boundary condition
+* `periodic` : periodic boundary condition
+* `polar` : geometric boundary condition at the pole, available only for the x2-direction in spherical-polar and similar coordinates (see below)
+* `user` : user-defined boundary condition
 
 For cylindrical- and spherical-like coordinates one often has the azimuthal angle run from 0 to 2π with periodic boundaries. In addition, spherical-like coordinates often have the polar angle run from 0 to π with polar boundaries. See the next section for restrictions on polar boundary conditions.
 
