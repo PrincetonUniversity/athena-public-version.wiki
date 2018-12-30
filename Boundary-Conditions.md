@@ -1,6 +1,6 @@
 ### Input File
 The boundary condition flags must be specified in the input file.
-
+```
     <mesh>
     ix1_bc     = user          # inner-X1 boundary flag
     ox1_bc     = user          # outer-X1 boundary flag
@@ -8,7 +8,7 @@ The boundary condition flags must be specified in the input file.
     ox2_bc     = outflow       # outer-X2 boundary flag
     ix3_bc     = periodic      # inner-X3 boundary flag
     ox3_bc     = periodic      # outer-X3 boundary flag
-
+```
 The following flags are available:
 * `outflow` : outflowing (zero-gradient) boundary condition
 * `reflecting` : reflecting boundary condition
@@ -27,19 +27,19 @@ While Athena++ supports having a reflecting wall or even outflow conditions alon
 * The number of MeshBlocks in the azimuthal direction must be either 1 or an even number.
 * All MeshBlocks surrounding a given pole at the same radius must be at the same level of refinement.
 
-The last condition is not currently checked by the code. Polar boundaries work with [[static mesh refinement]], but the user must make sure the refinement scheme does not violate the same-level requirement. Currently [[adaptive mesh refinement]] does not protect against the grid evolving to an invalid refinement state.
+The last condition is not currently checked by the code. Polar boundaries work with [[Static Mesh Refinement]], but the user must make sure the refinement scheme does not violate the same-level requirement. Currently [[Adaptive Mesh Refinement]] does not protect against the grid evolving to an invalid refinement state.
 
 ### User-Defined Boundary Conditions
 In order to use the user-defined boundary conditions, they must be enrolled in `Mesh::InitUserMeshData()` in the problem generator file.
 
 First, the boundary condition function must be defined. This function has a certain prototype:
 ```c++
-    void MyBoundary_ix1(MeshBlock *pmb, Coordinates *pco, AthenaArray<Real> &prim, FaceField &b,
-                        Real time, Real dt, int is, int ie, int js, int je, int ks, int ke, int ngh);
+void MyBoundary_ix1(MeshBlock *pmb, Coordinates *pco, AthenaArray<Real> &prim, FaceField &b,
+                    Real time, Real dt, int is, int ie, int js, int je, int ks, int ke, int ngh);
 ```
 And then enroll it:
 ```c++
-      EnrollUserBoundaryFunction(INNER_X1, MyBoundary_ix1);
+EnrollUserBoundaryFunction(INNER_X1, MyBoundary_ix1);
 ```
 In Athena++, the boundary conditions are applied on the primitive variables and the face-centered magnetic fields. The conservative variables and cell-centered magnetic fields are automatically calculated.
 
