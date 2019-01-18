@@ -4,7 +4,7 @@ To be implemented by PR #197
 
 Under construction
 
-In addition to isothermal and adiabatic equations of state (EOS), Athena++ has the capability of utilizing more general/realistic EOS (MHD is not currently supported). Currently, two general EOS options have been implemented `general/hydrogen` and `general/eos_table`. These options are specified at configuration e.g.:
+In addition to isothermal and adiabatic equations of state (EOS), Athena++ has the capability of utilizing more general/realistic EOS (MHD is not currently supported). Currently, two general EOS options have been implemented `general/hydrogen` and `general/eos_table`. These options are specified at configuration, e.g.:
 
     > python configure.py --prob shock_tube --eos general/hydrogen
 
@@ -22,16 +22,61 @@ The function `SimplePres` is used to convert conservatives to primitives, and `S
 
 ### EOS Table
 
-The `general/eos_table` option allows for the user to utilize a specified EOS table. This requires four data fields to implement the above EOS functions.
+The `general/eos_table` option allows for the user to utilize a specified EOS table. This requires four data fields to implement the above EOS functions. These data fields are:
+1. Log(p/e(e/rho,rho))
+2. Log(e/p(p/rho,rho))
+3. Log(asq*rho/p(p/rho,rho))
+4. Log(asq*rho/h(h/rho,rho))
 
-* n_var, n_rho, n_espec
-* Log espec lim
-* Log rho lim
-* 1, eint/pres, eint/pres, eint/h
-* Log(p/e(e/rho,rho))
-* Log(e/p(p/rho,rho))
-* Log(asq*rho/p(p/rho,rho))
-* Log(asq*rho/h(h/rho,rho))
+where "Log" is implicitly base 10 and the second independent variable (rho=density) is the fastest indexing variable. The variables p, e, asq are gas pressure, internal energy density and adiabatic sound speed squared respectively, and h=e+p. The tables need to be rectangular in log space. The file containing the EOS data is specified in the input file along with some other options:
+
+    <hydro>
+    EOS_file_name   = gamma_is_1.100.tab # Specify EOS table filename
+    EOS_file_type   = ascii              # Specify EOS table file type [ascii,binary,hdf5]
+    EOS_read_ratios = true               # Table file specifies ratios between different
+                                         # variables, e.g e/rho vs p/rho (default=true)
+    EosRhoUnit      = 1.0                # Table unit/sim unit for mass density (default=1.0)
+    EosEgasUnit     = 1.0                # Table unit/sim unit for internal energy density 
+                                         # (default=1.0)
+
+There are three file types that can be read in: ascii table, raw binary, and hdf5. The `EOS_read_ratios` option allows for the different first independent variables (e/rho, p/rho, h/rho) to have different normalisations compared to each other. If the default/specified range for the first independent variable is `[min, max]` then the range for field `i` is `[ratio[i]*min, ratio[i]*max]`. The primary inclusion for this option is to allow the different fields to cover the same parameter space for a table that is asymptotically ideal.
+
+Here is a simple ascii (`ascii`) table which implements an ideal/adiabatic EOS with gamma=1.1:
+
+    # Entries must be space separated.
+    #  n_var,  n_espec, n_rho
+    # (fields) (rows)  (columns)
+    4 2 3
+    # Log espec lim (specific internal energy e/rho)
+    -1.0000e+01 2.0000e+01
+    # Log rho lim
+    -2.4000e+01 4.0000e+00
+    # Ratios = 1, eint/pres, eint/pres, eint/h
+    # This line is required iff EOS_read_ratios
+    1.0000e+00 1.0000e+01 1.0000e+01 9.0909e-01
+    # Log p/e(e/rho,rho)
+    -1.0000e+00 -1.0000e+00 -1.0000e+00
+    -1.0000e+00 -1.0000e+00 -1.0000e+00
+    # Log e/p(p/rho,rho)
+    1.0000e+00 1.0000e+00 1.0000e+00
+    1.0000e+00 1.0000e+00 1.0000e+00
+    # Log asq*rho/p(p/rho,rho)
+    4.1393e-02 4.1393e-02 4.1393e-02
+    4.1393e-02 4.1393e-02 4.1393e-02
+    # Log asq*rho/h(h/rho,rho)
+    -1.0000e+00 -1.0000e+00 -1.0000e+00
+    -1.0000e+00 -1.0000e+00 -1.0000e+00
+
+The `binary` file type is a raw binary file where the size (n_var, n_espec, n_rho) is given in 32 bit integers, and all floats have the same precision as `Real`. Data is written in the order as the above ascii table example.
+
+The `hdf5` option requires HDF5 to be enabled (`-hdf5`). By default, the code assumes that the following datasets are defined:
+* `LogDensLim` = [Log min(rho), Log max(rho)]
+* `LogEspecLim` = [Log min(e/rho), Log max(e/rho)]
+* `ratios` shape = [4] (only read if `EOS_read_ratios`)
+* `p/e(e/rho,rho)` shape = [n_espec, n_rho], Log p/e(e/rho,rho)
+* `e/p(p/rho,rho)` shape = [n_espec, n_rho], Log e/p(p/rho,rho)
+* `asq*rho/p(p/rho,rho)` shape = [n_espec, n_rho], Log asq*rho/p(p/rho,rho)
+* `asq*rho/h(h/rho,rho)` shape = [n_espec, n_rho], Log asq*rho/h(h/rho,rho)
 
 ### Hydrogen EOS
 
