@@ -32,7 +32,7 @@ While Athena++ supports having a reflecting wall or even outflow conditions alon
 * The number of MeshBlocks in the azimuthal direction must be either 1 or an even number.
 * All MeshBlocks surrounding a given pole at the same radius must be at the same level of refinement.
 
-The last condition is not currently checked by the code. Polar boundaries work with [[Static Mesh Refinement]], but the user must make sure the refinement scheme does not violate the same-level requirement. Currently [[Adaptive Mesh Refinement]] does not protect against the grid evolving to an invalid refinement state.
+The last condition is not currently checked by the code. Polar boundaries work with [[Static Mesh Refinement]], but the user must make sure the refinement scheme does not violate the same-level requirement. Currently, [[Adaptive Mesh Refinement]] does not protect against the grid evolving to an invalid refinement state.
 
 ### User-Defined Boundary Conditions
 In order to use the user-defined boundary conditions, they must be defined and then enrolled in `Mesh::InitUserMeshData()` in the problem generator file.
