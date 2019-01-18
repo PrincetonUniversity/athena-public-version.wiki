@@ -24,14 +24,14 @@ The function `SimplePres` is used to convert conservatives to primitives, and `S
 
 The `general/eos_table` option allows for the user to utilize a specified EOS table. This requires four data fields to implement the above EOS functions.
 
-# n_var, n_rho, n_espec
-# Log espec lim
-# Log rho lim
-# 1, eint/pres, eint/pres, eint/h
-# Log(p/e(e/rho,rho))
-# Log(e/p(p/rho,rho))
-# Log(asq*rho/p(p/rho,rho))
-# Log(asq*rho/h(h/rho,rho))
+* n_var, n_rho, n_espec
+* Log espec lim
+* Log rho lim
+* 1, eint/pres, eint/pres, eint/h
+* Log(p/e(e/rho,rho))
+* Log(e/p(p/rho,rho))
+* Log(asq*rho/p(p/rho,rho))
+* Log(asq*rho/h(h/rho,rho))
 
 ### Hydrogen EOS
 
