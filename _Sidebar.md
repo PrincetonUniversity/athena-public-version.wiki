@@ -29,6 +29,7 @@
   * [[Arbitrary Coordinates]]
 * [[Shearing Box]]
 * [[Diffusion Processes]]
+* [[General Equation of State]]
 * [[FFT]]
   * [[Self-Gravity with FFT]]
   * [[Turbulence Driver]]
