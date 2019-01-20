@@ -31,15 +31,15 @@ The `general/eos_table` option allows for the user to utilize a specified EOS ta
 where "Log" is implicitly base 10 and the second independent variable (rho=density) is the fastest indexing variable. The variables p, e, asq are gas pressure, internal energy density and adiabatic sound speed squared respectively, and h=e+p. The tables need to be rectangular in log space. The file containing the EOS data is specified in the input file along with some other options:
 
     <hydro>
-    EOS_file_name   = gamma_is_1.100.tab # Specify EOS table filename
-    EOS_file_type   = ascii              # Specify EOS table file type [ascii,binary,hdf5]
-    EOS_read_ratios = true               # Table file specifies ratios between different
+    eos_file_name   = gamma_is_1.100.tab # Specify EOS table filename
+    eos_file_type   = ascii              # Specify EOS table file type [ascii,binary,hdf5]
+    eos_read_ratios = true               # Table file specifies ratios between different
                                          # variables, e.g e/rho vs p/rho (default=true)
-    EosRhoUnit      = 1.0                # Table unit/sim unit for mass density (default=1.0)
-    EosEgasUnit     = 1.0                # Table unit/sim unit for internal energy density 
+    eos_rho_unit    = 1.0                # Table unit/sim unit for mass density (default=1.0)
+    eos_egas_unit   = 1.0                # Table unit/sim unit for internal energy density 
                                          # (default=1.0)
 
-There are three file types that can be read in: ascii table, raw binary, and hdf5. The `EOS_read_ratios` option allows for the different first independent variables (e/rho, p/rho, h/rho) to have different normalisations compared to each other. If the default/specified range for the first independent variable is `[min, max]` then the range for field `i` is `[ratio[i]*min, ratio[i]*max]`. The primary inclusion for this option is to allow the different fields to cover the same parameter space for a table that is asymptotically ideal.
+There are three file types that can be read in: ascii table, raw binary, and hdf5. The `eos_read_ratios` option allows for the different first independent variables (e/rho, p/rho, h/rho) to have different normalisations compared to each other. If the default/specified range for the first independent variable is `[min, max]` then the range for field `i` is `[ratio[i]*min, ratio[i]*max]`. The primary inclusion for this option is to allow the different fields to cover the same parameter space for a table that is asymptotically ideal. When `eos_read_ratios` is `false` then the ratios are set to 1.
 
 Here is a simple ascii (`ascii`) table which implements an ideal/adiabatic EOS with gamma=1.1:
 
