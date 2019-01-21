@@ -14,7 +14,7 @@ The following flags are available:
 * `reflecting` : reflecting boundary condition
 * `periodic` : periodic boundary condition
 * `polar` : geometric boundary condition at the pole, available only for the x2-direction in 3D spherical-polar and similar coordinates (see below)
-* `polar_wedge` : geometric boundary condition away from the pole, available only for the x2-direction in 2D and 3D (partial wedge only) spherical-polar and similar coordinates (see below)
+* `polar_wedge` : geometric boundary condition away from the pole, available only for the x2-direction in 2D and 3D (partial wedge in `x3` only) spherical-polar and similar coordinates (see below)
 * `user` : user-defined boundary condition
 
 For cylindrical- and spherical-like coordinates one often has the azimuthal angle run from 0 to 2π with periodic boundaries. In addition, spherical-like coordinates often have the polar angle run from 0 to π with polar boundaries. See the next section for restrictions on polar boundary conditions.
@@ -23,11 +23,11 @@ For cylindrical- and spherical-like coordinates one often has the azimuthal angl
 While Athena++ supports having a reflecting wall or even outflow conditions along the polar axes in spherical-like coordinates, it also supports physically connecting the domain across the axes, allowing fluid to flow from one side to the other with no artificial boundary. This is done by specifying either `polar` or `polar_wedge` as the boundary condition for the polar (`x2`) angle. The following restrictions affect these modes:
 * `polar`:
   * The domain must be 3D.
-  * The polar angle `x2` must extend to exactly 0 if connecting across the inner (North) pole, and to exactly π (3.141592653589793) if connecting across the outer (South) pole.
+  * The azimuthal angle `x3` must extend from 0 to 2π (6.283185307179586), and it must have both inner and outer boundaries be periodic.
 * `polar_wedge`:
   * The domain can either be 2D or 3D.
-  * If the domain is 3D, `polar_wedge` should only be used if the polar angle `x2` does NOT extend to 0 (for `ix2_bc`) or π (for `ox2_bc`). Otherwise, use `polar` for either or both domain coordinate limits.
-* The azimuthal angle `x3` must extend from 0 to 2π (6.283185307179586), and it must have both inner and outer boundaries be periodic, if **any** polar boundary is used in a 3D domain.
+  * If the domain is 3D, `polar_wedge` should only be used if and only if the Mesh's azimuthal angle `x3` does NOT extend from exactly 0 to 2π (6.283185307179586). Otherwise, use the `polar` flag for either or both domain coordinate limits boundaries `ix3_bc`, `ox3_bc`.
+* The polar angle `x2` must extend to exactly 0 if connecting across the inner (North) pole, and to exactly π (3.141592653589793) if connecting across the outer (South) pole.
 * There must be an even number of cells in the azimuthal direction.
 * The number of MeshBlocks in the azimuthal direction must be either 1 or an even number.
 * All MeshBlocks surrounding a given pole at the same radius must be at the same level of refinement.
