@@ -14,7 +14,7 @@ The following flags are available:
 * `reflecting` : reflecting boundary condition
 * `periodic` : periodic boundary condition
 * `polar` : geometric boundary condition at the pole, available only for the x2-direction in 3D spherical-polar and similar coordinates (see below)
-* `polar_wedge` : geometric boundary condition away from the pole, available only for the x2-direction in 2D and 3D (partial wedge in `x3` only) spherical-polar and similar coordinates (see below)
+* `polar_wedge` : geometric boundary condition away from the pole, available only for the x2-direction in 2D and 3D (partial wedge in `x2` only) spherical-polar and similar coordinates (see below)
 * `user` : user-defined boundary condition
 
 For cylindrical- and spherical-like coordinates one often has the azimuthal angle run from 0 to 2π with periodic boundaries. In addition, spherical-like coordinates often have the polar angle run from 0 to π with polar boundaries. See the next section for restrictions on polar boundary conditions.
