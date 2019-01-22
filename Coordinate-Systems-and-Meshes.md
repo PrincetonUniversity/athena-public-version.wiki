@@ -5,8 +5,6 @@ Currently the following coordinate systems are available:
 * Spherical-polar coordinates (<var>r</var>, <var>&theta;</var>, <var>&#981;</var>)
 * Various general-relativistic coordinates:
   * Minkowski
-  * Sinusoidal
-  * Tilted
   * Schwarzschild
   * Kerr-Schild
   * User-defined metric
