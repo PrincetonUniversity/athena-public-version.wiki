@@ -27,6 +27,7 @@ While Athena++ supports having a reflecting wall or even outflow conditions alon
 * `polar_wedge`:
   * The domain can either be 2D or 3D.
   * If the domain is 3D, `polar_wedge` should only be used if and only if the Mesh's azimuthal angle `x3` does NOT extend from exactly 0 to 2π (6.283185307179586). Otherwise, use the `polar` flag for either or both domain coordinate limits boundaries `ix3_bc`, `ox3_bc`.
+  * Furthermore, in 3D each MeshBlock should span an azimuthal length of `dx3`= π/n, for some integer `n`. Therefore, uniform [Mesh Spacing](Coordinate-Systems-and-Meshes#mesh-spacing) along `x3` is required. 
 * The polar angle `x2` must extend to exactly 0 if connecting across the inner (North) pole, and to exactly π (3.141592653589793) if connecting across the outer (South) pole.
 * There must be an even number of cells in the azimuthal direction.
 * The number of MeshBlocks in the azimuthal direction must be either 1 or an even number.
