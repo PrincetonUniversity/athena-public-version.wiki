@@ -10,10 +10,15 @@ Currently the following coordinate systems are available:
   * User-defined metric
 
 To select a coordinate system, configure the code with the `--coord [coord]` option.
-
-    > python ./configure.py --prob sphtorus --coord spherical_polar
-
+```
+> python ./configure.py --prob sphtorus --coord spherical_polar
+```
 The names of coordinate systems are corresponding to the file names in `src/coordinates`, and are listed in the help message (use the `-h` option).
+
+#### 2D Polar Coordinates
+Note, if a complete circular mesh in 2D is desired, the appropriate choice for the coordinate system is `--coord=cylindrical`, **not** `spherical_polar`. The `x2` polar angle coordinate is strictly limited to the [0, π] range in both 2D and 3D spherical-polar coordinates. The `x2` azimuthal angle coordinate can take on any value in [0, 2π) for the cylindrical coordinate system in 2D and 3D.
+
+In Athena++, 2D spherical-like coordinates are used to simulate a very thin "orange slice" of the domain.
 
 ### Mesh Spacing
 By default, the cell size is simply set evenly: `dx = L / Nx`. It is sometimes convenient to use logarithmic spacing, i.e. the cell size increases (or decreases) by a constant factor <var>r</var>. This is especially useful in spherical-polar coordinates so that it can maintain the cell aspect ratio. To enable this, set `x1rat, x2rat`, or `x3rat` in the `<mesh>` block in the input file.
