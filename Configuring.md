@@ -8,7 +8,7 @@ The following option flags are available. `--option [...]` means a parameter is 
 * `-h, --help` : show the help message
 * `--prob [problem_generator]` : select a problem generator (from `src/pgen/` matching filename)
 * `--coord [coordinates]` : select a coordinate system (from `src/coordinates/` matching filename)
-* `--eos [eos]` : select an equation-of-state (adiabatic or isothermal)
+* `--eos [eos]` : select an equation-of-state (adiabatic, isothermal, or [general](../General-Equation-of-State))
 * `--flux [riemann_solver]` : select a Riemann solver
 * `--nghost [nghost]` : set `NGHOST` to some nonnegative integer
 * `-b` : enable magnetic field
