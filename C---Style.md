@@ -6,17 +6,28 @@ The majority of the Athena++ source code consists of about 63,000 lines of C++ (
 
 * Indent by 2 space characters, limit maximum line length to 90 characters, and do not use tabs for indenting.
 
+* Use a 1 space indent for `public:`, `private:`, `protected:` class access specifiers in class definitions.
+
+* Wrap long lines (arithmetic expressions, function declarations, function calls, conditionals, etc.) as follows:
+  * If you are breaking the line "in the middle" of the RHS expression of the `=`, function argument/parameter list, etc., then align subsequent lines with the first argument / opening parenthesis. 
+  * Or, break immediately after `=` or opening parenthesis, and start a new line with a +4 space indent (aligning subsequent lines with this +4 space indent).
+  * See Google C++ Style Guide sections on [Function Calls](https://google.github.io/styleguide/cppguide.html#Function_Calls) and [Function Declarations and Definitions](https://google.github.io/styleguide/cppguide.html#Function_Declarations_and_Definitions) for more details and examples. 
+
 * Strongly avoid use of C++ macros to define inline functions.  Avoid use of `#ifdef...#endif` blocks if at all possible.
 
 * Use header (`.hpp`) files to define classes and function prototypes.  Function implementation should be in corresponding source code (`.cpp`) file.  Exceptions may be necessary (e.g. `athena_array.hpp`).
 
 * File names: all lower case, words separated by underscore, e.g. `parameter_input.cpp`
 
-* Type names (classes, structs, typedefs, enums, ...): capitalize each word and avoid use of underscores, e.g. `InputParameters`
+* Type names (classes, structs, typedefs, enums, ...) ([PascalCase](https://en.wikipedia.org/wiki/Camel_case)): capitalize each word and avoid use of underscores, e.g. `InputParameters`
 
-* Use [fixed-/precise-width integer types (since C++11)](http://en.cppreference.com/w/cpp/types/integer) when 16-bit or 64-bit integers are desired. Do not rely upon the [compiler and architecture-dependent](https://google.github.io/styleguide/cppguide.html#Integer_Types) `long` and `long long` types. See [C++ types](http://en.cppreference.com/w/cpp/language/types) for a table summarizing the variable width in bits of these types for several data models (LP32, ILP32, LLP64, LP64).
+* Use [fixed-/precise-width integer types (available since C++11)](http://en.cppreference.com/w/cpp/types/integer) when 16-bit (`std::int16_t`, `std::int16_t`) or 64-bit (`std::uint64_t`, `std::int64_t`) integers are desired. Do not rely upon the [compiler and architecture-dependent](https://google.github.io/styleguide/cppguide.html#Integer_Types) `long` and `long long` types. See [C++ types](http://en.cppreference.com/w/cpp/language/types) for a table summarizing the variable width in bits of these types for several data models (LP32, ILP32, LLP64, LP64).
+  * Use `ll` or `LL` literal suffix for `long long` (shorthand for `long long int`) for signed integer literals that are supposed to be at least 64-bits wide (e.g. for operations involving `std::int64_t` variables). Unlike `long int`, `long long int` is guaranteed to be at least 64 bits in size since the type was specified in the C99 standard. See [Wikipedia: C data types](https://en.wikipedia.org/wiki/C_data_types)
+  * Similarly, use `ull` or `ULL` literal suffix for `unsigned long long int` for unsigned integer literals that must be compatible with `std::uint64_t` variables. 
 
-* [Do not define implicit conversions](https://google.github.io/styleguide/cppguide.html#Implicit_Conversions). Use explicit type conversions, especially from `int64_t` to (possibly) lower-precision `int` types.
+* Only use unsigned integer types to store and manipulate bit patterns and `std::size_t` to store the result of the `sizeof` operator for portability. Do not mixed unsigned integer and signed integer types in arithmetic, since   the [usual arithmetic conversions](https://en.cppreference.com/w/cpp/language/operator_arithmetic) implicit rules may lead to challenging bugs. 
+
+* [Do not define implicit conversions](https://google.github.io/styleguide/cppguide.html#Implicit_Conversions). Use explicit type conversions, especially from `int64_t` to (possibly) lower-precision `int` types. *Note:* only use these unsafe "narrowing" conversions when it is unavoidable, e.g. converting `std::size_t` unsigned integer type to signed `int` for MPI library calls. 
 
 * Function names ([PascalCase](https://en.wikipedia.org/wiki/Camel_case)): treat like type names; use capitals for each word and avoid underscores, e.g. `MyFunction`.
 
@@ -26,8 +37,10 @@ The majority of the Athena++ source code consists of about 63,000 lines of C++ (
 
 * Don't rely on external libraries (not even Boost, Blitz++, or I/O libraries), except when absolutely necessary (e.g. OpenMP, MPI, FFTW, HDF5).
 
-* For each file, include **only** the C++ Standard Library headers that are direct dependencies for the contents of that file. For the C Standard Library subset of the library, include the equivalent C++ Standard Library name, e.g. `#include <cstring>` not the deprecated `#include <string.h>`. In accordance with the ISO C++11 standard, any references to identifiers from these headers should be qualified with the `std::` namespace, even though the library implementation may also place the symbols in the global namespace.
+* For each file, include **only** the C++ Standard Library headers that are direct dependencies for the contents of that file. For the C Standard Library subset of the library, include the equivalent C++ Standard Library name, e.g. `#include <cstring>` not the deprecated `#include <string.h>`. In accordance with the ISO C++11 standard, any references to identifiers from these headers should be qualified with the `std::` namespace, even though the library implementation may also (and usually does) place the symbols in the global namespace.
   * This rule excludes POSIX C extensions to the ISO C library, which are not in the C++ Standard Library: `signal.h, sys/stat.h, unistd.h` 
+
+* Use [`nullptr` (available since C++11)](https://en.cppreference.com/w/cpp/language/nullptr), not `NULL`, to avoid rare issues whereby the latter is implicitly converted to an integral type
 
 * Don't use `if` and `else if` without an `else` clause if it initializes a variable, even if the `else` branch is guaranteed to never execute at the time of writing. Such usages may cause bugs in the future when the guarantee is broken; they are typically caught by the `-Wsometimes-uninitialized` (Clang) or `-Wmaybe-uninitialized` (GCC)  compiler warning flags.
 
