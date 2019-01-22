@@ -42,6 +42,8 @@ The majority of the Athena++ source code consists of about 63,000 lines of C++ (
 
 * Use [`nullptr` (available since C++11)](https://en.cppreference.com/w/cpp/language/nullptr), not `NULL`, to avoid rare issues whereby the latter is implicitly converted to an integral type
 
+* Use [`override`](https://en.cppreference.com/w/cpp/language/override) or [`final`](https://en.cppreference.com/w/cpp/language/final) virtual specifier (both available since C++11) in class member function declarations when overriding a virtual function from a base class.
+
 * Don't use `if` and `else if` without an `else` clause if it initializes a variable, even if the `else` branch is guaranteed to never execute at the time of writing. Such usages may cause bugs in the future when the guarantee is broken; they are typically caught by the `-Wsometimes-uninitialized` (Clang) or `-Wmaybe-uninitialized` (GCC)  compiler warning flags.
 
 *Athena++ API-specific recommendations:*
@@ -129,7 +131,7 @@ In that spirit, the following are some of the Google C++ Style Guide rules that 
 
 For the most up to date C++ style rules for Athena++, refer to the `CPPLINT.cfg` file in the root project directory.
 
-*Last updated 12/13/18*.
+*Last updated 1/22/19*.
 
 ### Checking C++ style
 The [[Continuous Integration (CI)]] setup automatically checks changes to `master` to ensure that the style of C++ files remains consistent. Before executing the [[Regression Testing]] suite to validate the correctness of the solver, the testing pipeline uses [`cpplint.py`](https://en.wikipedia.org/wiki/Cpplint), an open source script developed by Google to identify style errors. The script is distributed [on GitHub](https://github.com/google/styleguide/tree/gh-pages/cpplint), and a copy of this script is stored in the Athena++ repository's `tst/style/` directory for convenience.
