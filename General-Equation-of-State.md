@@ -1,9 +1,5 @@
 ### General Equation of State
 
-To be implemented by PR #197
-
-Under construction
-
 In addition to isothermal and adiabatic equations of state (EOS), Athena++ has the capability of utilizing more general/realistic EOS (MHD is not currently supported). Currently, two general EOS options have been implemented `general/hydrogen` and `general/eos_table`. These options are specified at configuration, e.g.:
 
     > python configure.py --prob shock_tube --eos general/hydrogen
