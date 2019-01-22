@@ -18,9 +18,9 @@ The majority of the Athena++ source code consists of about 63,000 lines of C++ (
 
 * [Do not define implicit conversions](https://google.github.io/styleguide/cppguide.html#Implicit_Conversions). Use explicit type conversions, especially from `int64_t` to (possibly) lower-precision `int` types.
 
-* Function names: treat like type names; use capitals for each word and avoid underscores, e.g. `MyFunction`.
+* Function names ([PascalCase](https://en.wikipedia.org/wiki/Camel_case)): treat like type names; use capitals for each word and avoid underscores, e.g. `MyFunction`.
 
-* Variable names: all lower case, words separated by underscore, e.g. `iso_csound`
+* Variable names ([snake_case](https://en.wikipedia.org/wiki/Snake_case)): all lower case, words separated by underscore, e.g. `iso_csound`.
 
 * Performance and clarity are the top priorities, with performance being the most important. No feature of C++ shall be used that sacrifices performance compared to an implementation in C. If clarity must be sacrificed for performance, the corresponding code segments must be thoroughly commented.
 
