@@ -17,6 +17,8 @@ Data output in Athena++ is controlled by the `<output[n]>` blocks in the input f
 * `data_format` (optional; used only for `.tab` and `.hst`) : format specifier string used for writing data (e.g. `%12.5e`)
 * `id` (optional) : output ID string used in file names (default = `out[n]`)
 * `x[1,2,3]_slice` (optional) : sliced output at specified position
+* `x[1,2,3]_sum` (optional) : summed output along axis (default = 'false')
+
 * `ghost_zones` (optional) : include ghost zones in output (default = `false`)
 * `cartesian_vector` (optional) : add vector variables converted into Cartesian coordinates (default = `false`)
 * `next_time` (optional) : override the time for the end first output interval `dt`
