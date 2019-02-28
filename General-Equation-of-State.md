@@ -7,14 +7,12 @@ In addition to isothermal and adiabatic equations of state (EOS), Athena++ has t
 ### General EOS framework
 
 The file `src/eos/general/general_hydro.cpp` establishes the framework for all general EOS (i.e. all the `general\<...>` EOS options). Each new general EOS must define the following functions:
-* `Real EquationOfState::SimplePres(Real rho, Real egas)` gas pressure as a function of mass density and internal energy density
-* `Real EquationOfState::SimpleEgas(Real rho, Real pres)` internal energy density as a function of mass density and gas pressure
-* `Real EquationOfState::SimpleAsq(Real rho, Real pres)` adiabatic sound speed squared as a function of mass density and gas pressure
+* `Real EquationOfState::PresFromRhoEg(Real rho, Real egas)` gas pressure as a function of mass density and internal energy density
+* `Real EquationOfState::EgasFromRhoP(Real rho, Real pres)` internal energy density as a function of mass density and gas pressure
+* `Real EquationOfState::AsqFromRhoP(Real rho, Real pres)` adiabatic sound speed squared as a function of mass density and gas pressure
 * `Real EquationOfState::RiemannAsq(Real rho, Real hint)` adiabatic sound speed squared as a function of mass density and specific internal enthalpy ((egas + pres)/rho)
-* `void EquationOfState::PrepEOS(ParameterInput *pin)` called in eos constructor (can be empty)
-* `void EquationOfState::CleanEOS()` called in eos destructor (can be empty)
 
-The function `SimplePres` is used to convert conservatives to primitives, and `SimpleEgas` is used to convert primitives to conservative. Problem generators intended to be used with a general EOS must utilized these EOS functions for the corresponding conversions.
+The function `PresFromRhoEg` is used to convert conservatives to primitives, and `EgasFromRhoP` is used to convert primitives to conservative. Problem generators intended to be used with a general EOS must utilized these EOS functions for the corresponding conversions.
 
 ### EOS Table
 
