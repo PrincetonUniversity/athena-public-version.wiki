@@ -21,3 +21,6 @@ Athena++ uses OpenMP for shared-memory parallelization and MPI-2 for distributed
 
 ### For best performance
 On Intel-based systems, we strongly recommend use of the Intel C++ Compiler suite (`icc`, version 15 or later) because it results in a significantly faster executable compared to other compilers. In addition, static linking (`-static`) may improve the performance of highly parallel simulations. Note that `Makefile` must be modified whenever the code is (re)configured, as the configuration script overwrites it.
+
+### Known issues:
+- Versions of the OpenMPI library around and before v3.0.0 may have issues when writing many output files (>200 per simulation). This issue was patched in late 2017/early 2018 and should be fixed in newer issues of OpenMPI. See [open-mpi/ompi Issue #4336](https://github.com/open-mpi/ompi/issues/4336)
