@@ -6,7 +6,7 @@ There are three types of driving controlled by the parameter `turb_flag`:
 * `turb_flag=2`: perturbation is added with an interval set by a user by `dtdrive` (impulsive driving).
 * `turb_flag=3`: perturbation is added continuously with an interval of the simulation time step `dt` (continuous driving). 
 
-For driven turbulence (`turb_flag=2` and `3`), `dedt` denotes the energy injection rate so that the total injected kinetic energy is `dedt`x`dtdrive` for `turb_flag=2` and `dedt`x`dt` for `turb_flag=3`. We adopt the Ornstein-Uhlenbeck process to smoothly change perturbations over the correlation time `tcorr`.
+For driven turbulence (`turb_flag=2` and `3`), `dedt` denotes the energy injection rate so that the total kinetic energy injected at every driving step is `dedt`x`dtdrive` for `turb_flag=2` and `dedt`x`dt` for `turb_flag=3`. We adopt the Ornstein-Uhlenbeck process to smoothly change perturbations over the correlation time `tcorr`.
 
 ### Example
 
