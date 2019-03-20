@@ -24,7 +24,7 @@ Data output in Athena++ is controlled by the `<output[n]>` blocks in the input f
 * `next_time` (optional) : override the time for the end first output interval `dt`
 
 #### Output Variables
-Either a single variable or a set of variables can be specified in the variable field.
+Either a single variable or a set (`cons` vs. `prim` vs. ...) of variables can be specified in the variable field. However, only one of the following (case-sensitive) values can be used in the `variable` field for a single output block:
 * `prim` : primitive variables (density, velocities, pressure, and cell-centered magnetic fields)
 * `cons` : conserved variables (density, momenta, total energy, and cell-centered magnetic fields)
 * `d` : primitive (rest-frame) gas density
@@ -44,7 +44,7 @@ Either a single variable or a set of variables can be specified in the variable 
   * Also included in `prim` and `cons` outputs if self-gravity is enabled
 * `uov` (user_out_var) : user output variables (see below)
 
-Note, these variables names often do not match the `name` field that is assigned to the variable when writing to file. For example, writing an HDF5 file with `cons` variables would include an HDF5 dataset named `dens` containing the lab-frame density; if `variable=prim` the rest-frame density would be written with the name `rho`. Neither dataset name matches the corresponding individual `output[n]/variable` option, `D` and `d`.
+Note, these variables names often do not match the `name` field that is assigned to the variable when writing to file. For example, writing an HDF5 file with `cons` variables would include an HDF5 dataset named `dens` containing the lab-frame density; if `variable=prim` the rest-frame density would be written with the name `rho`. Neither dataset name matches the corresponding individual `output[n]/variable` option, `D` and `d`. Similarly, if `cartesian_vector=true` in a spherical-polar or cylindrical coordinates simulation, the output of the cell-centered magnetic field components will be labeled as `Bcc_xyz1`, `Bcc_xyz2`, `Bcc_xyz3`.
 
 ### Output Formats
 Currently the following output formats are supported.
