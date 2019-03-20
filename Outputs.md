@@ -20,7 +20,7 @@ Data output in Athena++ is controlled by the `<output[n]>` blocks in the input f
 * `x[1,2,3]_sum` (optional) : summed output along axis (default = `false`)
 
 * `ghost_zones` (optional) : include ghost zones in output (default = `false`)
-* `cartesian_vector` (optional) : add vector variables converted into Cartesian coordinates (default = `false`). This feature currently only works for spherical-polar and cylindrical coordinate systems, and it is able to transform the `v`, `m`, and `bcc` vector variables below. Face-centered magnetic fields are treated as scalars, because each component is represented at separate spatial locations (longitudinal cell faces). 
+* `cartesian_vector` (optional) : add vector variables converted into Cartesian coordinates (default = `false`). This feature currently only works for spherical-polar and cylindrical coordinate systems, and it is able to transform the `v`, `m`, and `bcc` vector variables below. Face-centered magnetic field components are treated as separate scalars when written as outputs, because each component is represented at separate spatial locations (longitudinal cell faces). 
 * `next_time` (optional) : override the time for the end first output interval `dt`
 
 #### Output Variables
