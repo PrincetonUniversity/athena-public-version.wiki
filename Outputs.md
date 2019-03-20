@@ -77,7 +77,9 @@ In order to enable this option, the HDF5 library is needed and the code must be 
 HDF5 files are self-describing, rather than adhering to a single, exact layout. One can view the structure using a tool like [[HDFView|https://portal.hdfgroup.org/display/support/Download+HDFView]] provided by the HDF Group. Athena++ has its own particular [[HDF5 format|HDF5-Format]].
 
 #### Restart File
-A restarting file (`.rst`) is used literally for restarting simulations. For example, on many supercomputing systems, the time allowed for one run is limited, and you may want to continue your simulations over multiple runs. This is a parallel format using MPI-IO, so only one file per output timestep is generated but no external library other than MPI is required. Because this file necessarily contains all the information in the simulation, the `variable` field is ignored. When the code is launched with `-t hh:mm:ss` option, a restarting file named `*.final.rst` that contains the data at the end of the simulation is created. Allow some time for the final output as the code makes the final output _after_ the specified time limit is reached.
+A restarting file (`.rst`) is used literally for restarting simulations. For example, on many supercomputing systems, the time allowed for one run is limited, and you may want to continue your simulations over multiple runs. This is a parallel format using MPI-IO, so only one file per output timestep is generated but no external library other than MPI is required. Because this file necessarily contains all the information in the simulation, the `variable` field is ignored. 
+
+When the code is launched with the `-t hh:mm:ss` option and a `rst` formatted output specified, a restarting file named `*.final.rst` that contains the data at the end of the simulation is automatically created if/when the solver reaches this time limit. Allow some time for the final output as the code makes the final output _after_ the specified time limit is reached. This option can be useful in conjunction with a time limit imposed by job schedulers on shared clusters. E.g. if Athena++ is started with a Slurm time limit of `sbatch --t=6:00:00 ...`, it may be valuable to set a separate safety time limit of `./athena -t 5:50:00`. If the solver is at risk of being killed by the job scheduler that does not provide any "grace time" beyond the given allocation, this ensures that a final restart file is generated and no progress is lost. However, for some very large simulations 10 minutes may be insufficient to write the final restart file.
 
 To restart a simulation, simply specify a restarting file using the `-r` option instead of `-i`
 ```
@@ -195,7 +197,6 @@ The first parameter of `EnrollUserHistoryOutput` is the index of the user-define
 A user-defined history output function receives the index of the output in the second parameter (e.g., `iout = 0` means it is the first user-defined output, and `iout = 1` means it is the second). Users can reuse the same output function using this parameter to control its behavior. For example, one can calculate the enclosed masses within different radii using the same function (e.g., r < 1 for `iout = 0`, r < 2 for `iout = 1`, ...).
 
 ### Adding a New Output at Restart
-
 When restarting a simulation from a restart file, one can also update the run-time options by specifying an input file:
 ```
     > athena -r example.00010.rst -i athinput.new
