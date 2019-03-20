@@ -20,7 +20,7 @@ Data output in Athena++ is controlled by the `<output[n]>` blocks in the input f
 * `x[1,2,3]_sum` (optional) : summed output along axis (default = `false`)
 
 * `ghost_zones` (optional) : include ghost zones in output (default = `false`)
-* `cartesian_vector` (optional) : add vector variables converted into Cartesian coordinates (default = `false`)
+* `cartesian_vector` (optional) : add vector variables converted into Cartesian coordinates (default = `false`). Currently only works for spherical-polar and cylindrical coordinate systems. 
 * `next_time` (optional) : override the time for the end first output interval `dt`
 
 #### Output Variables
