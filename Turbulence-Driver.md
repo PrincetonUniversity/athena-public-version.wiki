@@ -13,6 +13,10 @@ For driven turbulence (`turb_flag=2` and `3`), `dedt` denotes the energy injecti
     > ./configure.py --prob=turb -fft
     > ./athena -i ../inputs/hydro/athinput.turb problem/turb_flag=[1,2,3]
 
-The time evolution of kinetic energy for each test case should look like 
+The time evolution of kinetic energy for different `turb_flag` (`f_shear=0.5`, `dtdrive=0.1`, `tcorr=0.5`):
 
-![turb](images/turb.png)
+![turb](images/turb1.png)
+
+The time evolution of kinetic energy for different `tcorr` (`turb_flag=3`, `f_shear=0.5`):
+
+![turb](images/turb2.png)
