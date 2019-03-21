@@ -47,7 +47,7 @@ void MyBoundary_ix1(MeshBlock *pmb, Coordinates *pco,
 ```
 The custom function can then be enrolled by calling:
 ```c++
-EnrollUserBoundaryFunction(INNER_X1, MyBoundary_ix1);
+EnrollUserBoundaryFunction(BoundaryFace::inner_x1, MyBoundary_ix1);
 ```
 In Athena++, the boundary conditions are applied to both the cell-centered primitive variables and the face-centered magnetic fields. The conservative variables and cell-centered magnetic fields are automatically calculated from those updated quantities.
 
