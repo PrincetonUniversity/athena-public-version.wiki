@@ -41,9 +41,9 @@ White space after the parameter name, after the `=`, and before the `#` characte
   * `integrator` (optional) : time-integration scheme. Choices:
     * `vl2` (*default*) : second-order accurate van Leer predictor-corrector scheme
     * `rk2` : second-order accurate Runge-Kutta/Heun's method
-    * `rk3` : 
-    * `rk4` :
-    * `ssprk5_4` :
+    * `rk3` : third-order accurate Strong Stability Preserving (SSP) variant
+    * `rk4` : fourth-order accurate, four-stage, 2 storage register method `RK4()4[2S]` from Table 2 of Ketcheson (2010)
+    * `ssprk5_4` : fourth-order accurate, five-stage, 3 storage register, Strong Stability Preserving SSPRK(5,4) method
   * `xorder` (optional) : method for spatial reconstruction. Choices:
     * `2` (*default*) : Piecewise Linear Method (PLM) applied to primitive variables
     * `2c` : PLM applied to characteristic variables
