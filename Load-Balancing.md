@@ -41,3 +41,4 @@ When a new task is added, it should be registered to the load balancer if the co
       task_list_[ntasks].lb_time = true;
       break;
 ```
+Tasks involving MPI receiving should not be counted, as its time depends on the condition of the network and other nodes.
