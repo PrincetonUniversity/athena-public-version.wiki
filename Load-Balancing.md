@@ -7,7 +7,7 @@ Two control parameters for load balancing can be set in the input file.
 ```
     <loadbalancing>
     interval   = 10        # interval between load balancing (default = 10)
-    tolerance  = 0.5       # acceptable load inbalance (default = 0.5 = 50%)
+    tolerance  = 0.5       # acceptable load imbalance (default = 0.5 = 50%)
 ```
 The interval parameter sets how frequently the load balancing is performed. Since the load balancing itself is somewhat costly as it involves global communication, we recommend to perform it only occasionally. Note that when AMR is in use and one or more MeshBlocks are refined/derefined, it always perform load balancing regardless of the interval parameter.
 
@@ -19,13 +19,13 @@ The other option is automatic load balancing based on timing. With this feature 
     <loadbalancing>
     automatic  = true      # enable automatic load balancing (default = false)
     interval   = 10        # interval between load balancing (default = 10)
-    tolerance  = 0.5       # acceptable load inbalance (default = 0.5 = 50%)
+    tolerance  = 0.5       # acceptable load imbalance (default = 0.5 = 50%)
 ```
 The other parameters remain the same as in the manual load balancing.
 
 ## Notes on load balancing
 First of all, **the use of these load balancing features is recommended only when there is physics causing substantially uneven load**. The default load balancing is optimal when the cost is proportional to the number of MeshBlocks.
 
-The load balancing works well only when there are sufficiently many MeshBlocks per node to allow flexible load redistribution. If there is one or two MeshBlocks per node, it is likely that the new load distribution does not improve the performance significantly, or it is even possible that no better solution can be found. Roughly speaking, the number of MeshBlocks per node needed for good load balancing should be as large as the maximum ratio between the maximum and minimum cost MeshBlock. These features should be used only when the load inbalance is not negligible because smaller MeshBlocks can cause poor performance and you may achieve a better performance by ignoring minor load inbalance.
+The load balancing works well only when there are sufficiently many MeshBlocks per node to allow flexible load redistribution. If there is one or two MeshBlocks per node, it is likely that the new load distribution does not improve the performance significantly, or it is even possible that no better solution can be found. Roughly speaking, the number of MeshBlocks per node needed for good load balancing should be as large as the maximum ratio between the maximum and minimum cost MeshBlock. These features should be used only when the load imbalance is not negligible because smaller MeshBlocks can cause poor performance and you may achieve a better performance by ignoring minor load imbalance.
 
 Also, it is not always possible to improve the performance because the code redistribute MeshBlocks only along the Z-ordering. If the high cost MeshBlocks are badly localized on the Z-ordering, it is possible that the code cannot adjust the load sufficiently. This is the limitation of the current implementation.
