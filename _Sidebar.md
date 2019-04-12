@@ -24,6 +24,7 @@
 * [[Using MPI and OpenMP]]
 * [[Static Mesh Refinement]]
 * [[Adaptive Mesh Refinement]]
+* [[Load Balancing]]
 * [[Special Relativity]]
 * [[General Relativity]]
   * [[Arbitrary Coordinates]]
