@@ -2,6 +2,14 @@ By default, Athena++ assumes that each MeshBlock has the same cost and tries to 
 
 ## Manual load balancing
 If the cost of each MeshBlock is predictable and stable, one can use MeshBlock::SetCostForLoadBalancing in MeshBlock::UserWorkInLoop to assign the cost manually. Athena++ try to redistribute MeshBlocks so that the total cost per node becomes as even as possible. This function must be called from all the MeshBlocks.
+```
+void MeshBlock::UserWorkInLoop() {
+  Real mycost;
+  // calculate the cost for this MeshBlock here
+  SetCostForLoadBalancing(mycost);
+  return;
+}
+```
 
 Two control parameters for load balancing can be set in the input file. 
 ```
