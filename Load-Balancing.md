@@ -1,8 +1,8 @@
 By default, Athena++ assumes that each MeshBlock has the same cost and tries to distribute MeshBlocks as evenly as possible. However, some additional physics may cause uneven computational cost. Athena++ provides two ways to adjust the load balance. Note that these features may cause lower performance if they are not used correctly and there are some limitations, so please read the following description carefully.
 
 ## Manual load balancing
-If the cost of each MeshBlock is predictable and stable, one can use MeshBlock::SetCostForLoadBalancing in MeshBlock::UserWorkInLoop to assign the cost manually. Athena++ try to redistribute MeshBlocks so that the total cost per node becomes as even as possible. This function must be called from all the MeshBlocks.
-```
+If the cost of each MeshBlock is predictable and stable, one can use `MeshBlock::SetCostForLoadBalancing` in `MeshBlock::UserWorkInLoop` to assign the cost manually. Athena++ tries to redistribute MeshBlocks so that the total cost per node becomes as even as possible. This function must be called from all the MeshBlocks.
+```c++
 void MeshBlock::UserWorkInLoop() {
   Real mycost;
   // calculate the cost for this MeshBlock here
@@ -40,8 +40,8 @@ Also, it is not always possible to improve the performance because the code can 
 
 
 ## Adding a new task to load balancing
-When a new task is added, it should be registered to the load balancer if the cost of that task should be counted. This is controlled by lb_flag boolean variable in the Task structure. If this flag is true the code measures the time spent by this task, and it is ignored if the flag is false. It should be set in the AddTask function in the TaskList as follows:
-```
+When a new task is added, it should be registered to the load balancer if the cost of that task should be counted. This is controlled by `lb_flag` boolean variable in the Task structure. If this flag is true the code measures the time spent by this task, and it is ignored if the flag is false. It should be set in the `AddTask` member function of the `TaskList` class as follows:
+```c++
     case (MY_PHYSICS):
       task_list_[ntasks].TaskFunc=
           static_cast<TaskStatus (TaskList::*)(MeshBlock*,int)>
