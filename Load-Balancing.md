@@ -1,4 +1,6 @@
-By default, Athena++ assumes that each MeshBlock has the same cost and tries to distribute MeshBlocks as evenly as possible. However, some additional physics may cause uneven computational cost. Athena++ provides two ways to adjust the load balance. Note that these features may cause lower performance if they are not used correctly and there are some limitations, so please read the following description carefully.
+By default, Athena++ assumes that every MeshBlock incurs roughly the same computational cost; therefore, the executable tries to distribute MeshBlocks as evenly as possible. However, certain solver configurations involve additional physics that may cause uneven computational cost. Athena++ provides two ways to adjust the load balance. 
+
+*Note: these features may cause lower performance if they are not used correctly and there are some limitations, so please read the following description carefully.*
 
 ## Manual load balancing
 If the cost of each MeshBlock is predictable and stable, one can use `MeshBlock::SetCostForLoadBalancing` in `MeshBlock::UserWorkInLoop` to assign the cost manually. Athena++ tries to redistribute MeshBlocks so that the total cost per node becomes as even as possible. This function must be called from all the MeshBlocks.
@@ -11,13 +13,13 @@ void MeshBlock::UserWorkInLoop() {
 }
 ```
 
-Two control parameters for load balancing can be set in the input file. 
+Two control parameters for load balancing can be set in the input file:
 ```
     <loadbalancing>
     interval   = 10        # interval between load balancing (default = 10)
     tolerance  = 0.5       # acceptable load imbalance (default = 0.5 = 50%)
 ```
-The interval parameter sets how frequently the load balancing is performed. Since the load balancing itself is somewhat costly as it involves global communication, we recommend to perform it only occasionally. Note that when AMR is in use and one or more MeshBlocks are refined/derefined, it always performs load balancing regardless of the interval parameter.
+The interval parameter sets how frequently (in number of cycles) the load balancing is performed. Since the load balancing itself is somewhat costly as it involves global communication, we recommend performing it only occasionally. Note that when AMR is in use and one or more MeshBlocks are refined/derefined within a cycle, load balancing is immediately performed regardless of the interval parameter.
 
 The tolerance parameter specifies the maximum permissible load imbalance. When the total cost in a node exceeds the average cost by this factor, it triggers the load balancing process. Because of the limited flexibility of the load balancing (see the notes below), this value should not be set too low. Also, for AMR, this parameter is ignored and set automatically because the adjustability changes according to the number of MeshBlocks (this implementation may subject to change).
 
@@ -40,7 +42,7 @@ Also, it is not always possible to improve the performance because the code can 
 
 
 ## Adding a new task to load balancing
-When a new task is added, it should be registered to the load balancer if the cost of that task should be counted. This is controlled by `lb_flag` boolean variable in the Task structure. If this flag is true the code measures the time spent by this task, and it is ignored if the flag is false. It should be set in the `AddTask` member function of the `TaskList` class as follows:
+When a new task is added, it should be registered to the load balancer if the cost of that task should be counted. This is controlled by `lb_flag` Boolean variable in the Task structure. If this flag is `true`, the code measures the time spent by this task, and it is ignored if the flag is `false`. It should be set in the `AddTask` member function of the `TaskList` class as follows:
 ```c++
     case (MY_PHYSICS):
       task_list_[ntasks].TaskFunc=
@@ -49,4 +51,4 @@ When a new task is added, it should be registered to the load balancer if the co
       task_list_[ntasks].lb_time = true;
       break;
 ```
-Tasks involving MPI receiving should not be counted, as its time depends on the condition of the network and other nodes.
+Tasks involving MPI receiving should not be counted, as its time depends on the condition of the network and the behavior of other nodes.
