@@ -13,7 +13,7 @@ void MeshBlock::UserWorkInLoop() {
 }
 ```
 
-And the following parameters are required in the input file to enable this feature.
+And the manual load balancing method must be specified in the input file as follows:
 ```
     <loadbalancing>
     balancer   = manual    # load balancing method (default = "default")
