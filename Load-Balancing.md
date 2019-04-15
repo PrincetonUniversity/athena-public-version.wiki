@@ -1,4 +1,4 @@
-By default, Athena++ assumes that every MeshBlock incurs roughly the same computational cost; therefore, the executable tries to distribute MeshBlocks as evenly as possible. However, certain solver configurations involve additional physics that may cause uneven computational cost. Athena++ provides two ways to adjust the load balance. 
+By default, Athena++ assumes that every MeshBlock incurs roughly the same computational cost; therefore, the executable tries to distribute MeshBlocks as evenly as possible at the beginning of a simulation and when adaptive mesh refinement generates/destroys MeshBlocks. However, certain solver configurations involve additional physics that may cause uneven computational cost. Athena++ provides two ways to adjust the load balance other than the default one. 
 
 *Note: these features may cause lower performance if they are not used correctly and there are some limitations, so please read the following description carefully.*
 
@@ -13,9 +13,10 @@ void MeshBlock::UserWorkInLoop() {
 }
 ```
 
-Two control parameters for load balancing can be set in the input file:
+And the following parameters are required in the input file to enable this feature.
 ```
     <loadbalancing>
+    balancer   = manual    # load balancing method (default = "default")
     interval   = 10        # interval between load balancing (default = 10)
     tolerance  = 0.5       # acceptable load imbalance (default = 0.5 = 50%)
 ```
@@ -27,7 +28,7 @@ The tolerance parameter specifies the maximum permissible load imbalance. When t
 The other option is automatic load balancing based on timing. With this feature enabled, the code measures the computation time for each MeshBlock and redistribute the load accordingly. To enable this feature, set the automatic flag to true in the input file.
 ```
     <loadbalancing>
-    automatic  = true      # enable automatic load balancing (default = false)
+    balancer   = automatic # load balancing method (default = "default")
     interval   = 10        # interval between load balancing (default = 10)
     tolerance  = 0.5       # acceptable load imbalance (default = 0.5 = 50%)
 ```
@@ -36,12 +37,12 @@ The other parameters remain the same as in the manual load balancing.
 ## Notes on load balancing
 First of all, **the use of these load balancing features is recommended only when there is physics causing substantially uneven load**. The default load balancing is optimal when the cost is proportional to the number of MeshBlocks.
 
-The load balancing works well only when there are sufficiently many MeshBlocks per node to allow flexible load redistribution. If there is one or two MeshBlocks per node, it is likely that the new load distribution does not improve the performance significantly, or it is even possible that no better solution can be found. Roughly speaking, the number of MeshBlocks per node needed for good load balancing should be as large as the maximum ratio between the maximum and minimum cost MeshBlock. These features should be used only when the load imbalance is not negligible because smaller MeshBlocks can cause poor performance and you may achieve a better performance by ignoring minor load imbalance.
+The load balancing works well only when there are sufficiently many MeshBlocks per node to allow flexible load redistribution. If there is one or two MeshBlocks per node, it is likely that the new load distribution does not improve the performance significantly, or it is even possible that no better solution can be found. Roughly speaking, the number of MeshBlocks per node needed for good load balancing should be as large as the cost ratio between the highest and lowest cost MeshBlocks. These features should be used only when the load imbalance is not negligible because smaller MeshBlocks can cause poor performance and you may achieve a better performance by ignoring minor load imbalance.
 
 Also, it is not always possible to improve the performance because the code can redistribute MeshBlocks only along the Z-ordering. If the high cost MeshBlocks are badly localized on the Z-ordering, it is possible that the code cannot adjust the load sufficiently. This is the limitation of the current implementation.
 
 
-## Adding a new task to load balancing
+## Adding a new task to automatic load balancing
 When a new task is added, it should be registered to the load balancer if the cost of that task should be counted. This is controlled by `lb_flag` Boolean variable in the Task structure. If this flag is `true`, the code measures the time spent by this task, and it is ignored if the flag is `false`. It should be set in the `AddTask` member function of the `TaskList` class as follows:
 ```c++
     case (MY_PHYSICS):
