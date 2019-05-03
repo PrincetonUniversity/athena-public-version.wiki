@@ -28,6 +28,7 @@
 * [[Special Relativity]]
 * [[General Relativity]]
   * [[Arbitrary Coordinates]]
+* [[Passive Scalars]]
 * [[Shearing Box]]
 * [[Diffusion Processes]]
 * [[General Equation of State]]
