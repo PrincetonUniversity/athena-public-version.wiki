@@ -10,7 +10,7 @@ Like [[Static Mesh Refinement]], no configuration option is needed to enable AMR
 This means the finer levels are created up to 4 levels (= the root level + 3 finer levels).
 The `deref_count` parameter means that at least 5 timesteps are required to be flagged for derefinement before a MeshBlock is actually derefined. This suppresses destruction of newly-refined MeshBlocks immediately after refinement.
 
-### The AMR Condition, `RefinementCondition
+### The AMR Condition, `RefinementCondition`
 AMR requires a function to check whether a MeshBlock should be refined or derefined. This function must be defined and enrolled in the [[Problem Generator|Problem Generators]]. For example, in `src/pgen/dmr.cpp` (2D Double Mach Reflection):
 ```c++
 int RefinementCondition(MeshBlock *pmb)
