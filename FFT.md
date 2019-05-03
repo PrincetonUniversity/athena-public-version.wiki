@@ -11,7 +11,9 @@ To use FFT, configure the code with the `-fft` flag, and specify the exact `--ff
 ```
 
 ### FFT Driver and Block
-The Athena FFT wrapper uses Athena's `Mesh` and `MeshBlock` information. `FFTDriver` class is initialized with `Mesh`. `FFTBlock` corresponds to `MeshBlock` conceptually, but for the parallel FFT **each processor can have only one `FFTBlock`** with an extent corresponding to the entire `MeshBlocks` in the processor. Note also that the shape of `FFTBlock` should be a cuboid (or **the number of `MeshBlocks` per processor should be a power of 2** for the Z-ordering). `LoadSource()/RetrieveResult()` member functions can automatically populate an input/output array to/from `FFTBlock` with `LogicalLocation` and `RegionSize` information of `MeshBlock` (see below).
+The Athena FFT wrapper uses Athena's `Mesh` and `MeshBlock` information. In particular, the `FFTDriver` class is initialized with a pointer to the `Mesh` object. Conceptually, an `FFTBlock` is similar to a `MeshBlock`, but for the parallel FFT solver **each MPI rank can have only one `FFTBlock`** that spans every `MeshBlock` owned by the MPI rank. Also, the shape of this `FFTBlock` should be a cuboid (or **the number of `MeshBlocks` per processor should be a power of 2** for the Z-ordering). During the `FFTDriver` object construction, the code automatically checks that each MPI rank possess a single cuboid `FFTBlock`.
+
+`LoadSource()/RetrieveResult()` member functions can automatically populate an input/output array to/from `FFTBlock` with `LogicalLocation` and `RegionSize` information of `MeshBlock` (see below).
 
 ### Example Calling Sequence (MeshBlock/processor=1)
 ```c++
