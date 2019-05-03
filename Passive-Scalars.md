@@ -6,6 +6,7 @@ A passive scalar is a quantity that is transported by the fluid but does not alt
 where 
 
 ![scalar diffusion flux](images/passive_scalar_diffusive_flux_eq.png)
+
 is the diffusive flux density of the <var>i</var>-th species, controlled by the passive scalar diffusion coefficient <var>&nu;</var><sub>ps</sub> (which must be equal for all species at this time). 
 
 Similar to the hydrodynamic variables, our approach to solving this governing equation requires maintaining a dual representation of the cell-centered passive scalar fields. These representations are stored in 4D `AthenaArray` memory registers within the `PassiveScalars` object member of each `MeshBlock`.
