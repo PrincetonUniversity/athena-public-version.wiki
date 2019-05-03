@@ -1,7 +1,11 @@
 A passive scalar is a quantity that is transported by the fluid but does not alter the fluid's behavior such as a tracer dye. Athena++ is capable of solving the following equation (in conservation form) for the evolution of any number of passive scalar **species**:
+
 ![scalar conservation](images/passive_scalar_conservation_eq.png)
+
 where 
+
 ![scalar diffusion flux](images/passive_scalar_diffusive_flux_eq.png)
+
 Similar to the hydrodynamic variables, solving this governing equation requires maintaining a dual representation of the passive scalar fields.
 - Conservative variables:
 - Primitive variables:
