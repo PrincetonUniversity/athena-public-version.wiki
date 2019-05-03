@@ -11,6 +11,7 @@ The following option flags are available. `--option [...]` means a parameter is 
 * `--eos [eos]` : select an equation-of-state (adiabatic, isothermal, or [general](General-Equation-of-State))
 * `--flux [riemann_solver]` : select a Riemann solver
 * `--nghost [nghost]` : set `NGHOST` to some nonnegative integer
+* `--nscalars [nscalars]` : set `NSCALARS` to some nonnegative integer for number of [[Passive Scalars]] species
 * `-b` : enable magnetic field
 * `-s` : enable special relativity
 * `-g` : enable general relativity
@@ -60,9 +61,8 @@ An MHD torus problem (similar to Stone & Pringle 2001) in spherical-polar coordi
 #### Recommended options
 While Athena++ supports many different algorithms, some are better than others.  For hydrodynamics without magnetic fields, we recommend the HLLC (`hllc`) or Roe's (`roe`) approximate Riemann solvers, because they are more accurate. For MHD, either the HLLD (`hlld`) or Roe's solver are recommended.  The HLLD solver is almost as accurate as Roe's, but it is somewhat faster and more robust in most situations.
 
-#### Major changes from Athena4.2
+#### Major changes from Athena 4.2
 * \+ OpenMP parallelization
 * \+ Flexible coordinate systems
 * \+ HDF5 and Parallel IO
 * \- Corner-Transport-Upwind (CTU) integrator (incompatible with relativity)
-* \- Higher-order spatial reconstruction; will be implemented soon
