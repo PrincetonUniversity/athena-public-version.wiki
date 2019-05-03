@@ -42,9 +42,9 @@ Either a single variable or a set (`cons` vs. `prim` vs. ...) of variables can b
   * `b1`, `b2`, `b3` : (face-centered) magnetic field components
 * `phi` : gravitational potential (see [[Self-Gravity with FFT]])
   * Also automatically included in `prim` and `cons` outputs if self-gravity is enabled
-* `rN` : dimensionless passive scalar concentration (in [0, 1]) of the `N`th species (see [[Passive Scalars]])
+* `rN` (integer `0<=N<NSCALARS`) : dimensionless passive scalar concentration (in [0, 1]) of the `N`th species (see [[Passive Scalars]])
   * Also automatically included in `prim` outputs if `NSCALARS > 0` 
-* `sN` : passive scalar density of the `N`th species
+* `sN` (integer `0<=N<NSCALARS`) : passive scalar density of the `N`th species
   * Also automatically included in `cons` outputs if `NSCALARS > 0` 
 * `uov` (user_out_var) : user output variables (see below)
 
