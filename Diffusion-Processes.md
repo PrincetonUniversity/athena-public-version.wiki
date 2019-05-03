@@ -20,7 +20,7 @@ The additional microphysics are enrolled automatically through the following opt
     kappa_aniso = 0.0        # anisotropic thermal conduction coefficient
     eta_ohm     = 0.01       # Ohmic resistivity coefficient
     eta_ad      = 0.0        # Ambipolar diffusion coefficient
-    nu_scalar_iso  = 0.01    # isotropic scalar diffusion coefficient
+    nu_scalar_iso  = 0.01    # isotropic passive scalar diffusion coefficient
 ```
 
 Positive coefficients invoke the calculation of the corresponding physical processes. Note, the anisotropic viscosity and thermal conduction are **not** currently implemented in Athena++. However, users may define such processes in the [[Problem Generators]] and enroll functions via the `Mesh::EnrollViscosityCoefficient()`, `Mesh::EnrollConductionCoefficient()`, `Mesh::EnrollFieldDiffusivity()` methods. 
