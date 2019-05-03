@@ -79,6 +79,7 @@ White space after the parameter name, after the `=`, and before the `#` characte
 * `<hydro>` (**mandatory**) : parameters of hydrodynamics
   * `iso_sound_speed` (**mandatory** for isothermal EOS) : sounds speed in the isothermal EOS
   * `gamma` (**mandatory** for adiabatic EOS) : adiabatic index
+  * `active` (optional) : `true`= dynamically evolve the fluid, `background`= the fluid is defined but the hydrodynamic variables are constant in time, `false` (under construction) = no hydrodynamic variables are defined across the domain (default = `true`)
   * `dfloor, pfloor` (optional) : density and pressure floors
   * `gamma_max` (optional) : maximum Lorentz factor in SR and GR (default = 1000)
   * `rho_min, rho_pow, u_min, u_pow` (optional) : additional controls for density and internal energy floors used in GR
