@@ -1,17 +1,22 @@
-A passive scalar is a quantity that is transported by the fluid but does not alter the fluid's behavior such as a tracer dye. Athena++ is capable of solving the following equation (in conservation form) for the evolution of any number of passive scalar **species**:
+### Formulation 
+A passive scalar is a quantity that is transported by the fluid but does not alter the fluid's behavior such as a tracer dye. Athena++ is capable of solving the following equation (in conservation form) for the evolution of any number of passive scalar **species** <var>i</var>:
 
 ![scalar conservation](images/passive_scalar_conservation_eq.png)
 
 where 
 
 ![scalar diffusion flux](images/passive_scalar_diffusive_flux_eq.png)
+is the diffusive flux density of the <var>i</var>-th species, controlled by the passive scalar diffusion coefficient <var>&nu;</var><sub>ps</sub> (which must be equal for all species at this time). 
 
-Similar to the hydrodynamic variables, solving this governing equation requires maintaining a dual representation of the passive scalar fields.
-- Conservative variables:
-- Primitive variables:
+Similar to the hydrodynamic variables, our approach to solving this governing equation requires maintaining a dual representation of the cell-centered passive scalar fields. These representations are stored in 4D `AthenaArray` memory registers within the `PassiveScalars` object member of each `MeshBlock`.
+- **Conservative variables:** the densities of each species = <var>&rho;</var> <var>C</var><sub>i</sub>. Stored in `PassiveScalars::s`.
+- **Primitive variables**: the density-normalized, dimensionless fractions (also known as "concentrations") of each species = <var>C</var><sub>i</sub> in [0, 1]. Stored in `PassiveScalars::r`.
 
-Variable floors are applied to these quantities during interface reconstruction and equation of state conversions to ensure that 1) the primitive `r` remains in [0, 1] and 2) the conservative `s` is consistent with `r` and the fluid density.
+Variable floors are applied to these quantities during interface reconstruction and equation of state conversions to ensure that 1) the primitive `r` remains in [0, 1] and 2) the conservative `s` is consistent with `r` and the fluid density. 
 
+**Note**: many applications (multimaterials, chemistry networks, etc.) may require that the sum of all concentrations <var>C</var><sub>i</sub> = 1 exactly everywhere in the domain for the lifetime of the simulation. Athena++ currently does **not** perform a renormalization step to ensure this constraint.
+
+### Configuration and Problem Setup
 To configure the code to evolve one or more species of passive scalars, run the `configure.py` script with `--nscalars=N`. This will set the internal preprocessor macro `NSCALARS` to `N`. See the [[Configuring]] page for more details. 
 
 As mentioned within the [[Problem Generators]] page, if `NSCALARS > 0`, the required implementation of `void MeshBlock::ProblemGenerator(ParameterInput *pin)` must initialize the conservative formulation `AthenaArray<Real> PassiveScalar::s` of each type of passive scalar on every `MeshBlock`. The following code is an example created by modifying the function in `src/pgen/slotted_cylinder.cpp`:
