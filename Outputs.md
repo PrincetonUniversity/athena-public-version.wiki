@@ -41,7 +41,11 @@ Either a single variable or a set (`cons` vs. `prim` vs. ...) of variables can b
 * `b` : (face-centered) magnetic field vector
   * `b1`, `b2`, `b3` : (face-centered) magnetic field components
 * `phi` : gravitational potential (see [[Self-Gravity with FFT]])
-  * Also included in `prim` and `cons` outputs if self-gravity is enabled
+  * Also automatically included in `prim` and `cons` outputs if self-gravity is enabled
+* `rN` : dimensionless passive scalar concentration (in [0, 1]) of the `N`th species (see [[Passive Scalars]])
+  * Also automatically included in `prim` outputs if `NSCALARS > 0` 
+* `sN` : passive scalar density of the `N`th species
+  * Also automatically included in `cons` outputs if `NSCALARS > 0` 
 * `uov` (user_out_var) : user output variables (see below)
 
 Note, these variables names often do not match the `name` field that is assigned to the variable when writing to file. For example, writing an HDF5 file with `cons` variables would include an HDF5 dataset named `dens` containing the lab-frame density; if `variable=prim` the rest-frame density would be written with the name `rho`. Neither dataset name matches the corresponding individual `output[n]/variable` option, `D` and `d`. Similarly, if `cartesian_vector=true` in a spherical-polar or cylindrical coordinates simulation, the output of the cell-centered magnetic field components will be labeled as `Bcc_xyz1`, `Bcc_xyz2`, `Bcc_xyz3`.
