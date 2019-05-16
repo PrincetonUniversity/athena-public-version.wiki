@@ -16,6 +16,7 @@ It is probably necessary to read the Programmer Guide in order to understand the
 
 The following interfaces (and any other functions needed) can be defined in a problem generator file:
 * `void Mesh::InitUserMeshData(ParameterInput *pin)`
+* `void Mesh::UserWorkInLoop(void)`
 * `void Mesh::UserWorkAfterLoop(void)`
 * `void MeshBlock::InitUserMeshBlockData(ParameterInput *pin)`
 * `void MeshBlock::ProblemGenerator(ParameterInput *pin)`
@@ -34,6 +35,10 @@ This function is called at the beginning of a simulation (for both the initial  
 * User-defined general relativity coordinates (see [[Arbitrary Coordinates]])
 
 Also, the user-defined data field in the Mesh class can be declared and allocated in this function. This feature enables users to store data that are automatically saved and loaded when the code is restarted. See below for details.
+
+#### `Mesh::UserWorkInLoop`
+This function is called at the end of every cycle (i.e. after the whole task list). This function can be used for analysis over MeshBlocks. As this function is called after `MeshBlock::UserWorkInLoop`, this function can be used to collect the results from MeshBlocks. Also, since this is called only once per node, MPI all-to-all communications can be used here.
+
 
 #### `Mesh::UserWorkAfterLoop`
 This function is called at the end of the simulation for cleaning up the resources allocated in `MeshBlock::InitUserMeshData`.
