@@ -21,13 +21,15 @@ Note, if a complete circular mesh in 2D is desired, the appropriate choice for t
 In Athena++, 2D spherical-like coordinates are used to simulate a very thin "orange slice" of the domain.
 
 ### Mesh Spacing
-By default, the cell size is simply set evenly: `dx = L / Nx`. It is sometimes convenient to use logarithmic spacing, i.e. the cell size increases (or decreases) by a constant factor <var>r</var>. This is especially useful in spherical-polar coordinates so that it can maintain the cell aspect ratio. To enable this, set `x1rat, x2rat`, or `x3rat` in the `<mesh>` block in the input file.
+By default, the cell size is simply set evenly: `dx = L / Nx`. It is sometimes convenient to use geometric spacing, i.e. the cell size increases (or decreases) by a constant factor <var>r</var>. This is especially useful in spherical-polar coordinates so that it can maintain the cell aspect ratio. To enable this, set `x1rat, x2rat`, or `x3rat` in the `<mesh>` block in the input file.
 ```
     <mesh>
     ...
     x1rat = 1.01
 ```
 While Athena++ uses formulae consistent with nonuniform mesh spacing, too large a mesh ratio should not be used; a non-fatal warning is raised if the value is not between 0.9 and 1.1 everywhere. The reconstruction algorithm reduces to first-order if the grid spacing changes too much from cell-to-cell, and moreover, the nonuniform truncation error can produce anomalous reflections of waves.
+
+Note, the geometric spacing is equivalent to logarithmic spacing (uniform `dx'` in logspace given by the coordinate transformation <var>x'</var> = <span>log<sub>b</sub></span>(<var>x<sub>1</sub></var>) for some <span><var>b>0 </var>, <var>b</var> &ne; 1</span>) only for a particular choice of (`x1rat`, `x1min`, and `x1max`).
 
 Note that this ratio should be adjusted when resolution is manually changed. For example, when the number of cells in the direction is doubled, the ratio should be adjusted to square root of the original one to maintain consistency. This adjustment is done automatically whenever mesh refinement is invoked.
 
