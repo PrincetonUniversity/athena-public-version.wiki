@@ -177,17 +177,11 @@ Real DivergenceB(MeshBlock *pmb, int iout)
     }
   }
 
-  face1.DeleteAthenaArray();
-  face2p.DeleteAthenaArray();
-  face2m.DeleteAthenaArray();
-  face3p.DeleteAthenaArray();
-  face3m.DeleteAthenaArray();
-
   return divb;
 }
 ```
 
-Then, in the `InitUserMeshData` function, set the number of the additional variables you want using the AllocateUserHistoryOutput function, and enroll the function defined above.
+Then, in the `InitUserMeshData` function, set the number of the additional variables you want using the `AllocateUserHistoryOutput` function, and enroll the function defined above.
 ```c++
     void Mesh::InitUserMeshData(ParameterInput *pin)
     {
@@ -196,7 +190,12 @@ Then, in the `InitUserMeshData` function, set the number of the additional varia
       return;
     }
 ```
-The first parameter of `EnrollUserHistoryOutput` is the index of the user-defined variable, and the third is its name. If you need more history outputs, simply put a larger number in `AllocateUserHistoryOutput(n)` and enroll the output function with a larger index. The index should be from `0` to `n-1` where `n` is the number of the allocated output variables.
+The function signature of the enrolling function is:
+```c++
+  void EnrollUserHistoryOutput(int i, HistoryOutputFunc my_func, const char *name,
+                               UserHistoryOperation op=UserHistoryOperation::sum);
+```
+The first parameter of `EnrollUserHistoryOutput` is the index of the user-defined variable, and the third is its name. The fourth and final function parameter is optional and allows the user to choose a reduction operation (across MeshBlocks and across MPI ranks) other than the default choice, summation. Currently, `UserHistoryOption::max` and `UserHistoryOption::min` are the other valid enumerators/choices. If you need more history outputs, simply put a larger number in `AllocateUserHistoryOutput(n)` and enroll the output function with a larger index. The index should be from `0` to `n-1` where `n` is the number of the allocated output variables.
 
 A user-defined history output function receives the index of the output in the second parameter (e.g., `iout = 0` means it is the first user-defined output, and `iout = 1` means it is the second). Users can reuse the same output function using this parameter to control its behavior. For example, one can calculate the enclosed masses within different radii using the same function (e.g., r < 1 for `iout = 0`, r < 2 for `iout = 1`, ...).
 
