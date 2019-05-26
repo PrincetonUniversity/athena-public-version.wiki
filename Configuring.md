@@ -33,7 +33,8 @@ The following option flags are available. `--option [...]` means a parameter is 
 * `--mpiccmd [compiler command]` : set a compiler command overriding `--cxx` and `-mpi` wrapper compiler syntax
 * `--cflag="[compiler flags]"` : add additional flags to be given to compiler (appended, allowing for previous flags to be overridden) 
 * `--include [path]` : use `-Ipath` when compiling object files
-* `--lib [path]` : use `-Lpath` when linking binary executable
+* `--lib_path [path]` : use `-Lpath` when linking binary executable
+* `--lib [library]` : use `-llibrary` when linking binary executable
 
 Note, the `argparse` module allows each long option and parameter to be specified via `--option=parameter` or `--option parameter`.
 
