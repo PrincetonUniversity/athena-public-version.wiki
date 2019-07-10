@@ -13,7 +13,7 @@ Similar to the hydrodynamic variables, our approach to solving this governing eq
 - **Conservative variables:** the densities of each species = <var>&rho;</var> <var>C</var><sub>i</sub>. Stored in `PassiveScalars::s`.
 - **Primitive variables**: the density-normalized, dimensionless fractions (also known as "concentrations") of each species = <var>C</var><sub>i</sub> in [0, 1]. Stored in `PassiveScalars::r`.
 
-Variable floors are applied to these quantities during interface reconstruction and equation of state conversions to ensure that 1) the primitive `r` remains in [0, 1] and 2) the conservative `s` is consistent with `r` and the fluid density. 
+Variable floors are applied to these quantities during interface reconstruction and equation of state conversions to ensure that 1) the primitive `r` remains in [0, 1] and 2) the conservative `s` is consistent with `r` and the fluid density. The default value of the floor is ~3e-18. The user can set the value of the floor in the input file sfloor=[value] in the <hydro> block.
 
 **Note**: many applications (multimaterials, chemistry networks, etc.) may require that the sum of all concentrations <var>C</var><sub>i</sub> = 1 exactly everywhere in the domain for the lifetime of the simulation. Athena++ currently does **not** perform a renormalization step to ensure this constraint.
 
