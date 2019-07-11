@@ -85,10 +85,10 @@ White space after the parameter name, after the `=`, and before the `#` characte
   * `iso_sound_speed` (**mandatory** for isothermal EOS) : sounds speed in the isothermal EOS
   * `gamma` (**mandatory** for adiabatic EOS) : adiabatic index
   * `active` (optional) : `true`= dynamically evolve the fluid, `background`= the fluid is defined but the hydrodynamic variables are constant in time, `false` (under construction) = no hydrodynamic variables are defined across the domain (default = `true`)
-  * `dfloor, pfloor` (optional) : density and pressure floors
+  * `dfloor`, `pfloor`, `sfloor` (optional) : density, pressure, and passive scalar concentration floors
   * `gamma_max` (optional) : maximum Lorentz factor in SR and GR (default = 1000)
   * `rho_min, rho_pow, u_min, u_pow` (optional) : additional controls for density and internal energy floors used in GR
-  * `rho_pmag_min, u_pmag_min` (optional) : limits on plasma sigma and beta used in MHD in SR and GR
+  * `rho_pmag_min`, `u_pmag_min` (optional) : limits on plasma sigma and beta used in MHD in SR and GR
 * `<coord>` (depends) : parameters for GR coordinate system
   * `m` (depends) : mass of black hole
   * `a` (depends) : spin of black hole
