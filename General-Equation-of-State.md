@@ -10,21 +10,20 @@ The file `src/eos/general/general_hydro.cpp` establishes the framework for all g
 * `Real EquationOfState::PresFromRhoEg(Real rho, Real egas)` gas pressure as a function of mass density and internal energy density
 * `Real EquationOfState::EgasFromRhoP(Real rho, Real pres)` internal energy density as a function of mass density and gas pressure
 * `Real EquationOfState::AsqFromRhoP(Real rho, Real pres)` adiabatic sound speed squared as a function of mass density and gas pressure
-* `Real EquationOfState::RiemannAsq(Real rho, Real hint)` adiabatic sound speed squared as a function of mass density and specific internal enthalpy ((egas + pres)/rho)
 
 The function `PresFromRhoEg` is used to convert conservatives to primitives, and `EgasFromRhoP` is used to convert primitives to conservative. Problem generators intended to be used with a general EOS must utilized these EOS functions for the corresponding conversions.
 
 ### EOS Table
 
-The `general/eos_table` option allows for the user to utilize a specified EOS table. This requires four data fields to implement the above EOS functions. These data fields are:
-1. Log(p/e(e/rho,rho))
-2. Log(e/p(p/rho,rho))
-3. Log(asq*rho/p(p/rho,rho))
-4. Log(asq*rho/h(h/rho,rho))
+The `general/eos_table` option allows for the user to utilize a specified EOS table. This requires three data fields to implement the above EOS functions. These data fields are:
+1. Log(p/e(e*rho^`dens_pow`,rho))
+2. Log(e/p(p*rho^`dens_pow`,rho))
+3. Log(asq*rho/p(p*rho^`dens_pow`,rho))
 
-where "Log" is implicitly base 10 and the second independent variable (rho=density) is the fastest indexing variable. The variables p, e, asq are gas pressure, internal energy density and adiabatic sound speed squared respectively, and h=e+p. The tables need to be rectangular in log space. The file containing the EOS data is specified in the input file along with some other options:
+where `dens_pow` is set in the input file (default=-1), "Log" is implicitly base 10, and the second independent variable (rho=density) is the fastest indexing variable. The variables p, e, asq are gas pressure, internal energy density and adiabatic sound speed squared respectively. The tables need to be rectangular in log space. The file containing the EOS data is specified in the input file along with some other options:
 
     <hydro>
+    dens_pow        = -1.0               # specify density power for EOS table energy axis
     eos_file_name   = gamma_is_1.100.tab # Specify EOS table filename
     eos_file_type   = ascii              # Specify EOS table file type [ascii,binary,hdf5]
     eos_read_ratios = true               # Table file specifies ratios between different
@@ -57,9 +56,6 @@ Here is a simple ascii (`ascii`) table which implements an ideal/adiabatic EOS w
     # Log asq*rho/p(p/rho,rho)
     4.1393e-02 4.1393e-02 4.1393e-02
     4.1393e-02 4.1393e-02 4.1393e-02
-    # Log asq*rho/h(h/rho,rho)
-    -1.0000e+00 -1.0000e+00 -1.0000e+00
-    -1.0000e+00 -1.0000e+00 -1.0000e+00
 
 The `binary` file type is a raw binary file where the size (n_var, n_espec, n_rho) is given in 32 bit integers, and all floats have the same precision as `Real`. Data is written in the order as the above ascii table example.
 
@@ -70,7 +66,6 @@ The `hdf5` option requires HDF5 to be enabled (`-hdf5`). By default, the code as
 * `p/e(e/rho,rho)` shape = [n_espec, n_rho], Log p/e(e/rho,rho)
 * `e/p(p/rho,rho)` shape = [n_espec, n_rho], Log e/p(p/rho,rho)
 * `asq*rho/p(p/rho,rho)` shape = [n_espec, n_rho], Log asq*rho/p(p/rho,rho)
-* `asq*rho/h(h/rho,rho)` shape = [n_espec, n_rho], Log asq*rho/h(h/rho,rho)
 
 ### Hydrogen EOS
 
@@ -118,18 +113,14 @@ Here is the output of the EOS test with the the above example table saved as `te
     1.1 1.1 1.1 
     1.1 1.1 1.1 
     
-    var = 3
-    0.1 0.1 0.1 
-    0.1 0.1 0.1 
-    
     
     Input fluid parameters and retrieve EOS parameters.
     Non-positive inputs will exit loop.
     Input density (mass/volume): 1.0e0
     Input internal energy (energy/volume): 1.0e0
     Density, internal energy: 1, 1
-    P(d, e)    , h(d, e)    , ASq(d, P)  , PErr   , ASqErr
-    0.1, 1.1, 0.11, 0, 7.2495e-07
+    P(d, e)    , ASq(d, P)  , PErr
+    0.1, 0.11, 0
     
     Input density (mass/volume): 0
     Input internal energy (energy/volume): 0
@@ -147,4 +138,4 @@ Here is the output of the EOS test with the the above example table saved as `te
     cpu time used  = 9e-05
     zone-cycles/cpu_second = 0
 
-where we have inputted `1.0e0` via `stdin` for both density and internal energy for the first input loop. `PErr` is the relative error of `SimpleEgas(rho, SimplePres(rho, egas))` and `ASqErr` is the relative difference between `SimpleAsq` and `RiemannAsq`.
+where we have inputted `1.0e0` via `stdin` for both density and internal energy for the first input loop. `PErr` is the relative error of `SimpleEgas(rho, SimplePres(rho, egas))`.
