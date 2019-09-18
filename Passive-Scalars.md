@@ -7,10 +7,12 @@ where
 
 ![scalar diffusion flux](images/passive_scalar_diffusive_flux_eq.png)
 
-is the diffusive flux density of the <var>i</var>-th species, controlled by the passive scalar diffusion coefficient <var>&nu;</var><sub>ps</sub> (which must be equal for all species at this time). 
+is the diffusive flux density of the <var>i</var>-th species, controlled by the passive scalar diffusion coefficient <var>&nu;</var><sub>ps</sub> (which must be equal for all species at this time).
+
+In relativity, the evolution equation is &#8706;<sub><var>0</var></sub>&thinsp;((-<var>g</var>)<sup>1/2</sup><var>C</var><sub><var>i</var></sub>&thinsp;<var>&rho;</var><var>u</var><sup>&thinsp;0</sup>)&#8287;+&#8287;&#8706;<sub><var>j</var></sub>&thinsp;((-<var>g</var>)<sup>1/2</sup><var>C</var><sub><var>i</var></sub>&thinsp;<var>&rho;</var><var>u</var><sup><var>&thinsp;j</var></sup>)&#8287;=&#8287;0. Viscous diffusion should not be applied to relativity.
 
 Similar to the hydrodynamic variables, our approach to solving this governing equation requires maintaining a dual representation of the cell-centered passive scalar fields. These representations are stored in 4D `AthenaArray` memory registers within the `PassiveScalars` object member of each `MeshBlock`.
-- **Conservative variables:** the densities of each species = <var>&rho;</var> <var>C</var><sub>i</sub>. Stored in `PassiveScalars::s`.
+- **Conservative variables:** the densities of each species = <var>D</var> <var>C</var><sub>i</sub>, where <var>D</var> is the conserved density. Stored in `PassiveScalars::s`.
 - **Primitive variables**: the density-normalized, dimensionless fractions (also known as "concentrations") of each species = <var>C</var><sub>i</sub> in [0, 1]. Stored in `PassiveScalars::r`.
 
 Variable floors are applied to these quantities during interface reconstruction and equation of state conversions to ensure that 1) the primitive `r` remains in [0, 1] and 2) the conservative `s` is consistent with `r` and the fluid density. The default value of the floor is ~3e-18. The user can set the value of the floor in the input file sfloor=[value] in the <hydro> block.
@@ -45,6 +47,7 @@ void MeshBlock::ProblemGenerator(ParameterInput *pin) {
 Another simple example of this initialization is provided in `src/pgen/shock_tube.cpp`.
 
 ### Compatibility with other code features 
+- Passive scalars are compatible with special and general relativity.
 - Passive scalars are automatically compatible with all of the built-in [[Boundary Conditions]] and their associated flags. As with the hydrodynamic variables, the boundary conditions are applied to the cell-centered primitive passive scalar quantities (dimensionless concentrations) and the conservative passive scalar variables (specieis densities) are automatically calculated from those updated values. However, [[User-Defined Boundary Conditions|Boundary-Conditions#user-defined-boundary-conditions]] are currently **unsupported** for `NSCALARS > 0` since there is no `AthenaArra<Real> &r` parameter in the function signature. We are planning on extending this feature soon.
 - When `NSCALARS > 0`, the [[Outputs]] that specify either `cons` or `prim` variables will automatically include the conservative or primitive formulation of each passive scalar species, respectively. [[Restart Files|Outputs#restart-file]] for simulations with passive scalars automatically contain the conserved `s` data across the mesh.
 - The treatment of passive scalars is also compatible with both [[Static Mesh Refinement]] (SMR) and [[Adaptive Mesh Refinement]] (AMR). For AMR, the user-provided `int RefinementCondition(MeshBlock *pmb)` function may be written to depend on the passive scalar variables stored within `pmb->pscalars`.
