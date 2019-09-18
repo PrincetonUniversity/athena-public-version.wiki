@@ -70,11 +70,11 @@ Users can read parameters from the input file in `Mesh::InitUserMeshData(Paramet
 
 The first three functions return a parameter with `name` in `<block>`. These functions fail when that parameter is not defined in the input file. The latter three functions are similar but with a default value. For example, in order to read a plasma beta parameter named "beta" in the `<problem>` block,
 ```c++
-    Real beta = pin->GetReal("problem", "beta");
+Real beta = pin->GetReal("problem", "beta");
 ```
 And if you want to set a default value if no value is specified in the input file,
 ```c++
-    Real beta = pin->GetReal("problem", "beta", 1000.0);
+Real beta = pin->GetReal("problem", "beta", 1000.0);
 ```
 For details, again, see the Programmer Guide and sample files in the `src/pgen` directory.
 
@@ -83,57 +83,57 @@ A user-Defined physical source term such as a cooling/heating function can be im
 
 First, define a source term function with a certain prototype:
 ```c++
-    void MySource(MeshBlock *pmb, const Real time, const Real dt,
-                  const AthenaArray<Real> &prim, const AthenaArray<Real> &prim_scalar,
-                  const AthenaArray<Real> &bcc, AthenaArray<Real> &cons,
-                  AthenaArray<Real> &cons_scalar);
+void MySource(MeshBlock *pmb, const Real time, const Real dt,
+              const AthenaArray<Real> &prim, const AthenaArray<Real> &prim_scalar,
+              const AthenaArray<Real> &bcc, AthenaArray<Real> &cons,
+              AthenaArray<Real> &cons_scalar);
 ```
 Then enroll it in the `Mesh::InitUserMeshData` function:
 ```c++
-    EnrollUserExplicitSourceFunction(MySource);
+EnrollUserExplicitSourceFunction(MySource);
 ```
 Within the source function, the conservative variable should be updated (cons). If passive scalars are enabled, the species concentrations (cons_scalar) should also be updated. This source function is called after the MHD and passive scalar updates but before conservative to primitive conversion. Therefore, the updates are already reflected in the conservative variables but the primitive variables (prim and prim_scalar) and cell-centered magnetic fields are not updated yet. The conservative variables should be updated using these primitive variables and cell-centered magnetic fields. For example, a simple cooling function can be implemented like:
 ```c++
-    void Cooling(MeshBlock *pmb, const Real time, const Real dt,
-                 const AthenaArray<Real> &prim, const AthenaArray<Real> &prim_scalar,
-                 const AthenaArray<Real> &bcc, AthenaArray<Real> &cons,
-                 AthenaArray<Real> &cons_scalar) {
-      Real g = pmb->peos->GetGamma();
-      Real tau = 0.01;
-      for (int k=pmb->ks; k<=pmb->ke; ++k) {
-        for (int j=pmb->js; j<=pmb->je; ++j) {
-          for (int i=pmb->is; i<=pmb->ie; ++i) {
-            Real temp = (g-1.0)*prim(IEN,k,j,i)/prim(IDN,k,j,i);
-            cons(IEN,k,j,i) -= dt*prim(IDN,k,j,i)*(temp - 10.0)/tau/(g-1.0);
-          }
-        }
+void Cooling(MeshBlock *pmb, const Real time, const Real dt,
+             const AthenaArray<Real> &prim, const AthenaArray<Real> &prim_scalar,
+             const AthenaArray<Real> &bcc, AthenaArray<Real> &cons,
+             AthenaArray<Real> &cons_scalar) {
+  Real g = pmb->peos->GetGamma();
+  Real tau = 0.01;
+  for (int k=pmb->ks; k<=pmb->ke; ++k) {
+    for (int j=pmb->js; j<=pmb->je; ++j) {
+      for (int i=pmb->is; i<=pmb->ie; ++i) {
+        Real temp = (g-1.0)*prim(IEN,k,j,i)/prim(IDN,k,j,i);
+        cons(IEN,k,j,i) -= dt*prim(IDN,k,j,i)*(temp - 10.0)/tau/(g-1.0);
       }
-      return;
     }
+  }
+  return;
+}
 ```
 If your source term function requires a time-step constraint, it should be implemented and enrolled as explained below. And if the time step is too restrictive, consider writing a time-implicit integrator.
 
 ### User-Defined Time Step
 In order to impose additional time-step constraint, write and enroll a time step function that returns the minimum required time step within a MeshBlock. This time step is compared with the minimum time step for the MHD part, and the smaller one is used. Note that no additional safety factor (like the CFL number) is multiplied for the user-defined time step.
 ```c++
-    Real MyTimeStep(MeshBlock *pmb)
-    {
-      Real min_dt=FLT_MAX;
-      for (int k=pmb->ks; k<=pmb->ke; ++k) {
-        for (int j=pmb->js; j<=pmb->je; ++j) {
-          for (int i=pmb->is; i<=pmb->ie; ++i) {
-            Real dt;
-            dt = ... // calculate your own time step here
-            min_dt = std::min(min_dt, dt);
-          }
-        }
+Real MyTimeStep(MeshBlock *pmb)
+{
+  Real min_dt=FLT_MAX;
+  for (int k=pmb->ks; k<=pmb->ke; ++k) {
+    for (int j=pmb->js; j<=pmb->je; ++j) {
+      for (int i=pmb->is; i<=pmb->ie; ++i) {
+        Real dt;
+        dt = ... // calculate your own time step here
+        min_dt = std::min(min_dt, dt);
       }
-      return min_dt;
     }
+  }
+  return min_dt;
+}
 ```
 Then enroll it in the `Mesh::InitUserMeshData` function:
-```c+++
-      EnrollUserTimeStepFunction(MyTimeStep);
+```c++
+EnrollUserTimeStepFunction(MyTimeStep);
 ```
 
 ### User-Defined Data Field
