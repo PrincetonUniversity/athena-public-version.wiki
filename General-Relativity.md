@@ -5,8 +5,9 @@ Let <var>g</var><sub><var>&mu;</var><var>&nu;</var></sub> be the components of a
 When working with general relativity, the primitive variables in Athena++ are taken to be
 
 * comoving rest mass density <var>&rho;</var>,
-* gas pressure <var>p</var><sub>gas</sub>, and
-* spatial components of the projected 4-velocity <var>u&#771;</var><sup>&thinsp;<var>i</var></sup>&#8287;=&#8287;<var>j</var><sup><var>i</var></sup><sub><var>&mu;</var></sub>u<sup>&thinsp;<var>&mu;</var></sup>.
+* gas pressure <var>p</var><sub>gas</sub>,
+* spatial components of the projected 4-velocity <var>u&#771;</var><sup>&thinsp;<var>i</var></sup>&#8287;=&#8287;<var>j</var><sup><var>i</var></sup><sub><var>&mu;</var></sub>u<sup>&thinsp;<var>&mu;</var></sup>, and
+* comoving passive scalar concentration <var>&chi;</var> (one for each species).
 
 In MHD there will also be the magnetic field components <var>B</var><sup>&thinsp;<var>i</var></sup>&#8287;=&#8287;(&#9733;<var>F</var>)<sup><var>i</var>0</sup>, where <var>F</var> is the electromagnetic field tensor. Note that these are not the projected variables &#8492;<sup><var>i</var></sup>&#8287;=&#8287;-<var>j</var><sup>&thinsp;<var>i</var></sup><sub><var>&mu;</var></sub><var>n</var><sub><var>&nu;</var></sub>(&#9733;<var>F</var>)<sup><var>&mu;</var><var>&nu;</var></sup>&#8287;=&#8287;<var>&alpha;</var><var>B</var><sup>&thinsp;<var>i</var></sup>.
 
@@ -29,13 +30,15 @@ The evolution equations are
 
 * &#8706;<sub>0</sub>&thinsp;((-<var>g</var>)<sup>1/2</sup><var>&rho;</var><var>u</var><sup>&thinsp;0</sup>)&#8287;+&#8287;&#8706;<sub><var>j</var></sub>&thinsp;((-<var>g</var>)<sup>1/2</sup><var>&rho;</var><var>u</var><sup>&thinsp;<var>j</var></sup>)&#8287;=&#8287;0,
 * &#8706;<sub>0</sub>&thinsp;((-<var>g</var>)<sup>1/2</sup><var>T</var><sup>&thinsp;0</sup><sub><var>&mu;</var></sub>)&#8287;+&#8287;&#8706;<sub><var>j</var></sub>((-<var>g</var>)<sup>1/2</sup><var>T</var><sup>&thinsp;<var>j</var></sup><sub><var>&mu;</var></sub>)&#8287;=&#8287;(-<var>g</var>)<sup>1/2</sup><var>T</var><sup>&thinsp;<var>&nu;</var></sup><sub><var>&sigma;</var></sub>&Gamma;<sup><var>&sigma;</var></sup><sub><var>&mu;</var><var>&nu;</var></sub>,
-* &#8706;<sub>0</sub>&thinsp;((-<var>g</var>)<sup>1/2</sup>(&#9733;<var>F</var>)<sup><var>i</var>0</sup>)&#8287;+&#8287;&#8706;<sub><var>j</var></sub>&thinsp;((-<var>g</var>)<sup>1/2</sup>(&#9733;<var>F</var>)<sup><var>i</var><var>j</var></sup>)&#8287;=&#8287;0.
+* &#8706;<sub>0</sub>&thinsp;((-<var>g</var>)<sup>1/2</sup>(&#9733;<var>F</var>)<sup><var>i</var>0</sup>)&#8287;+&#8287;&#8706;<sub><var>j</var></sub>&thinsp;((-<var>g</var>)<sup>1/2</sup>(&#9733;<var>F</var>)<sup><var>i</var><var>j</var></sup>)&#8287;=&#8287;0, and
+* &#8706;<sub>0</sub>&thinsp;((-<var>g</var>)<sup>1/2</sup><var>&chi;</var><var>&rho;</var><var>u</var><sup>&thinsp;0</sup>)&#8287;+&#8287;&#8706;<sub><var>j</var></sub>&thinsp;((-<var>g</var>)<sup>1/2</sup><var>&chi;</var><var>&rho;</var><var>u</var><sup>&thinsp;<var>j</var></sup>)&#8287;=&#8287;0 (one equation for each species).
 
 Athena++ considers the conserved variables to be
 
 * conserved density <var>D</var>&#8287;=&#8287;<var>&rho;</var><var>u</var><sup>&thinsp;0</sup>,
-* energy density <var>E</var>&#8287;=&#8287;<var>T</var><sup>&thinsp;0</sup><sub>0</sub>, and
-* momentum density <var>M</var><sub><var>i</var></sub>&#8287;=&#8287;<var>T</var><sup>&thinsp;0</sup><sub><var>i</var></sub>,
+* energy density <var>E</var>&#8287;=&#8287;<var>T</var><sup>&thinsp;0</sup><sub>0</sub>,
+* momentum density <var>M</var><sub><var>i</var></sub>&#8287;=&#8287;<var>T</var><sup>&thinsp;0</sup><sub><var>i</var></sub>, and
+* conserved species density <var>S</var>&#8287;=&#8287;<var>&chi;</var><var>&rho;</var><var>u</var><sup>&thinsp;0</sup> (one for each species),
 
 as well as the magnetic fields <var>B</var><sup>&thinsp;<var>i</var></sup>. In particular, the factors of (-<var>g</var>)<sup>1/2</sup> are not included in the output data, nor should they be included when setting conserved variables in problem generators. Also, these are coordinate-frame quantities, not quantities in the normal frame often seen in 3+1 decompositions. This is the difference between components <var>A</var><sup>&thinsp;<var>&mu;</var></sup> (coordinate frame) and -<var>n</var><sub><var>&mu;</var></sub><var>A</var><sup>&thinsp;<var>&mu;</var></sup> and <var>j</var><sup>&thinsp;<var>i</var></sup><sub><var>&mu;</var></sub><var>A</var><sup>&thinsp;<var>&mu;</var></sup> (normal frame).
 
@@ -97,6 +100,7 @@ In order to help robustness, various limits are available in the `<hydro>` secti
   <tr> <td><code>pfloor</code></td> <td>&asymp;10<sup>-35</sup></td> <td rowspan="3"><var>p</var><sub>gas,floor</sub>&#8287;=&#8287;max(<code>pfloor</code>,&#8287;<code>pgas_min</code>&#8287;&times;&#8287;(<var>x</var><sup>&thinsp;1</sup>)<sup><code>pgas_pow</code></sup>)</td> </tr>
   <tr> <td><code>pgas_min</code></td> <td><code>pfloor</code></td> </tr>
   <tr> <td><code>pgas_pow</code></td> <td>0</td> </tr>
+  <tr> <td><code>sfloor</code></td> <td>&asymp;10<sup>-35</sup></td> <td>floor on <var>&chi;</var></td> </tr>
   <tr> <td><code>gamma_max</code></td> <td>1000</td> <td>ceiling on <var>&gamma;</var></td> </tr>
   <tr> <td><code>sigma_max</code></td> <td>0</td> <td>ceiling on 2<var>p</var><sub>mag</sub>/<var>&rho;</var>; only used if positive</td> </tr>
   <tr> <td><code>beta_min</code></td> <td>0</td> <td>floor on <var>p</var><sub>gas</sub>/<var>p</var><sub>mag</sub>; only used if positive</td> </tr>
