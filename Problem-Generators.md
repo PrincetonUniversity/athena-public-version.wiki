@@ -83,18 +83,21 @@ A user-Defined physical source term such as a cooling/heating function can be im
 
 First, define a source term function with a certain prototype:
 ```c++
-    void MySource(MeshBlock *pmb, const Real time, const Real dt, const AthenaArray<Real> &prim,
-                  const AthenaArray<Real> &bcc, AthenaArray<Real> &cons);
+    void MySource(MeshBlock *pmb, const Real time, const Real dt,
+                  const AthenaArray<Real> &prim, const AthenaArray<Real> &prim_scalar,
+                  const AthenaArray<Real> &bcc, AthenaArray<Real> &cons,
+                  AthenaArray<Real> &cons_scalar);
 ```
 Then enroll it in the `Mesh::InitUserMeshData` function:
 ```c++
     EnrollUserExplicitSourceFunction(MySource);
 ```
-Within the source function, the conservative variable should be updated (cons). This source function is called after the MHD update but before conservative to primitive conversion. Therefore, the MHD update is already reflected in the conservative variables but the primitive variables (prim) and cell-centered magnetic fields are not updated yet. The conservative variables should be updated using these primitive variables and cell-centered magnetic fields. For example, a simple cooling function can be implemented like:
+Within the source function, the conservative variable should be updated (cons). If passive scalars are enabled, the species concentrations (cons_scalar) should also be updated. This source function is called after the MHD and passive scalar updates but before conservative to primitive conversion. Therefore, the updates are already reflected in the conservative variables but the primitive variables (prim and prim_scalar) and cell-centered magnetic fields are not updated yet. The conservative variables should be updated using these primitive variables and cell-centered magnetic fields. For example, a simple cooling function can be implemented like:
 ```c++
-    void cooling(MeshBlock *pmb, const Real time, const Real dt, const AthenaArray<Real> &prim,
-                 const AthenaArray<Real> &bcc, AthenaArray<Real> &cons)
-    {
+    void Cooling(MeshBlock *pmb, const Real time, const Real dt,
+                 const AthenaArray<Real> &prim, const AthenaArray<Real> &prim_scalar,
+                 const AthenaArray<Real> &bcc, AthenaArray<Real> &cons,
+                 AthenaArray<Real> &cons_scalar) {
       Real g = pmb->peos->GetGamma();
       Real tau = 0.01;
       for (int k=pmb->ks; k<=pmb->ke; ++k) {
