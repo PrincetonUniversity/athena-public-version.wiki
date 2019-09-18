@@ -3,16 +3,18 @@
 Athena++ supports special-relativistic fluid dynamics. In this mode the primitive variables are
 
 * comoving rest mass density <var>&rho;</var>,
-* gas pressure <var>p</var><sub>gas</sub>, and
-* 3-velocity **v** with components <var>v</var><sup>&thinsp;<var>i</var></sup>.
+* gas pressure <var>p</var><sub>gas</sub>,
+* 3-velocity **v** with components <var>v</var><sup>&thinsp;<var>i</var></sup>, and
+* passive scalar dimensionless concentration <var>&chi;</var> (one for each species).
 
 In MHD we also have a magnetic field **B** with components <var>B</var><sup>&thinsp;<var>i</var></sup>.
 
 The conserved variables are
 
 * coordinate-frame density <var>D</var>&#8287;=&#8287;<var>&gamma;</var><var>&rho;</var>,
-* total energy density <var>E</var>&#8287;=&#8287;<var>&gamma;</var><sup>&thinsp;2</sup><var>w</var><sub>tot</sub>&#8287;&#8722;&#8287;<var>p</var><sub>tot</sub>&#8287;&#8722;&#8287;<var>b</var><sup>&thinsp;<var>t</var></sup><var>b</var><sup>&thinsp;<var>t</var></sup>, and
-* momentum density **M** with components <var>M</var><sup>&thinsp;<var>i</var></sup>&#8287;=&#8287;<var>&gamma;</var><sup>&thinsp;2</sup><var>w</var><sub>tot</sub><var>v</var><sup>&thinsp;<var>i</var></sup>&#8287;&#8722;&#8287;<var>b</var><sup>&thinsp;<var>t</var></sup><var>b</var><sup>&thinsp;<var>i</var></sup>.
+* total energy density <var>E</var>&#8287;=&#8287;<var>&gamma;</var><sup>&thinsp;2</sup><var>w</var><sub>tot</sub>&#8287;&#8722;&#8287;<var>p</var><sub>tot</sub>&#8287;&#8722;&#8287;<var>b</var><sup>&thinsp;<var>t</var></sup><var>b</var><sup>&thinsp;<var>t</var></sup>,
+* momentum density **M** with components <var>M</var><sup>&thinsp;<var>i</var></sup>&#8287;=&#8287;<var>&gamma;</var><sup>&thinsp;2</sup><var>w</var><sub>tot</sub><var>v</var><sup>&thinsp;<var>i</var></sup>&#8287;&#8722;&#8287;<var>b</var><sup>&thinsp;<var>t</var></sup><var>b</var><sup>&thinsp;<var>i</var></sup>, and
+* coordinate-frame species density <var>S</var>&#8287;=&#8287;<var>&chi;</var><var>D</var>.
 
 Here we define the following useful quantities:
 
@@ -29,8 +31,9 @@ The evolution equations are then
 
 * &#8706;<sub><var>t</var></sub><var>D</var>&#8287;+&#8287;&#8706;<sub><var>j</var></sub>&thinsp;(<var>&gamma;</var><var>&rho;</var><var>v</var><sup>&thinsp;<var>j</var></sup>)&#8287;=&#8287;0,
 * &#8706;<sub><var>t</var></sub><var>E</var>&#8287;+&#8287;&#8706;<sub><var>j</var></sub><var>M</var><sup>&thinsp;<var>j</var></sup>&#8287;=&#8287;0,
-* &#8706;<sub><var>t</var></sub><var>M</var><sup>&thinsp;<var>i</var></sup>&#8287;+&#8287;&#8706;<sub><var>j</var></sub>&thinsp;(<var>&gamma;</var><sup>&thinsp;2</sup><var>w</var><sub>tot</sub><var>v</var><sup>&thinsp;<var>i</var></sup><var>v</var><sup>&thinsp;<var>j</var></sup>&#8287;+&#8287;<var>p</var><sub>tot</sub><var>&delta;</var><sup>&thinsp;<var>i</var><var>j</var></sup>&#8287;&#8722;&#8287;<var>b</var><sup>&thinsp;<var>i</var></sup><var>b</var><sup>&thinsp;<var>j</var></sup>)&#8287;=&#8287;0, and
-* &#8706;<sub><var>t</var></sub><var>B</var><sup>&thinsp;<var>i</var></sup>&#8287;+&#8287;&#8706;<sub><var>j</var></sub>&thinsp;(<var>&gamma;</var><var>v</var><sup>&thinsp;<var>j</var></sup><var>b</var><sup>&thinsp;<var>i</var></sup>&#8287;&#8722;&#8287;<var>&gamma;</var><var>v</var><sup>&thinsp;<var>i</var></sup><var>b</var><sup>&thinsp;<var>j</var></sup>)&#8287;=&#8287;0.
+* &#8706;<sub><var>t</var></sub><var>M</var><sup>&thinsp;<var>i</var></sup>&#8287;+&#8287;&#8706;<sub><var>j</var></sub>&thinsp;(<var>&gamma;</var><sup>&thinsp;2</sup><var>w</var><sub>tot</sub><var>v</var><sup>&thinsp;<var>i</var></sup><var>v</var><sup>&thinsp;<var>j</var></sup>&#8287;+&#8287;<var>p</var><sub>tot</sub><var>&delta;</var><sup>&thinsp;<var>i</var><var>j</var></sup>&#8287;&#8722;&#8287;<var>b</var><sup>&thinsp;<var>i</var></sup><var>b</var><sup>&thinsp;<var>j</var></sup>)&#8287;=&#8287;0,
+* &#8706;<sub><var>t</var></sub><var>B</var><sup>&thinsp;<var>i</var></sup>&#8287;+&#8287;&#8706;<sub><var>j</var></sub>&thinsp;(<var>&gamma;</var><var>v</var><sup>&thinsp;<var>j</var></sup><var>b</var><sup>&thinsp;<var>i</var></sup>&#8287;&#8722;&#8287;<var>&gamma;</var><var>v</var><sup>&thinsp;<var>i</var></sup><var>b</var><sup>&thinsp;<var>j</var></sup>)&#8287;=&#8287;0, and
+* &#8706;<sub><var>t</var></sub><var>S</var>&#8287;+&#8287;&#8706;<sub><var>j</var></sub>&thinsp;(<var>&chi;</var><var>&gamma;</var><var>&rho;</var><var>v</var><sup>&thinsp;<var>j</var></sup>)&#8287;=&#8287;0.
 
 The momentum equation might have source terms on the right-hand side in non-Cartesian coordinates.
 
@@ -54,6 +57,7 @@ In order to help robustness, various limits are available in the `<hydro>` secti
   <tr> <th>Name</th> <th>Default Value</th> <th>Description</th> </tr>
   <tr> <td><code>dfloor</code></td> <td>&asymp;10<sup>-35</sup></td> <td>floor on <var>&rho;</var></td> </tr>
   <tr> <td><code>pfloor</code></td> <td>&asymp;10<sup>-35</sup></td> <td>floor on <var>p</var><sub>gas</sub></td> </tr>
+  <tr> <td><code>sfloor</code></td> <td>&asymp;10<sup>-35</sup></td> <td>floor on <var>&chi;</var></td> </tr>
   <tr> <td><code>gamma_max</code></td> <td>1000</td> <td>ceiling on <var>&gamma;</var></td> </tr>
   <tr> <td><code>sigma_max</code></td> <td>0</td> <td>ceiling on 2<var>p</var><sub>mag</sub>/<var>&rho;</var>; only used if positive</td> </tr>
   <tr> <td><code>beta_min</code></td> <td>0</td> <td>floor on <var>p</var><sub>gas</sub>/<var>p</var><sub>mag</sub>; only used if positive</td> </tr>
