@@ -9,7 +9,7 @@ where
 
 is the diffusive flux density of the <var>i</var>-th species, controlled by the passive scalar diffusion coefficient <var>&nu;</var><sub>ps</sub> (which must be equal for all species at this time).
 
-In relativity, the evolution equation is &#8706;<sub><var>0</var></sub>&thinsp;((-<var>g</var>)<sup>1/2</sup><var>C</var><sub><var>i</var></sub>&thinsp;<var>&rho;</var><var>u</var><sup>&thinsp;0</sup>)&#8287;+&#8287;&#8706;<sub><var>j</var></sub>&thinsp;((-<var>g</var>)<sup>1/2</sup><var>C</var><sub><var>i</var></sub>&thinsp;<var>&rho;</var><var>u</var><sup><var>&thinsp;j</var></sup>)&#8287;=&#8287;0. Viscous diffusion should not be applied to relativity.
+In relativity, the evolution equation is &#8706;<sub><var>0</var></sub>&thinsp;((-<var>g</var>)<sup>1/2</sup><var>C</var><sub><var>i</var></sub>&thinsp;<var>&rho;</var><var>u</var><sup>&thinsp;0</sup>)&#8287;+&#8287;&#8706;<sub><var>j</var></sub>&thinsp;((-<var>g</var>)<sup>1/2</sup><var>C</var><sub><var>i</var></sub>&thinsp;<var>&rho;</var><var>u</var><sup><var>&thinsp;j</var></sup>)&#8287;=&#8287;0. Diffusion should not be applied to relativity.
 
 Similar to the hydrodynamic variables, our approach to solving this governing equation requires maintaining a dual representation of the cell-centered passive scalar fields. These representations are stored in 4D `AthenaArray` memory registers within the `PassiveScalars` object member of each `MeshBlock`.
 - **Conservative variables:** the densities of each species = <var>D</var> <var>C</var><sub>i</sub>, where <var>D</var> is the conserved density. Stored in `PassiveScalars::s`.
