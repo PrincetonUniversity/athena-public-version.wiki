@@ -60,4 +60,4 @@ Error convergence and performance diagnostics for RKL1 super-time-stepping vs. e
 ### Notes
 * For diffusion problems with very large `dt` to `dt_parabolic` ratios, super-time-stepping accuracy begins to diminish.  Although very problem/physics dependent, we advise users to enroll `sts_max_dt_ratio` in cases where such behavior is seen.  In our experience, `sts_max_dt_ratio=100` adequately throttles super-time-stepping, however, we strongly encourage users to test and use caution.
 * If enrolling user-defined source terms with STS, note that `flux` contains only non-diffusive fluxes.  
-* Time dependent boundary conditions (e.g., shearing BC's `-shear`).
+* Time dependent boundary conditions (e.g., shearing BC's `-shear`) are not yet compatible with STS.
