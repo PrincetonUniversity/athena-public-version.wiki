@@ -52,7 +52,7 @@ Ohmic diffusion of a Gaussian magnetic field:
     > python configure.py -b -sts --prob=resist --eos=isothermal
 
 ### Convergence and Performance
-Error convergence and performance diagnostics for super-time-stepping vs. explicit integration in the Ohmic diffusion example problem:
+Error convergence and performance diagnostics for RKL1 super-time-stepping vs. explicit integration in the Ohmic diffusion example problem:
 
 <img src="images/l1_res.png" width="350">
 <img src="images/bar_res.png" width="350">
