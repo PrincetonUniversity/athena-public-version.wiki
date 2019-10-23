@@ -44,6 +44,9 @@ White space after the parameter name, after the `=`, and before the `#` characte
     * `rk3` : third-order accurate Strong Stability Preserving (SSP) variant
     * `rk4` : fourth-order accurate, four-stage, 2 storage register method `RK4()4[2S]` from Table 2 of Ketcheson (2010)
     * `ssprk5_4` : fourth-order accurate, five-stage, 3 storage register, Strong Stability Preserving SSPRK(5,4) method
+  * `sts_integrator` (optional, if using [[Super-Time-Stepping]]) : STS integration algorithm. Choices:
+    * `rkl1` (*default*) : first-order accurate RKL1 algorithm
+    * `rkl2` : second-order accurate RKL2 algorithm
   * `xorder` (optional) : method for spatial reconstruction. Choices:
     * `2` (*default*) : Piecewise Linear Method (PLM) applied to primitive variables
     * `2c` : PLM applied to characteristic variables
@@ -58,7 +61,7 @@ White space after the parameter name, after the `=`, and before the `#` characte
     * `-1` (*default*) : disabled
     * `0` : list `dt_hyperbolic`, `dt_parabolic`, and `dt_user` (if active) and their respective ratios to the overall main integrator `dt`. If the code was configured with [[Super-Time-Stepping]], the following metric is also output: `stage_ratio = (dt*nstages)/(dt_parabolic*(nstages + nstages_sts))`, where `nstages` corresponds to the main multistage explicit time-integrator. 
     * `n` = positive integer : same behavior as `0`, but output extra diagnostics at every STS stage for proof-of-progress if `-sts` was used during [[Configuring]].
-  * `sts_max_dt_ratio` (optional) : prevent [[Super-Time-Stepping]] from operating if the ratio of overall `dt` to `dt_parabolic` exceeds this value (-1 = infinity = default)
+  * `sts_max_dt_ratio` (optional) : limit time-step if the ratio of overall `dt` to `dt_parabolic` exceeds this value (-1 = infinity = default) when [[Super-Time-Stepping]].
 * `<mesh>` (**mandatory**) : grid configuration
   * `nx1,nx2,nx3` (**mandatory**) : the number of cells in the x1, x2, x3 directions, respectively (`nx3=1` means 2D, `nx2=1` implies 1D)
   * `x1min,x1max`, etc. (**mandatory**) : positions of the minimum and maximum surfaces (i.e., the box size)
