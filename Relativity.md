@@ -52,6 +52,8 @@ We can visualize this with the [[Python plotting script for spherical data|Plott
 ```
 This plots a poloidal slice of density, together with streamlines for the magnetic field.
 
+![GR torus](images/gr_torus.png)
+
 The default configuration is somewhat coarse. It consists of a single MeshBlock of 64<sup>3</sup> cells. In practice, simulations in spherical coordinates often make heavy use of static mesh refinement. The input file has a refinement region already specified, covering at least the region 5<var>&pi;</var>/16 &lt; <var>&theta;</var> &lt; 11<var>&pi;</var>/16. If we divide the theta-direction into 8 MeshBlocks of 8 cells each, this refinement criterion will refine the 4 closest to the midplane, <var>&pi;</var>/4 &lt; <var>&theta;</var> &lt; 3<var>&pi;</var>/4.
 ```
 ~/athena/bin/athena -i ~/athena/inputs/mhd_gr/athinput.fm_torus time/nlim=0 \
@@ -63,11 +65,17 @@ We can do a quick check of the refinement with the same plotting script.
 ~/athena/vis/python/plot_spherical.py fm_torus_refined.prim.00000.athdf Levels \
     show -c cool
 ```
+
+![Levels of GR torus with refinement](images/gr_torus_refinement.png)
+
+
 Going back to density and magnetic field, the torus is much smoother.
 ```
 ~/athena/vis/python/plot_spherical.py fm_torus_refined.prim.00000.athdf rho \
     show --vmin=1.0e-6 --vmax=1.0e0 --logc -s Bcc --stream_density 2.0
 ```
+
+![GR torus with refinement](images/gr_torus_refined.png)
 
 Note that MeshBlocks that are thin in the theta-direction are often necessary. This is because the root grid should not have too many cells in the theta-direction, or else the timestep will be slow even without refinement, while at the same time there must be sufficiently many MeshBlocks in the root grid to refine some of them without inducing refinement in the ones touching the poles.
 
