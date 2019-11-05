@@ -33,7 +33,8 @@ For a demonstration, we will set up a hydrodynamic equilibrium torus around a sp
 First we configure and compile the code.
 ```
 cd ~/athena
-./configure.py -g -b --prob gr_torus --coord=kerr-schild --flux hlle --nghost 4 -hdf5
+./configure.py -g -b --prob gr_torus --coord=kerr-schild --flux hlle \
+    --nghost 4 -hdf5
 make clean
 make -j
 ```
@@ -79,4 +80,14 @@ Going back to density and magnetic field, the torus is much smoother.
 
 Note that MeshBlocks that are thin in the theta-direction are often necessary. This is because the root grid should not have too many cells in the theta-direction, or else the timestep will be slow even without refinement, while at the same time there must be sufficiently many MeshBlocks in the root grid to refine some of them without inducing refinement in the ones touching the poles.
 
-For more details, consult the full User Guide entry on [[General Relativity]].
+Torus initial conditions are ubiquitous workhorses in GRMHD simulations, and there are several features in the associated problem generator and input file that may prove useful:
+- Retrograde and tilted disks are fully supported.
+- In addition to the density isocontour magnetic field illustrated above, one can use a vector potential that creates multiple small alternating loops of poloidal field. This is scaled with gas pressure, so approximately constant plasma beta can be attained.
+- The history file will contain fluxes of mass, energy, angular momentum, and magnetic field integrated on spheres at any desired radii. (Note that many of the other history variables included in all history dumps do not properly account for the metric.)
+- Density and pressure floors can be set as power laws in x1-position.
+- Sinusoidal perturbations to the initial velocity can be activated.
+- Surfaces of constant theta can be nonuniform, concentrating resolution near the midplane. This is controlled by making `mesh/x2rat` negative and setting `coord/h` to some value between 0 and 1. The surfaces will be uniform in the modified polar coordinate introduced in the [[HARM method paper|https://doi.org/10.1086/374594]].
+- The user-defined radial boundary conditions limit the primitive (normal observer) radial velocity to 0 if material would otherwise flow into the active region. This is much easier to impose than limiting coordinate <var>u</var><sup>1</sup>.
+- The boundary conditions do their best to naturally extend the magnetic field in a way that exactly keeps the ghost cells divergence-free.
+
+For more details on the implementation of GR in Athena++, consult the full User Guide entry on [[General Relativity]].
