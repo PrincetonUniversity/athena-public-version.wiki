@@ -14,7 +14,7 @@ Now we can run the code. Several SR-specific input files are included in the rep
 cd ~/work
 ~/athena/bin/athena -i ~/athena/inputs/mhd_sr/athinput.mub_1
 ```
-As with the [[Newtonian shock tube example|1D Shock Tube]], this input file will produce .tab files. We can use the [[Python line-plotting script|Plotting Scripts]] to read these files and plot the data:
+As with the [[Newtonian shock tube example|1D Shock Tube]], this input file will produce .tab files. We can use the [[Python line-plotting script|Plotting Scripts#plot_linespy]] to read these files and plot the data:
 ```
 ~/athena/vis/python/plot_lines.py mhd_shock_rel_1.block0.out1.00001.tab x1v \
     Etot,dens show -c r,b -l '$E$,$D$' --x_min=-0.5 --x_max=0.5 --x_label '$x$'
@@ -28,97 +28,47 @@ For more details, consult the full User Guide entry on [[Special Relativity]].
 
 General relativity can be enabled with the `-g` configure flag. This and `-s` are mutually exclusive. Like with SR, GR requires the code to use particular methods for the equation of state and Riemann problem. In addition, it requires specification of a metric (i.e. a coordinate system). The metric must be stationary. There are several options available, including Minkowski, Schwarzschild, and Kerr-Schild.
 
-For a demonstration, we will set up a hydrodynamic equilibrium torus around a spinning black hole as per [[Fishbone & Moncrief 1976|http://adsabs.harvard.edu/abs/1976ApJ...207..962F]], seeded with a weak magnetic field. Because general-relativistic problems are very often global problems in spherical-like coordinates, mesh refinement is critical to performance if one wishes to resolve the equatorial plane. Here we will employ static mesh refinement, and therefore HDF5 output. (See also the [[tutorial on mesh refinement|SMR and AMR]].)
+For a demonstration, we will set up a hydrodynamic equilibrium torus around a spinning black hole as per [[Fishbone & Moncrief 1976|https://doi.org/10.1086/154565]], seeded with a weak magnetic field. Because general-relativistic problems are very often global problems in spherical-like coordinates, mesh refinement is critical to performance if one wishes to resolve the equatorial plane. Here we will employ static mesh refinement, and therefore HDF5 output. (See also the [[tutorial on mesh refinement|SMR and AMR]].)
 
 First we configure and compile the code.
 ```
-    > cd ~/athena
-    > python configure.py -gtb --prob gr_torus --coord kerr-schild --flux hlle -hdf5
-    > make clean
-    > make -j
+cd ~/athena
+./configure.py -g -b --prob gr_torus --coord=kerr-schild --flux hlle --nghost 4 -hdf5
+make clean
+make -j
 ```
-Note the GR (`-g`) and MHD (`-b`) flags. We also include `-t`, which performs a frame transformation at each Riemann problem, allowing the use of advanced SR-enabled Riemann solvers. This does not matter for the choice of HLLE, but one can easily change the above configuration from HLLE to HLLD. Here we specify the spherical-like Kerr-Schild coordinates, which describe Kerr spacetime. We omit MPI for simplicity, but in practice one will need many processes to evolve such a global simulation.
+Note the GR (`-g`) and MHD (`-b`) flags. One can also include `-t`, which performs a frame transformation at each Riemann problem, allowing the use of advanced SR-enabled Riemann solvers like HLLD. The HLLE solver does not need a frame transformation, so we may as well not incur the expense. Here we specify the spherical-like Kerr-Schild coordinates, which describe Kerr spacetime. MPI is omitted for simplicity, but in practice one will need many processes to evolve such a global simulation.
 
-Next we modify an input file and run the code just far enough for it to output the initial conditions.
-
-    > cd ~/work
-    > cp ~/athena/inputs/mhd_gr/athinput.fm_torus .
-
-`athinput.fm_torus` is set up for a basic 3D torus at low resolution. We will modify the file to set up a slightly more interesting simulation. We can remove the `<output2>` and `<output3>` blocks entirely, in order to reduce the number of files written in this example. Change the limit on the number of cycles to 0:
-
-    <time>
-    ...
-    nlim = 0
-    ...
-
-Also adjust the Mesh parameters, enabling refinement, as well as the sizes of MeshBlocks:
-
+Running the code with the default input file will produce a simple torus setup.
 ```
-<mesh>
-nx1    = 40
-x1min  = 1.0783882181415012
-x1max  = 48.0
-x1rat  = 1.0995415683341665
-...
-nx2    = 32
-...
-nx3    = 16
-...
-refinement = static
-
-<meshblock>
-nx1 = 20
-nx2 = 4
-nx3 = 16
+cd ~/work
+~/athena/bin/athena -i ~/athena/inputs/mhd_gr/athinput.fm_torus time/nlim=0
 ```
 
-MeshBlocks that are very thin in the theta-direction are often necessary in order to de-refine near the poles and keep the timestep large. We must also specify some refinement criterion. Add the following to the input file:
+We can visualize this with the [[Python plotting script for spherical data|Plotting Scripts#plot_sphericalpy]].
 ```
-    <refinement1>
-    level = 2
-    x1min = 1.0783882181415012
-    x1max = 48.0
-    x2min = 0.6872233929727672
-    x2max = 2.454369260617026
-    x3min = 0.0
-    x3max = 6.283185307179586
+~/athena/vis/python/plot_spherical.py fm_torus.prim.00000.athdf rho show \
+    --vmin=1.0e-6 --vmax=1.0e0 --logc -s Bcc --stream_density 2.0
 ```
-These values are chosen to create two levels of refinement while still keeping the poles at the root level. Finally, we can easily add spin to the black hole by modifying the `a` coordinate parameter:
+This plots a poloidal slice of density, together with streamlines for the magnetic field.
+
+The default configuration is somewhat coarse. It consists of a single MeshBlock of 64<sup>3</sup> cells. In practice, simulations in spherical coordinates often make heavy use of static mesh refinement. The input file has a refinement region already specified, covering at least the region 5<var>&pi;</var>/16 &lt; <var>&theta;</var> &lt; 11<var>&pi;</var>/16. If we divide the theta-direction into 8 MeshBlocks of 8 cells each, this refinement criterion will refine the 4 closest to the midplane, <var>&pi;</var>/4 &lt; <var>&theta;</var> &lt; 3<var>&pi;</var>/4.
 ```
-    <coord>
-    ...
-    a = 0.9375
+~/athena/bin/athena -i ~/athena/inputs/mhd_gr/athinput.fm_torus time/nlim=0 \
+    job/problem_id=fm_torus_refined mesh/refinement=static meshblock/nx2=8
 ```
-We can now run the code:
+
+We can do a quick check of the refinement with the same plotting script.
 ```
-    > ~/athena/bin/athena -i athinput.fm_torus
+~/athena/vis/python/plot_spherical.py fm_torus_refined.prim.00000.athdf Levels \
+    show -c cool
 ```
-Even though there are 660 MeshBlocks, we are not taking any timesteps, and so the code can run on 1 core in a few seconds.
+Going back to density and magnetic field, the torus is much smoother.
+```
+~/athena/vis/python/plot_spherical.py fm_torus_refined.prim.00000.athdf rho \
+    show --vmin=1.0e-6 --vmax=1.0e0 --logc -s Bcc --stream_density 2.0
+```
 
-There should now be two output files, `fm_torus.prim.00000.athdf` and `fm_torus.prim.00000.athdf.xdmf`. The data is in the former, while the latter is used by VisIt to read the former.
-
-The data can be visualized with VisIt as follows:
-
-  - Open `fm_torus.prim.00000.athdf.xdmf`
-  - Click Add → Pseudocolor → rho
-  - Click the right-triangle next to "Pseudocolor" to expand the list
-  - Click Operators → Transforms → Transform
-  - Click Operators → Slicing → ThreeSlice
-  - Double click "Transfom" in the expanded list
-    - In the "Coordinate" tab select "Spherical" for Input and "Cartesian" for Output
-    - Apply and Dismiss the Transform window
-  - Double click "Pseudocolor" in the expanded list
-    - Select "Log" for Scale
-    - Select "orangehot" for Color table
-    - Apply and Dismiss the Pseudocolor window
-  - Click "Draw"
-
-This should result in the following top-down view of the equatorial plane:
-
-![Top-down view of GR torus](images/gr_torus_top.png)
-
-In order to see a side-on view, go to "Controls → View" and set the View normal to "0 -1 0" and the Up Vector to "0 0 1". Click "Apply" and the new image should be as shown:
-
-![Side-on view of GR torus](images/gr_torus_side.png)
+Note that MeshBlocks that are thin in the theta-direction are often necessary. This is because the root grid should not have too many cells in the theta-direction, or else the timestep will be slow even without refinement, while at the same time there must be sufficiently many MeshBlocks in the root grid to refine some of them without inducing refinement in the ones touching the poles.
 
 For more details, consult the full User Guide entry on [[General Relativity]].
