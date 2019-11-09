@@ -29,7 +29,7 @@
 * [[General Relativity]]
   * [[Arbitrary Coordinates]]
 * [[Passive Scalars]]
-* [[Chemistry]]
+  * [[Chemistry]]
 * [[Shearing Box]]
 * [[Diffusion Processes]]
 * [[General Equation of State]]
