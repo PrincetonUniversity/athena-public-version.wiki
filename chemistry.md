@@ -35,12 +35,17 @@ In order to run the regression test successfully, one needs to configure the $CV
 `export CVODE_PATH=/usr/local/sundials (or another path where CVODE is installed)`
 
 ## configuruation
+`./configure.py --prob==[problem] --chemistry=[network] --cvode_path=[cvode_path]`
+
+[network] is the name of the network in `athena/src/chemistry/network/` directory.
 
 ## input file
+Sample input files can be found in the `athena/input/chemistry/` directory.
 
 ## output
-vtk, hdf5 (rH2), history(H2), restart is not functioning yet.
+The output names are related to the species names set in the chemistry network. For example, for a species with the name 'H2', in the vtk and hdf5 output, the conservative scalar will be 'sH2', and the primative scalar (relative abundance Ci) will be 'rH2'. In the history output, the total mass will be 'H2'. Currently, restart output is not yet implemented.
 
 # write your own chemistry network
+See example of `H2.hpp` and `H2.cpp` in the directory `athena/src/chemistry/network/`. You must also add the configure option and number of species in the `configure.py` file.
 
 
