@@ -4,10 +4,13 @@ Currently, the chemistry module is on the developing branch "chemistry_scalar". 
 
 Note that the chemistry module is not fully tested yet. Use it at your own risk, and report any problems to Munan Gong.
 
-# running the code
+# Formulation
+![](https://drive.google.com/file/d/1Q5bgE-BfREXDViYjGPUp-ZBHYu7vAayx/view)
 
-## CVODE library
-Installation
+# Running the Code
+
+## Prerequisite: CVODE library
+https://computing.llnl.gov/projects/sundials/cvode
 
 ## regression tests
 CVODE PATH environment, figure of H abundance
