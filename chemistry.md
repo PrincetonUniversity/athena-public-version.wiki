@@ -10,7 +10,7 @@ Chemistry uses the basic functionality of the passive scalar module. The reactio
 
 # code implementation
 Because the chemical reaction rates for different species often differ by orders of magnitude, implicit solvers are suited better to solve the rate equations. We use the operator split method: at the last stage of the passive scalar flux integration task, before the conserved to primitive conversion, we advance the chemical abundances and the internal energy for "dt", the simulation cycle timestep, by solving a set of coupled ODEs implicitly:
-![](https://i.imgur.com/GSzd8JY.png)
+![](https://i.imgur.com/iPJYUIN.png)
 
 RHS an Edot.
 
