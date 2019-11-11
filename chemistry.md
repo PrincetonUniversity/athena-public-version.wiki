@@ -5,7 +5,7 @@ Currently, the chemistry module is on the developing branch "chemistry_scalar". 
 Note that the chemistry module is not fully tested yet. Use it at your own risk, and report any problems to Munan Gong.
 
 # Formulation
-![](https://ibb.co/JxDcTy2)
+![](https://i.imgur.com/EFvZUI8.png)
 
 # Running the Code
 
