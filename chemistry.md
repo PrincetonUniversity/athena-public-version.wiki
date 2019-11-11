@@ -26,11 +26,13 @@ https://computing.llnl.gov/projects/sundials/cvode
 Currently, there are two chemistry regression tests: One of them tests the equilibrium solution of the chemical network in [Gong, Ostriker and Wolfire (2017)](https://ui.adsabs.harvard.edu/abs/2017ApJ...843...38G/abstract). The other compares the analytic solution to the numerical one in a simple H2 formation network (figure below).
 ![](https://i.imgur.com/9liKyNo.png)
 
+The regression test can be run from:
+
 `~/athena/tst/regression$python run_test.py chemistry`
 
 In order to run the regression test successfully, one needs to configure the $CVODE_PATH environment variable. This can be done by adding the environmental variable in the '~/.bashrc' file
 
-`export CVODE_PATH=/usr/local/sundials (or other paths where CVODE is installed)`
+`export CVODE_PATH=/usr/local/sundials (or another path where CVODE is installed)`
 
 ## configuruation
 
