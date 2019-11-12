@@ -5,10 +5,10 @@ Like [[Static Mesh Refinement]], no configuration option is needed to enable AMR
     ...
     refinement     = adaptive
     numlevel       = 4
-    deref_count    = 5
+    derefine_count    = 5
 
 This means the finer levels are created up to 4 levels (= the root level + 3 finer levels).
-The `deref_count` parameter means that at least 5 timesteps are required to be flagged for derefinement before a MeshBlock is actually derefined. This suppresses destruction of newly-refined MeshBlocks immediately after refinement.
+The `derefine_count` parameter means that at least 5 timesteps are required to be flagged for derefinement before a MeshBlock is actually derefined. This suppresses destruction of newly-refined MeshBlocks immediately after refinement.
 
 ### The AMR Condition, `RefinementCondition`
 AMR requires a function to check whether a MeshBlock should be refined or derefined. This function must be defined and enrolled in the [[Problem Generator|Problem Generators]]. For example, in `src/pgen/dmr.cpp` (2D Double Mach Reflection):
@@ -52,7 +52,7 @@ When a MeshBlock is flagged to be refined, it is always refined at the end of th
 
 On the other hand, even if a MeshBlock is flagged to be derefined, it is not necessarily derefined. The following steps are considered:
 
-  1. It must be flagged to be derefined for `deref_count` consecutive time steps.
+  1. It must be flagged to be derefined for `derefine_count` consecutive time steps.
   2. All the eight (in 3D, four in 2D) MeshBlocks to be merged into one coarser MeshBlock must be flagged to be derefined.
   3. The MeshBlock after derefinement must only be in contact with MeshBlocks on the same level or one level different.
 
