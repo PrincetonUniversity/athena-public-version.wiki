@@ -4,7 +4,7 @@ Athena++ supports special-relativistic fluid dynamics. In this mode the primitiv
 
 * comoving rest mass density <var>&rho;</var>,
 * gas pressure <var>p</var><sub>gas</sub>,
-* 3-velocity **v** with components <var>v</var><sup>&thinsp;<var>i</var></sup>, and
+* spatial components <var>u</var><sup>&thinsp;<var>i</var></sup> of the 4-velocity, and
 * passive scalar dimensionless concentration <var>&chi;</var> (one for each species).
 
 In MHD we also have a magnetic field **B** with components <var>B</var><sup>&thinsp;<var>i</var></sup>.
@@ -18,7 +18,8 @@ The conserved variables are
 
 Here we define the following useful quantities:
 
-* Lorentz factor <var>&gamma;</var>&#8287;=&#8287;(1&#8722;**v**<sup>2</sup>)<sup>-1/2</sup>,
+* Lorentz factor <var>&gamma;</var>&#8287;=&#8287;(1&#8287;+&#8287;**u**<sup>1</sup>**u**<sup>1</sup>&#8287;+&#8287;**u**<sup>2</sup>**u**<sup>2</sup>&#8287;+&#8287;**u**<sup>3</sup>**u**<sup>3</sup>)<sup>1/2</sup>,
+* 3-velocity components <var>v</var><sup>&thinsp;<var>i</var></sup>&#8287;=&#8287;<var>u</var><sup>&thinsp;<var>i</var></sup>/<var>&gamma;</var>,
 * projected 4-field with components <var>b</var><sup>&thinsp;<var>t</var></sup>&#8287;=&#8287;<var>&gamma;&thinsp;</var>**v&#8901;B** and <var>b</var><sup>&thinsp;<var>i</var></sup>&#8287;=&#8287;<var>B</var><sup>&thinsp;<var>i</var></sup>/<var>&gamma;</var>&#8287;+&#8287;<var>b</var><sup>&thinsp;<var>t</var></sup><var>v</var><sup>&thinsp;<var>i</var></sup>,
 * magnetic pressure <var>p</var><sub>mag</sub>&#8287;=&#8287;<var>&eta;</var><sub><var>&mu;</var><var>&nu;</var></sub><var>b</var><sup>&thinsp;<var>&mu;</var></sup><var>b</var><sup>&thinsp;<var>&nu;</var></sup>/2,
 * total pressure <var>p</var><sub>tot</sub>&#8287;=&#8287;<var>p</var><sub>gas</sub>&#8287;+&#8287;<var>p</var><sub>mag</sub>,
@@ -63,4 +64,4 @@ In order to help robustness, various limits are available in the `<hydro>` secti
   <tr> <td><code>beta_min</code></td> <td>0</td> <td>floor on <var>p</var><sub>gas</sub>/<var>p</var><sub>mag</sub>; only used if positive</td> </tr>
 </table>
 
-If Lorentz factors above <var>&gamma;</var><sub>max</sub> are found, the 3-velocity components are all rescaled by the same factor in order to make <var>&gamma;</var>&#8287;=&#8287;<var>&gamma;</var><sub>max</sub>. For the limits on plasma <var>&sigma;</var> and <var>&beta;</var>, <var>&rho;</var> and <var>p</var><sub>gas</sub> are adjusted and the magnetic field is left alone in order to preserve &nabla;&#8901;**B**&#8287;=&#8287;0.
+If Lorentz factors above <var>&gamma;</var><sub>max</sub> are found, the primitive velocities are all rescaled by the same factor in order to make <var>&gamma;</var>&#8287;=&#8287;<var>&gamma;</var><sub>max</sub>. For the limits on plasma <var>&sigma;</var> and <var>&beta;</var>, <var>&rho;</var> and <var>p</var><sub>gas</sub> are adjusted and the magnetic field is left alone in order to preserve &nabla;&#8901;**B**&#8287;=&#8287;0.
