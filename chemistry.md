@@ -5,7 +5,7 @@ Currently, the chemistry module is on the developing branch "chemistry_scalar". 
 Note that the chemistry module is not fully tested yet. Use it at your own risk, and report any problems to Munan Gong.
 
 # Formulation
-![](https://i.imgur.com/EFvZUI8.png)
+![](https://i.imgur.com/ZHGBPJp.png)
 Chemistry uses the basic functionality of the passive scalar module. The reaction rates act as a source term for the passive scalars. It can also interact with other parts of the code, e.g. heating and cooling rates in the energy equation, the equation of state, opacity in radiation transfer, etc. 
 
 # code implementation
