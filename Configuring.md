@@ -18,8 +18,6 @@ The following option flags are available. `--option [...]` means a parameter is 
 * `-t` : enable interface frame transformations for GR
 * `-debug` : enable debug flags; override other compiler options
 * `-float` : enable single precision (default is double precision)
-* `--cxx [compiler]` : select a C++ compiler and predefined compiler flags
-* `--ccmd [compiler command]` : set a compiler command overriding `--cxx`
 * `-mpi` : enable MPI parallelization
 * `-omp` : enable OpenMP parallelization
 * `-hdf5` : enable HDF5 Output (requires the HDF5 library)
@@ -28,7 +26,7 @@ The following option flags are available. `--option [...]` means a parameter is 
 * `-fft` : enable FFT capabilities (requires the FFTW library)
 * `--fftw_path [path]` : path to FFTW libraries
 * `--grav [grav_solver]` : select a self-gravity solver
-* `--cxx [compiler]` : select a C++ compiler and predefined compiler flags
+* `--cxx [compiler]` : select a C++ compiler and predefined compiler flags (works with or without `-mpi`)
 * `--ccmd [compiler command]` : set a compiler command overriding `--cxx` (when `-mpi` is not used)
 * `--mpiccmd [compiler command]` : set a compiler command overriding `--cxx` and `-mpi` wrapper compiler syntax
 * `--cflag="[compiler flags]"` : add additional flags to be given to compiler (appended, allowing for previous flags to be overridden) 
