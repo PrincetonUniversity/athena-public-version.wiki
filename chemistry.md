@@ -16,8 +16,6 @@ In the code, the reaction rate K_i is referred to as the RHS (right-hand-side) a
 
 Note that the passive scalar advection (and diffusion) is solved separately prior to the chemical rate equations. This operator split method is only first-order accurate. No conservation of elemental abundances (such as by rescaling the flux of different species) has been implemented yet. 
 
-![](https://i.imgur.com/ljkJGpG.png)
-
 # Running the Code
 
 ## Prerequisite: CVODE library
@@ -35,6 +33,9 @@ The regression test can be run from:
 In order to run the regression test successfully, one needs to configure the $CVODE_PATH environment variable. This can be done by adding the environmental variable in the `~/.bashrc` file
 
 `export CVODE_PATH=/usr/local/sundials (or another path where CVODE is installed)`
+
+![](https://i.imgur.com/ljkJGpG.png)
+Another interesting regression test is the convergence test (Figure above). On the left panel, the relative tolerance for the chemistry ODE solver (reltol) is set to be very small (1e-15). Thus, the passive scalar advection calculations dominate the error. On the right panel, reltol is set to a larger value (1e-5), and the ODE solver error dominates at large N (high resolution). Interestingly, the L1 error increases slightly with resolution in this case. This is perhaps due to the fact that passive scalar does not guarantee the elemental abundance conservation (yellow line). Future implementation of elemental abundance conservation will be tested to see whether this issue can be improved.
 
 ## configuruation
 `./configure.py --prob=[problem] --chemistry=[network] --cvode_path=[cvode_path]`
