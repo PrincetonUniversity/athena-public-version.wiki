@@ -16,9 +16,7 @@ In the code, the reaction rate K_i is referred to as the RHS (right-hand-side) a
 
 Note that the passive scalar advection (and diffusion) is solved separately prior to the chemical rate equations. This operator split method is only first-order accurate. No conservation of elemental abundances (such as by rescaling the flux of different species) has been implemented yet. 
 
-![](https://i.imgur.com/RREqEgN.png)
-
-![](https://i.imgur.com/5EISy9E.png)
+![](https://i.imgur.com/wKpRpH3.png)
 
 # Running the Code
 
