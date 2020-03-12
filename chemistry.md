@@ -35,7 +35,7 @@ In order to run the regression test successfully, one needs to configure the $CV
 `export CVODE_PATH=/usr/local/sundials (or another path where CVODE is installed)`
 
 ![](https://i.imgur.com/ljkJGpG.png)
-Another interesting regression test is the convergence test (Figure above). On the left panel, the relative tolerance for the chemistry ODE solver (reltol) is set to be very small (1e-15). Thus, the passive scalar advection calculations dominate the error. On the right panel, reltol is set to a larger value (1e-5), and the ODE solver error dominates at large N (high resolution). Interestingly, the L1 error increases slightly with resolution in this case. This is perhaps due to the fact that passive scalar does not guarantee the elemental abundance conservation (yellow line). Future implementation of elemental abundance conservation will be tested to see whether this issue can be improved.
+Another interesting regression test is the convergence test (Figure above, regression test chem_H2_gaussian). On the left panel, the relative tolerance for the chemistry ODE solver (reltol) is set to be very small (1e-15). Thus, the passive scalar advection calculations dominate the error. On the right panel, reltol is set to a larger value (1e-5), and the ODE solver error dominates at large N (high resolution). Interestingly, the L1 error increases slightly with resolution in this case. This is perhaps due to the fact that passive scalar does not guarantee the elemental abundance conservation (yellow line). Future implementation of elemental abundance conservation will be tested to see whether this issue can be improved.
 
 ## configuruation
 `./configure.py --prob=[problem] --chemistry=[network] --cvode_path=[cvode_path]`
