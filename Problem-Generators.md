@@ -92,25 +92,30 @@ Then enroll it in the `Mesh::InitUserMeshData` function:
 ```c++
 EnrollUserExplicitSourceFunction(MySource);
 ```
-Within the source function, the conservative variable should be updated (cons). If passive scalars are enabled, the species concentrations (cons_scalar) should also be updated. This source function is called after the MHD and passive scalar updates but before conservative to primitive conversion. Therefore, the updates are already reflected in the conservative variables but the primitive variables (prim and prim_scalar) and cell-centered magnetic fields are not updated yet. The conservative variables should be updated using these primitive variables and cell-centered magnetic fields. For example, a simple cooling function can be implemented like:
+Within the source function, the conservative variable (`cons`) should be updated. If passive scalars are enabled, the species densities (`cons_scalar`) should also be updated. This source function is called after the MHD and passive scalar updates but before conservative to primitive conversion. Therefore, the updates are already reflected in the conservative variables but the primitive variables (`prim` and `prim_scalar`) and cell-centered magnetic fields are not updated yet. The conservative variables should be updated using these primitive variables and cell-centered magnetic fields. For example, a simple cooling function can be implemented like:
 ```c++
 void Cooling(MeshBlock *pmb, const Real time, const Real dt,
              const AthenaArray<Real> &prim, const AthenaArray<Real> &prim_scalar,
              const AthenaArray<Real> &bcc, AthenaArray<Real> &cons,
              AthenaArray<Real> &cons_scalar) {
   Real g = pmb->peos->GetGamma();
+  Real temp_goal = 10.0;
   Real tau = 0.01;
-  for (int k=pmb->ks; k<=pmb->ke; ++k) {
-    for (int j=pmb->js; j<=pmb->je; ++j) {
-      for (int i=pmb->is; i<=pmb->ie; ++i) {
-        Real temp = (g-1.0)*prim(IEN,k,j,i)/prim(IDN,k,j,i);
-        cons(IEN,k,j,i) -= dt*prim(IDN,k,j,i)*(temp - 10.0)/tau/(g-1.0);
+  for (int k = pmb->ks; k <= pmb->ke; ++k) {
+    for (int j = pmb->js; j <= pmb->je; ++j) {
+      for (int i = pmb->is; i <= pmb->ie; ++i) {
+        Real temp = prim(IPR,k,j,i) / prim(IDN,k,j,i);
+        if (temp > temp_goal) {
+          cons(IEN,k,j,i) -= dt / tau * prim(IDN,k,j,i) * (temp - temp_goal) / (g - 1.0);
+        }
       }
     }
   }
   return;
 }
 ```
+An example that modifies passive scalars is given in [[Passive Scalars]].
+
 If your source term function requires a time-step constraint, it should be implemented and enrolled as explained below. And if the time step is too restrictive, consider writing a time-implicit integrator.
 
 ### User-Defined Time Step
