@@ -47,10 +47,11 @@ void MeshBlock::ProblemGenerator(ParameterInput *pin) {
 Another simple example of this initialization is provided in `src/pgen/shock_tube.cpp`.
 
 ### Compatibility with other code features 
-- Passive scalars are compatible with special and general relativity.
 - Passive scalars are automatically compatible with all of the built-in [[Boundary Conditions]] and their associated flags. As with the hydrodynamic variables, the boundary conditions are applied to the cell-centered primitive passive scalar quantities (dimensionless concentrations) and the conservative passive scalar variables (specieis densities) are automatically calculated from those updated values. However, [[User-Defined Boundary Conditions|Boundary-Conditions#user-defined-boundary-conditions]] are currently **unsupported** for `NSCALARS > 0` since there is no `AthenaArra<Real> &r` parameter in the function signature. We are planning on extending this feature soon.
 - When `NSCALARS > 0`, the [[Outputs]] that specify either `cons` or `prim` variables will automatically include the conservative or primitive formulation of each passive scalar species, respectively. [[Restart Files|Outputs#restart-file]] for simulations with passive scalars automatically contain the conserved `s` data across the mesh.
+- Passive scalars are compatible with special and general relativity.
 - The treatment of passive scalars is also compatible with both [[Static Mesh Refinement]] (SMR) and [[Adaptive Mesh Refinement]] (AMR). For AMR, the user-provided `int RefinementCondition(MeshBlock *pmb)` function may be written to depend on the passive scalar variables stored within `pmb->pscalars`.
+- Passive scalars can be modified via the user-enrolled explicit hydro source function; see below.
 - [[Diffusion Processes]] are also supported for the passive scalars, and can be activated by setting a positive `problem/nu_scalar_iso` value in [[The Input File]] or when [[Overriding Input Parameters|Running-the-Code#overriding-input-parameters]]. 
 
 ### Example
@@ -66,3 +67,41 @@ Another simple example of this initialization is provided in `src/pgen/shock_tub
 **Figure 2:** same result as shown in Figure 1 but zoomed-in near the sharp discontinuities around the slot. The gas velocity vector field is overlaid in a constant color. 
 ![2D slotted cylinder zoomed](images/cylinder2D-AMR-rk3-ppm-t0_4-zoom-4096px.png)
 
+### Example with a source function
+
+The following function can be enrolled via `EnrollUserExplicitSourceFunction` (in Newtonian hydrodynamics, configured with at least 1 passive scalar) to trace how much a given cell has been affected by any material with a temperature above 5. Any cell with a temperature above the threshold has its conserved scalar set to match the conserved density (i.e., its primitive concentration is set to 1, but indirectly via conserved quantities). This scalar is then advected with the flow, so that the primitive concentration at any time corresponds to the fraction of mass that has been at a temperature above the threshold.
+
+```C++
+void Tracer(MeshBlock *pmb, const Real time, const Real dt, const AthenaArray<Real> &prim,
+    const AthenaArray<Real> &prim_scalar, const AthenaArray<Real> &bcc,
+    AthenaArray<Real> &cons, AthenaArray<Real> &cons_scalar) {
+  Real gamma = pmb->peos->GetGamma();
+  int is = pmb->is;
+  int ie = pmb->ie;
+  int js = pmb->js;
+  int je = pmb->je;
+  int ks = pmb->ks;
+  int ke = pmb->ke;
+  for (int k = ks; k <= ke; ++k) {
+    for (int j = js; j <= je; ++j) {
+      for (int i = is; i <= ie; ++i) {
+        Real dd = cons(IDN,k,j,i);
+        Real ee = cons(IEN,k,j,i);
+        Real mm1 = cons(IM1,k,j,i);
+        Real mm2 = cons(IM2,k,j,i);
+        Real mm3 = cons(IM3,k,j,i);
+        Real rho = dd;
+        Real mm_sq = SQR(mm1) + SQR(mm2) + SQR(mm3);
+        Real ee_kinetic = mm_sq / (2.0 * rho);
+        Real ee_internal = ee - ee_kinetic;
+        Real p = (gamma - 1.0) * ee_internal;
+        Real tt = p / rho;
+        if (tt > 5.0) {
+          cons_scalar(0,k,j,i) = dd;
+        }
+      }
+    }
+  }
+  return;
+}
+```
