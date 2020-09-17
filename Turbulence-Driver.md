@@ -8,6 +8,8 @@ There are three types of driving controlled by the parameter `turb_flag`:
 
 For driven turbulence (`turb_flag=2` and `3`), `dedt` denotes the energy injection rate so that the total kinetic energy injected at every driving step is `dedt`x`dtdrive` for `turb_flag=2` and `dedt`x`dt` for `turb_flag=3`. We adopt the Ornstein-Uhlenbeck process to smoothly change perturbations over the correlation time `tcorr`.
 
+For a non-negative `rseed`, an identical random number sequence is gauranteed for the same domain setup. However, this procedure makes the geneation of power spectrum slow. Therefore, **there will be a serious performance drop if `rseed>=0` and `turb_flag=3`.**
+
 ### Example
 
     > ./configure.py --prob=turb -fft
