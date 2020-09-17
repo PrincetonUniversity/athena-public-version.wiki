@@ -8,8 +8,6 @@ There are three types of driving controlled by the parameter `turb_flag`:
 
 For driven turbulence (`turb_flag=2` and `3`), `dedt` denotes the energy injection rate so that the total kinetic energy injected at every driving step is `dedt`x`dtdrive` for `turb_flag=2` and `dedt`x`dt` for `turb_flag=3`. We adopt the Ornstein-Uhlenbeck process to smoothly change perturbations over the correlation time `tcorr`.
 
-For a non-negative `rseed`, an identical random number sequence is guaranteed for the same domain setup. However, this procedure makes the generation of power spectrum slow. Therefore, **there will be a serious performance hit if `rseed>=0` and `turb_flag=3`.**
-
 ### Example
 
     > ./configure.py --prob=turb -fft
@@ -22,3 +20,9 @@ The time evolution of kinetic energy for different `turb_flag` (`f_shear=0.5`, `
 The time evolution of kinetic energy for different `tcorr` (`turb_flag=3`, `f_shear=0.5`):
 
 ![turb](images/turb2.png)
+
+### Comment on Performance
+
+For a non-negative `rseed`, an identical random number sequence is guaranteed for the same domain setup. However, this procedure makes the generation of power spectrum slow. Therefore, **there will be a serious performance hit if `rseed>=0` and `turb_flag=3`.** 
+
+If performance is an issue and if your problem type is fine with using only a few modes for the driving, @pgrete implemented a version of the driving where the "global" inverse transform is done on each MeshBlock separately (manually and not using an external library) and no communication (expect a single scalar for normalizing) is required between the blocks. This works fine if only a few modes are excited, e.g., the total overhead of the driving is about 30% of an MHD step when using about 30 modes IIRC. More details (on the effectively identical implementation in K-Athena) can be found here: https://gitlab.com/pgrete/kathena/-/wikis/turbulence
