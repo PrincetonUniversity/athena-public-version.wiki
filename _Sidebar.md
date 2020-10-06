@@ -47,6 +47,7 @@
 * [[Style Guide]]
   * [[C++ Style]]
   * [[Python Style]]
+  * [[Doxygen Style]]
 * [[Code Structure]]
 * [[Regression Testing]]
 * [[Continuous Integration (CI)]]
