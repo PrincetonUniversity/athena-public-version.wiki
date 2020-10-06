@@ -1,4 +1,4 @@
-# Introduction
+## Introduction
 
 In order to conform with both the Doxygen style and the current [[C++ style]], **all** lines in the docstring comment blocks should always start with
 ```
@@ -50,7 +50,7 @@ However, [`main.cpp`](https://github.com/PrincetonUniversity/athena-public-versi
 // 2014-2016.  Contributions from many others have continued to the present.
 //========================================================================================
 ```
-For the desired redering, the commenting block should look like
+For the desired redering, the commenting block should look like (see [`main.cpp`](https://github.com/PrincetonUniversity/athena/blob/doc/src/main.c) in the `doc` branch)
 ```
 //! \file main.cpp
 //! \brief Athena++ main program
@@ -66,7 +66,7 @@ For the desired redering, the commenting block should look like
 Note that the blank line starting with `\\!` after `\brief` is necessary to separate the `brief` and `detailed` decription. Additional blank line is to separate paragraphs.
 
 
-# Recommended Commenting Style
+## Recommended Commenting Style
 
 After reviewing the `Doxygen` manual (https://www.doxygen.nl/manual/index.html), we have a few recommendation to documenting the code.
 
@@ -86,5 +86,20 @@ After reviewing the `Doxygen` manual (https://www.doxygen.nl/manual/index.html),
   //! common description of variables
   int var1, var2, var3;
   //!@}
-* `Doxygen` supports Markdown. A usage example may be found at `src/parameter_input.cpp`
-* Conider to use additional commands like `//! \todo`, `//! \deprecated`, `//! \warning`, and `//! \note` that `Doxygen` renders. Some examples can be found in `src/bvals.cpp`
+* `Doxygen` supports Markdown. A usage example may be found at [`src/parameter_input.cpp`](https://github.com/PrincetonUniversity/athena/blob/doc/src/parameter_input.cpp)
+* Conider to use additional commands like `//! \todo`, `//! \deprecated`, `//! \warning`, and `//! \note` that `Doxygen` renders. Some examples can be found in [`src/bvals/bvals.cpp`](https://github.com/PrincetonUniversity/athena/blob/doc/src/bvals/bvals.cpp)
+
+## Generate Doxygen Pages
+
+Currently, in the [`doc` branch](https://github.com/PrincetonUniversity/athena/tree/doc), we place a configure file [`doc/Doxyfile.in`](https://github.com/PrincetonUniversity/athena/blob/doc/doc/Doxyfile.in). After installing [`doxygen`](https://www.doxygen.nl/manual/install.html) (note that there are binary builds available for MacOS via [`homebrew`](https://formulae.brew.sh/formula/doxygen) or linux via `apt-get`, you can run 
+```
+cd doc/
+doxygen Doxyfile.in 1> doxy.log 2> doxy.err
+```
+to create the `doxyhtml/` folder and open 
+```
+doxyhtml/index.html
+```
+file to browse the document page!
+
+The [`doc` branch](https://github.com/PrincetonUniversity/athena/tree/doc) is still under development.
