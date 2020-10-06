@@ -2,6 +2,7 @@ Conforming to a set of style guidelines is crucial for maintaining code clarity.
 
 * [[C++ Style]]
 * [[Python Style]]
+* [[Doxygen Style]]
 
 Athena++ is designed to be used with <a href="https://en.wikipedia.org/wiki/Lint_(software)">linters</a> for static analysis of the source code to catch style issues, syntax errors, and questionable usage of language constructs. User instructions for operating the recommended C++ and Python linter scripts are provided in each subpage. However, most editors can be configured to automatically invoke these linters.
 
