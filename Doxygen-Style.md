@@ -35,7 +35,7 @@ For example, [`main.c`](https://github.com/PrincetonUniversity/Athena-Cversion/b
  * - usage()         - outputs help message and terminates execution          */
 ```
 
-However, [`main.cpp`](https://github.com/PrincetonUniversity/athena-public-version/blob/master/src/main.cpp) in `Athena++` utilizing the new/C++-style commenting block with `//` will not be rendered by `Doxygen` correctly.
+However, [`main.cpp`](https://github.com/PrincetonUniversity/athena-public-version/blob/master/src/main.cpp) in `Athena++` utilizing the new/C++-style commenting block with `//` will not be rendered by `Doxygen` correctly. `Doxygen` recoginzes only the first line with `//!`.
 ```
 /////////////////////////////////// Athena++ Main Program ////////////////////////////////
 //! \file main.cpp
@@ -50,7 +50,7 @@ However, [`main.cpp`](https://github.com/PrincetonUniversity/athena-public-versi
 // 2014-2016.  Contributions from many others have continued to the present.
 //========================================================================================
 ```
-For the desired redering, the commenting block should look like (see [`main.cpp`](https://github.com/PrincetonUniversity/athena/blob/doc/src/main.c) in the `doc` branch)
+For the correct rendering, the commenting block should look like (see [`main.cpp`](https://github.com/PrincetonUniversity/athena/blob/doc/src/main.c) in the `doc` branch)
 ```
 //! \file main.cpp
 //! \brief Athena++ main program
@@ -63,7 +63,7 @@ For the desired redering, the commenting block should look like (see [`main.cpp`
 //! KITP by Jim Stone.  GR was implemented by Chris White and AMR by Kengo Tomida during
 //! 2014-2016.  Contributions from many others have continued to the present.
 ```
-Note that the blank line starting with `\\!` after `\brief` is necessary to separate the `brief` and `detailed` decription. Additional blank line is to separate paragraphs.
+Note that the blank line starting with `\\!` after `\brief` is necessary to separate the `brief` and `detailed` decription. Additional blank line separates paragraphs.
 
 
 ## Recommended Commenting Style
