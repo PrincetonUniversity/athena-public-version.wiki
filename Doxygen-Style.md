@@ -70,8 +70,14 @@ Note that the blank line starting with `\\!` after `\brief` is necessary to sepa
 
 After reviewing the `Doxygen` manual (https://www.doxygen.nl/manual/index.html), we have a few recommendation to documenting the code.
 
-* Use `//!` for the comments to be rendered by `Doxygen`
-* Document all functions at least using `//! \fn` and `//! \brief`
+* Use `//!` for the comments to be recognized by `Doxygen`. See [Special Comment Blocks](https://www.doxygen.nl/manual/docblocks.html).
+* Document all functions at least using `//! \fn` and `//! \brief`. Without such [structural commands](https://www.doxygen.nl/manual/docblocks.html#structuralcommands), doxygen special comment blocks will find function, class, struct, enum, etc right next to the comment and attach the comment to it. 
+* Here's an important remark from the doxygen manual.
+  **Let's repeat that, because it is often overlooked: to document global objects (functions, typedefs, enum, macros, etc), you must document the file in which they are defined.** In other words, there must at least be a 
+  ```
+  //! \file
+  ```
+
 * Variables can also be docummented. Two example styles are possible
   ```
   //! description of variable
@@ -80,14 +86,15 @@ After reviewing the `Doxygen` manual (https://www.doxygen.nl/manual/index.html),
   or
   ```
   int var; //!> short description of variable
-* To make the same comment applied to many variables, use grouping `//!@{ ... //!@}`
+* To make the same comment applied to many variables, use [grouping](https://www.doxygen.nl/manual/grouping.html) `//!@{ ... //!@}`
   ```
   //!@{
   //! common description of variables
   int var1, var2, var3;
   //!@}
-* `Doxygen` supports Markdown. A usage example may be found at [`src/parameter_input.cpp`](https://github.com/PrincetonUniversity/athena/blob/doc/src/parameter_input.cpp)
-* Conider to use additional commands like `//! \todo`, `//! \deprecated`, `//! \warning`, and `//! \note` that `Doxygen` renders. Some examples can be found in [`src/bvals/bvals.cpp`](https://github.com/PrincetonUniversity/athena/blob/doc/src/bvals/bvals.cpp)
+* `Doxygen` supports [Markdown](https://www.doxygen.nl/manual/markdown.html). A usage example may be found at [`src/parameter_input.cpp`](https://github.com/PrincetonUniversity/athena/blob/doc/src/parameter_input.cpp)
+* Conider to use additional commands like `//! \todo`, `//! \deprecated`, `//! \warning`, and `//! \note` that `Doxygen` renders nicely. Some examples can be found in [`src/bvals/bvals.cpp`](https://github.com/PrincetonUniversity/athena/blob/doc/src/bvals/bvals.cpp)
+* [Equations](https://www.doxygen.nl/manual/formulas.html) can be added with `\f$ ... \f$` for inline equations and `\f[ ... \f]` for displayed equations. See [`src/task_list/time_integrator.cpp`](https://github.com/PrincetonUniversity/athena/blob/doc/src/task_list/time_integrator.cpp) for an example.
 
 ## Generate Doxygen Pages
 
