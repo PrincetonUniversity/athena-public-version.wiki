@@ -115,18 +115,24 @@ The 2D hydro shearing sheet test:
 ```
 and use `input/hydro/athinput.ssheet`.
 ##### Example 2:
-The 3D MRI/shwave test:
+The MHD shwave test:
+```
+    > python configure.py -b --prob=jgg --flux=hlld --eos=isothermal 
+```
+and use `input/mhd/athinput.jgg`
+##### Example 3:
+The 3D MRI test:
 ```
     > python configure.py -b --prob=hgb --flux=hlld --eos=isothermal 
 ```
-and use `input/mhd/athinput.hgb_mri`/`input/mhd/athinput.hgb_shwave`.
-##### Example 3:
+and use `input/mhd/athinput.hgb`
+##### Example 4:
 The disk test in the cylindrical coordinates:
 ```
     > python configure.py --prob=disk --coord=cylindrical --flux=hlld
 ```
 and use `input/hydro/athinput.disk_cyl`.
-##### Example 4:
+##### Example 5:
 The disk test in the spherical polar coordinates:
 ```
     > python configure.py --prob=disk --coord=spherical_polar --flux=hlld
