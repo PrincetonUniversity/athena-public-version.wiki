@@ -5,10 +5,10 @@ Orbital advection is an algorithm to reduce the computational cost of MHD simula
 Nothing to do at the configuration for the shearing box.
 
 ### Input File
-Parameter `order` in the `<orbital_advection>` block is a flag for the orbital advection. By default, `order=0` is set and the orbital advection is turned off. Giving `order=1` activates the orbital advection using the first-order operator splitting method. Likewise, `order=2` specifies the second-order operator splitting method in the orbital advection. Using default orbital velocity profiles, there are other necessary parameters. In the Cartesian coordinates, those are `qshear`, the shearing rate (<var>1.5</var> for Keplerian rotation), and local orbital frequency `Omega0` as well as the shearing box. If using the orbital advection in the shearing box, `shboxcoord = 1` is also required. Then, the `<orbital_advection>` block should be as follows:
+Parameter `OAorder` in the `<orbital_advection>` block is a flag for the orbital advection. By default, `OAorder=0` is set and the orbital advection is turned off. Giving `OAorder=1` activates the orbital advection using the first-order operator splitting method. Likewise, `OAorder=2` specifies the second-order operator splitting method in the orbital advection. Using default orbital velocity profiles, there are other necessary parameters. In the Cartesian coordinates, those are `qshear`, the shearing rate (<var>1.5</var> for Keplerian rotation), and local orbital frequency `Omega0` as well as the shearing box. If using the orbital advection in the shearing box, `shboxcoord = 1` is also required. Then, the `<orbital_advection>` block should be as follows:
 ```
     <orbital_advection>
-    order      = true     # 0: w/o OA, 1: w/ OA(1st), 2: w/ OA(2nd)
+    OAorder    = true     # 0: w/o OA, 1: w/ OA(1st), 2: w/ OA(2nd)
     Omega0     = 1.0      # orbital frequency
     qshear     = 1.5      # shearing rate
     shboxcoord = 1        # 1: default x-y shear; 2: 2D x-z case 
@@ -16,7 +16,7 @@ Parameter `order` in the `<orbital_advection>` block is a flag for the orbital a
 In the cylindrical and spherical polar coordinates, a positive value of the point source gravity `GM` in the `<problem>` block is needed. As an optional parameter, `Omega0` in the `<orbital_advection>` block leads the rotating frame at the angular velocity `Omega0` with the orbital advection. Then, the `<orbital_advection>` and `<problem>` blocks should be as follows:
 ```
     <orbital_advection>
-    order      = true     # 0: w/o OA, 1: w/ OA(1st), 2: w/ OA(2nd)
+    OAorder    = true     # 0: w/o OA, 1: w/ OA(1st), 2: w/ OA(2nd)
     Omega0     = 1.0      # angular velocity of the rotating system (optional)
     <problem>
     GM         = 1.0      # point source gravity
@@ -138,7 +138,7 @@ The disk test in the spherical polar coordinates:
 and use `input/hydro/athinput.disk_sph`.
 
 ### Performance
-Runs with the orbital advection require additional computational cost for each cycle in comparison with runs without the orbital advection. The cost comes from extra MPI communications and solving the linear advection. We find that the increase rate of the computational cost for one cycle is from 10% to 20% with the first-order splitting method and from 20% to 40% with the second-order splitting method. Therefore, it is expected that the orbital advection reduces the computational cost when the orbital speed is faster by 20% for `order=1` and by 40% `order=2` than the sound speed.
+Runs with the orbital advection require additional computational cost for each cycle in comparison with runs without the orbital advection. The cost comes from extra MPI communications and solving the linear advection. We find that the increase rate of the computational cost for one cycle is from 10% to 20% with the first-order splitting method and from 20% to 40% with the second-order splitting method. Therefore, it is expected that the orbital advection reduces the computational cost when the orbital speed is faster by 20% for `OAorder=1` and by 40% `OAorder=2` than the sound speed.
 
 ### Note
 * There are two restrictions on the time step `dt` from the orbital advection. One requires that the shear distance between cells used in the reconstruction at each cell is smaller than the half cell size in the orbital direction for the first-order scheme and than the cell size in the orbital direction for the second-order scheme. The other prohibits the orbital motion for one cycle from exceeding the meshblock size in the orbital direction.
