@@ -15,7 +15,7 @@ The default shearing box setup requires the `x1` (radial) direction to be sheari
 ```
 The `x3`(vertical) boundaries may vary as the user's need. The other necessary shearing box parameters have to be specified are `qshear`, the shearing rate (<var>1.5</var> for Keplerian rotation), and local orbital frequency `Omega0`, e.g.,
 ```
-    <problem>
+    <orbital_advection>
     Omega0     = 1.0             # orbital frequency
     qshear     = 1.5             # shearing rate
     shboxcoord = 1               # 1: default x-y shear; 2: 2D x-z case 
@@ -41,7 +41,6 @@ The 3D MRI/shwave test:
 Runs in the shearing box require additional computational cost compared to runs without the shearing box approximation. The cost comes from extra boundary calls and MPI communications of the sher periodic boundaries. We find only <var>~3%</var> slow down, when running 3D MHD problems of <var>64<sup>3</sup></var> grid points with MeshBlock size of <var>32<sup>3</sup></var>, with (`hgb.cpp`) and without (`shock_tube.cpp`) the shearing box boundary conditions. When compiling with the Intel compiler v18.0 and default optimization, and <var>8</var> processors are employed, the zone-cycles/second is <var>1.087 &times; 10<sup>7</sup></var> for the former while <var>1.115 &times; 10<sup>7</sup></var> for the latter.
 
 ### Note
-* When reading `qshear` and `Omega0`, using `porb->qshear` and `porb->Omega0` is strongly recommended for the safety rather than reading from the input files directly. 
 * Passive scalar is available even in the shearing box.
 * AMR is prohibited and SMR is limited in the shearing box. When using SMR in the shearing box, all the meshblocks facing the `x1` shear_periodic boundaries are required to have the same level.
 * Orbital advection also works in the shearing box for `shboxcoord = 1`. See [[Orbital Advection]].
