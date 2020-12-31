@@ -19,7 +19,7 @@ The gravitational constant (`four_pi_G`) should be set in `Mesh::InitMeshData` u
 
 <del>The background mean density (`grav_mean_rho`) should be set in `Mesh::InitMeshData` using `SetMeanDensity` function. For problems with the Jeans' swindle (= fully periodic BCs), this should be the initial mean density (see `athena/src/pgen/jeans.cpp`; see also [#155](https://github.com/PrincetonUniversity/athena/issues/155)). For problems with other BCs (not implemented yet), this should be zero.</del>
  
-Since we have switched back to the source term implementation, we do not need to set the mean density any more. A pgen file using SetMeanDensity has to be updated as the function is deleted.
+Since we have switched back to the source term implementation, we do not need to set the mean density any more. A pgen file using `SetMeanDensity` has to be updated as the function is deleted.
 
 ### Regression Test (Jeans problem)
 ```
