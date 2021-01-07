@@ -36,9 +36,12 @@
 * [[FFT]]
   * [[Self-Gravity with FFT]]
   * [[Turbulence Driver]]
+* [[Multigrid]]
+  * [[Self-Gravity with Multigrid]]
 * [[High-Order Methods]]
 * [[Super-Time-Stepping]]
 * [[Orbital Advection]]
+* [[Rotating System]]
 * [[Reading Data from External Files]]
 
 **Programmer Guide**
@@ -49,3 +52,10 @@
   * [[Doxygen Style]]
 * [[Code Structure]]
 * [[Regression Testing]]
+* [[Continuous Integration (CI)]]
+  * [[Travis CI]]
+  * [[Jenkins]]
+  * [[Using the CI infrastructure]]
+* [[Performance]]
+  * [[Single node performance]]
+  * [[Scalability]]
