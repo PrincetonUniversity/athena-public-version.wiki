@@ -45,8 +45,8 @@ White space after the parameter name, after the `=`, and before the `#` characte
     * `rk4` : fourth-order accurate, four-stage, 2 storage register method `RK4()4[2S]` from Table 2 of Ketcheson (2010)
     * `ssprk5_4` : fourth-order accurate, five-stage, 3 storage register, Strong Stability Preserving SSPRK(5,4) method
   * `sts_integrator` (optional, if using [[Super-Time-Stepping]]) : STS integration algorithm. Choices:
-    * `rkl1` (*default*) : first-order accurate RKL1 algorithm
-    * `rkl2` : second-order accurate RKL2 algorithm
+    * `rkl1` : first-order accurate RKL1 algorithm
+    * `rkl2` (*default*) : second-order accurate RKL2 algorithm
   * `xorder` (optional) : method for spatial reconstruction. Choices:
     * `2` (*default*) : Piecewise Linear Method (PLM) applied to primitive variables
     * `2c` : PLM applied to characteristic variables
