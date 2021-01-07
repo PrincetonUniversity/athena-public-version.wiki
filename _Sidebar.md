@@ -40,6 +40,7 @@
   * [[Self-Gravity with Multigrid]]
 * [[High-Order Methods]]
 * [[Super-Time-Stepping]]
+* [[Orbital Advection]]
 * [[Reading Data from External Files]]
 
 **Programmer Guide**
